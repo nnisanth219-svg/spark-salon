@@ -1,0 +1,7 @@
+import { createFileRoute } from '@tanstack/react-router'
+import { ArrowUpRight } from 'lucide-react'
+import { PageIntro } from '@/components/editorial'
+import { EnquiryForm } from '@/components/enquiry-form'
+import { useBrand, useWebsiteCopy } from '@/lib/website-content'
+export const Route = createFileRoute('/contact')({ component: Contact })
+function Contact() { const { site } = useBrand(); const edit = useWebsiteCopy('contact'); return edit(<><PageIntro label="CONTACT & LOCATION" title={<>Find your way<br /><em>to Spark.</em></>}><p>Visit SPARK SALON & ACADEMY in Thanjavur. We’re here to talk about salon services, bridal beauty and academy enquiries.</p></PageIntro><section className="site-container section-space enquiry-layout"><div className="enquiry-aside"><p className="eyebrow">SPARK SALON & ACADEMY</p><h2>Let’s start a<br /><em>conversation.</em></h2><address>{site.address}</address><a href={site.directions} target="_blank" rel="noreferrer" className="text-link">Google Maps directions <ArrowUpRight size={15} /></a><div className="contact-links"><a href={site.phoneHref}>{site.phone}</a><a href={`mailto:${site.email}`}>{site.email}</a>{site.academyEmail && site.academyEmail !== site.email && <a href={`mailto:${site.academyEmail}`}>Academy enquiries · {site.academyEmail}</a>}<a href={site.instagram} target="_blank" rel="noreferrer">Salon Instagram · @{site.handle} ↗</a></div><p>Call or send an enquiry to discuss availability. We look forward to hearing from you.</p></div><EnquiryForm mode="contact" /></section></>) }

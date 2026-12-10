@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS website_documents (id TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL, revision INTEGER NOT NULL DEFAULT 1, operation_id TEXT NOT NULL, updated_at TEXT NOT NULL);

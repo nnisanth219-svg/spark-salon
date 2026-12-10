@@ -1,0 +1,44 @@
+import { business } from './business'
+import { menuServiceNames } from './service-menu'
+
+// Owner-supplied relaunch details. Original imported evidence stays untouched.
+export const site = {
+  ...business,
+  name: 'SPARK SALON & ACADEMY',
+  tagline: 'Where Beauty Meets Artistry.',
+  address: 'HIG-326, RR Nagar Bus Stop, Prisma Upstairs, Near New Bus Stand, Thanjavur – 613005',
+  email: 'dmsparksalon@gmail.com',
+  logo: '/spark-logo.svg?v=4',
+  officialLogoSource: 'https://files.monstarx.app/pdp6m2imxo/public/uploads/chat/r5a4lewm1g/SPARK_LOGO_JUNE_16_2025.jpg.jpg',
+  academyArtwork: 'https://files.monstarx.app/pdp6m2imxo/public/uploads/chat/5c8qb1d65f/Spark_academy_1_.png',
+  directions: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent('SPARK SALON & ACADEMY, HIG-326, RR Nagar Bus Stop, Prisma Upstairs, Near New Bus Stand, Thanjavur 613005, Tamil Nadu, India')}`,
+}
+export function whatsapp(message: string) {
+  return `https://wa.me/917845173998?text=${encodeURIComponent(message)}`
+}
+export const appointmentWhatsApp = whatsapp('Hello SPARK SALON & ACADEMY, I would like to enquire about an appointment.')
+export const academyInstagram = 'https://www.instagram.com/spark_academy_tnj/'
+export const imagery = {
+  hero: { src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-obsidian-beauty.webp', alt: 'Beauty portrait with sculptural dark hair and luminous makeup' },
+  hair: { src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-hair-editorial.webp', alt: 'Glossy dark hair styling' },
+  skin: { src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-skin-model-glow-2.webp', alt: 'Radiant young Indian model with glowing skin and soft glam makeup' },
+  nails: { src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-nail-editorial.webp', alt: 'Champagne and gold nail art' },
+  bridal: { src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-bridal-editorial.webp', alt: 'South Indian bridal beauty' },
+  academy: { src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-academy-editorial.webp', alt: 'Academy learning moment — makeup artistry practice' },
+}
+export type EditorialImage = { src: string; alt: string }
+export const serviceCategories = [
+  { id: 'skin', name: 'Skin & Beauty', line: 'A ritual of radiance.', description: 'From a quick refresh to a considered bridal ritual. Explore facial care and finishing essentials, with a conversation about what suits your skin.', image: imagery.skin, items: ['Skin and Hair Services', 'Facials', 'Express Facials', 'Maintenance Facials', 'Advanced and Bridal Facials', 'Luxury Facials', 'Threading', 'Waxing'] },
+  { id: 'hair', name: 'The Hair Atelier', line: 'A new way to wear you.', description: 'Cut, colour, texture and care. Discover styling and treatment options for women and men, and talk to us about your hair, your routine and the finish you love.', image: imagery.hair, items: ["Women's Hair Spa", "Women's Hair Treatment", 'Global Colouring', 'Hair Smoothening', 'Hair Straightening', 'Keratin', 'Botox', 'Nanoplastia', "Men's Hair Spa", "Men's Haircut and Styling", 'Head Massage', 'Hair Colouring'] },
+  { id: 'nails', name: 'Nail Art', line: 'Artistry in the details.', description: 'A quiet nude, a sculpted extension or an expressive set. Explore polish and extension options, then make the details your own.', image: imagery.nails, items: ['Gel Polish', 'Toe Polish', 'Temporary Extension', 'Soft Gel Extension', 'Polygel Extension', 'Acrylic Extension'] },
+  { id: 'makeup', name: 'Makeup Artistry', line: 'Your moment. Your expression.', description: 'From occasion-ready beauty to your wedding-day look. Begin with the mood, the outfit and the version of yourself you want to celebrate.', image: imagery.bridal, items: ['Professional Makeup', 'Bridal Makeup', 'Occasion Makeup'] },
+  { id: 'finishing', name: 'The Finishing Touches', line: 'Beautifully brought together.', description: 'Discover mehendi and hair extensions for those personal details that complete your look. Speak with our team about the possibilities.', image: imagery.hair, items: ['Mehendi', 'Hair Extensions'] },
+] as const
+export const courses = [
+  { name: 'Skin & Hair Classes', description: 'Explore the foundations of skin care and hair artistry, from thoughtful preparation to technique and finish.', highlights: 'Skin & hair foundations · Care · Styling' },
+  { name: 'Makeup Classes', description: 'Discover makeup as a creative practice. Enquire about learning preparation, application and the art of a balanced look.', highlights: 'Preparation · Application · Beauty looks' },
+  { name: 'Master Diploma Course', description: 'Explore a broader beauty learning pathway. Talk to the academy about the syllabus and the right starting point for you.', highlights: 'Beauty foundations · Artistry · Course guidance' },
+  { name: 'Nail Art Classes', description: 'Bring precision and imagination together. Enquire about nail-art learning, design and finishing techniques.', highlights: 'Design · Detail · Finish' },
+  { name: 'Hair Extension Training', description: 'Explore hair extension artistry. Ask our team about the techniques and learning content covered in this training.', highlights: 'Extension artistry · Technique · Consultation' },
+] as const
+export const serviceNames: string[] = [...new Set([...serviceCategories.flatMap(category => [...category.items]), ...menuServiceNames, 'Bridal consultation', 'Academy enquiry', 'Help me choose'])]

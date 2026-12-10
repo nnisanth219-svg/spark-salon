@@ -1,0 +1,58 @@
+import type { ReactNode } from 'react'
+import { HeadContent, Outlet, Scripts, createRootRoute, redirect, retainSearchParams } from '@tanstack/react-router'
+import { seoConfig, seoHead } from '@/lib/monstarx/seo'
+import { Header, Footer } from '@/components/site-shell'
+import { getWebsiteSnapshot } from '@/server/cms'
+import { getEditorAccess } from '@/server/site-editor'
+import { PublishedWebsite } from '@/components/published-website'
+
+import appCss from '../styles.css?url'
+
+export const Route = createRootRoute({
+  validateSearch: (search: Record<string, unknown>): { cmsPreview?: boolean } => ({ cmsPreview: search.cmsPreview === true || search.cmsPreview === 'true' ? true : undefined }),
+  search: { middlewares: [retainSearchParams(['cmsPreview'])] },
+  beforeLoad: async ({ search }) => { if (search.cmsPreview) { const access = await getEditorAccess(); if (!access.signedIn) throw redirect({ to: '/login', search: { cmsPreview: undefined } }); if (!access.admin) throw redirect({ to: '/admin', search: { cmsPreview: undefined } }) } },
+  loaderDeps: ({ search }) => ({ preview: !!search.cmsPreview }),
+  loader: ({ deps }) => getWebsiteSnapshot({ data: { preview: deps.preview } }),
+  staleTime: 0,
+  headers: () => ({ 'Cache-Control': 'private, no-store, max-age=0' }),
+  // All page metadata remains owned by the managed SEO/GEO integration.
+  head: (ctx) => {
+    const seo = seoHead(ctx)
+    return { ...seo, links: [...seo.links, { rel: 'stylesheet', href: appCss }, { rel: 'preconnect', href: 'https://fonts.googleapis.com' }, { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' }, { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap' }, { rel: 'icon', type: 'image/x-icon', sizes: '16x16 32x32', href: '/favicon.ico?v=4' }, { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png?v=4' }, { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png?v=4' }, { rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: '/favicon.svg?v=4' }, { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png?v=4' }] }
+  },
+  shellComponent: RootDocument,
+  component: RootLayout,
+  notFoundComponent: NotFound,
+})
+
+function RootDocument({ children }: { children: ReactNode }) {
+  return (
+    <html lang={seoConfig.locale || 'en'}>
+      <head>
+        <HeadContent />
+      </head>
+      <body className="min-h-screen bg-paper text-obsidian antialiased">
+        {children}
+        <Scripts />
+      </body>
+    </html>
+  )
+}
+
+function RootLayout() {
+  const snapshot = Route.useLoaderData()
+  const { cmsPreview } = Route.useSearch()
+  return <PublishedWebsite snapshot={snapshot} preview={!!cmsPreview}><div className="salon-site"><Header /><main id="main" tabIndex={-1}><Outlet /></main><Footer /></div></PublishedWebsite>
+}
+
+function NotFound() {
+  return (
+    <main className="flex min-h-screen items-center justify-center p-8 text-center">
+      <div>
+        <h1 className="text-3xl font-semibold">Page not found</h1>
+        <p className="mt-2 text-neutral-500">The page you are looking for does not exist.</p>
+      </div>
+    </main>
+  )
+}

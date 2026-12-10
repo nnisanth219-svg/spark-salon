@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS website_image_library (id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL, current_image TEXT NOT NULL, appears_on TEXT NOT NULL, replace_image_link TEXT NOT NULL, image_description TEXT NOT NULL, collection TEXT NOT NULL);

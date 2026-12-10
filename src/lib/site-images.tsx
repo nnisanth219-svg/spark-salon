@@ -17,11 +17,19 @@ export const imageSlots: ImageSlot[] = [
 export type ImageOverride = { id:string;url:string;alt:string;credit:string;sourceUrl:string;takenOn:string;archive:boolean;updatedAt?:string;mediaRevision?:number }
 const ImageContext=createContext<ImageOverride[]>([])
 export function ImageProvider({images,children}:{images:ImageOverride[];children:ReactNode}){return <ImageContext.Provider value={images}>{children}</ImageContext.Provider>}
+const retiredEditorial = new Set([
+  'https://files.monstarx.app/pdp6m2imxo/public/images/spark-obsidian-beauty.webp',
+  'https://files.monstarx.app/pdp6m2imxo/public/images/spark-hair-editorial.webp',
+  'https://files.monstarx.app/pdp6m2imxo/public/images/spark-nail-editorial.webp',
+  'https://files.monstarx.app/pdp6m2imxo/public/images/spark-bridal-editorial.webp',
+  'https://files.monstarx.app/pdp6m2imxo/public/images/spark-academy-editorial.webp',
+])
 export function useSiteImage(id:string,fallback:{src:string;alt:string}){
   const images=useContext(ImageContext)
   const {content}=useWebsite()
   const image=images.find(item=>item.id===id)
-  return {...(image?{src:image.url,alt:image.alt}:fallback),enabled:content.media.imageSettings.find(item=>item.id===id)?.enabled!==false}
+  const current=image && !retiredEditorial.has(image.url)?image:undefined
+  return {...(current?{src:current.url,alt:current.alt}:fallback),enabled:content.media.imageSettings.find(item=>item.id===id)?.enabled!==false}
 }
 export function useImageRecord(id:string){return useContext(ImageContext).find(item=>item.id===id)}
 export function useImageRecords(){return useContext(ImageContext)}

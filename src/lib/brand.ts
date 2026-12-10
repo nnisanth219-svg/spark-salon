@@ -8,7 +8,7 @@ export const site = {
   tagline: 'Where Beauty Meets Artistry.',
   address: 'HIG-326, RR Nagar Bus Stop, Prisma Upstairs, Near New Bus Stand, Thanjavur – 613005',
   email: 'dmsparksalon@gmail.com',
-  logo: '/placeholders/spark-salon-academy-2.svg?v=4',
+  logo: '/spark-logo.svg?v=4',
   officialLogoSource: 'https://files.monstarx.app/pdp6m2imxo/public/uploads/chat/r5a4lewm1g/SPARK_LOGO_JUNE_16_2025.jpg.jpg',
   academyArtwork: 'https://files.monstarx.app/pdp6m2imxo/public/uploads/chat/5c8qb1d65f/Spark_academy_1_.png',
   directions: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent('SPARK SALON & ACADEMY, HIG-326, RR Nagar Bus Stop, Prisma Upstairs, Near New Bus Stand, Thanjavur 613005, Tamil Nadu, India')}`,
@@ -19,12 +19,12 @@ export function whatsapp(message: string) {
 export const appointmentWhatsApp = whatsapp('Hello SPARK SALON & ACADEMY, I would like to enquire about an appointment.')
 export const academyInstagram = 'https://www.instagram.com/spark_academy_tnj/'
 export const imagery = {
-  hero: { src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-obsidian-beauty.webp', alt: 'Beauty portrait with sculptural dark hair and luminous makeup' },
-  hair: { src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-hair-editorial.webp', alt: 'Glossy dark hair styling' },
+  hero: { src: '/photos/owner-hero.jpg', alt: 'Bridal portrait in a purple and red silk saree with gold temple jewellery' },
+  hair: { src: '/photos/owner-hair.jpg', alt: 'Long, straight, glossy black hair after a smoothing treatment' },
   skin: { src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-skin-model-glow-2.webp', alt: 'Radiant young Indian model with glowing skin and soft glam makeup' },
-  nails: { src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-nail-editorial.webp', alt: 'Champagne and gold nail art' },
-  bridal: { src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-bridal-editorial.webp', alt: 'South Indian bridal beauty' },
-  academy: { src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-academy-editorial.webp', alt: 'Academy learning moment — makeup artistry practice' },
+  nails: { src: '/photos/owner-nails.jpg', alt: 'Burgundy and gold nail art with a red stone and pearls' },
+  bridal: { src: '/photos/owner-bridal.jpg', alt: 'Bridal makeup with a maang tikka, jhumkas and a coral silk saree' },
+  academy: { src: '/photos/owner-academy.jpg', alt: 'Spark Academy students holding their course certificates in the salon' },
 }
 export type EditorialImage = { src: string; alt: string }
 export const serviceCategories = [

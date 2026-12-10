@@ -19,13 +19,17 @@ export function sourceUrl(sourceId: string) { return sourceById.get(sourceId)?.u
 export function contentFor(sourceId: string) { return selectedContent.find(content => content.sourceId === sourceId) }
 export function displayDate(date: string) { return date ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(date)) : '' }
 
-export const photos = chosenPhotos.filter(photo => photo.role !== 'video-poster').map(photo => ({
+const ownerPortfolio = [
+  { id: 'owner-bridal-braid', src: '/photos/owner-bridal-braid.jpg', alt: 'Bridal braid dressed with jasmine and hair jewellery', credit: 'Spark Salon', sourceId: '', width: 1500, height: 2000, role: 'photo', sourceUrl: '', date: '', isPromotion: false, category: 'Bridal' as const },
+  { id: 'owner-hair-straight', src: '/photos/owner-hair-straight.jpg', alt: 'Long, straight dark brown hair with a glossy finish', credit: 'Spark Salon', sourceId: '', width: 1500, height: 2000, role: 'photo', sourceUrl: '', date: '', isPromotion: false, category: 'Hair' as const },
+]
+export const photos = [...ownerPortfolio, ...chosenPhotos.filter(photo => photo.role !== 'video-poster').map(photo => ({
   ...photo,
   sourceUrl: sourceUrl(photo.sourceId),
   date: contentFor(photo.sourceId)?.publishedAt ?? '',
   isPromotion: /SPECIAL OFFER|FREE NAIL ART/i.test(contentFor(photo.sourceId)?.text ?? ''),
-  category: /BRIDAL/i.test(contentFor(photo.sourceId)?.text ?? '') ? 'Bridal' : 'Nails',
-}))
+  category: /BRIDAL/i.test(contentFor(photo.sourceId)?.text ?? '') ? 'Bridal' as const : 'Nails' as const,
+}))]
 export type SalonPhoto = (typeof photos)[number]
 export const videos = chosenVideos.map(video => ({
   ...video,

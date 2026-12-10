@@ -51,7 +51,7 @@ function PhotoForm({ image, reconciled }: { image: LibraryImage; reconciled: () 
   const save = useAction(uploadWebsiteImage, {
     validate: input => validateInput(imageFormSchema, input?.data),
     onSuccess: () => {
-      setMessage('Saved. This photo is now updated everywhere listed above.')
+      setMessage('Saved as a private draft. It is not on the live website yet. Click Publish Changes above, then refresh the live page.')
       setLocalError(''); setFile(null)
       if (input.current) input.current.value = ''
     },

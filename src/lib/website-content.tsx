@@ -55,7 +55,7 @@ export const defaultContent:WebsiteContent = {
   business:{name:site.name,tagline:site.tagline,address:site.address,phone:site.phone,email:site.email,academyEmail:'',whatsappNumber:'917845173998',instagram:site.instagram,academyInstagram},
   copy:defaultCopy, actions:defaultActions,
   offerings:{membershipCardPrice,categories:serviceCategories.map(({id,name,line,description,items})=>({id,name,line,description,items:[...items]})),menu:menuSections.map(s=>({...s,note:s.note??'',rows:s.rows.map(r=>({...r,variant:r.variant??''}))})),courses:courses.map(c=>({...c}))},
-  media:{photos:photos.map(({id,src,alt,credit,sourceUrl,date,isPromotion,category,width,height})=>({id,src,alt,credit,sourceUrl,date:date.slice(0,10),isPromotion,category:category as 'Nails'|'Bridal',width,height,enabled:true})),videos:videos.map(v=>({id:v.id,label:v.label,description:v.description,credit:v.credit,isReplacement:false,url:v.url,src:v.src??'',posterSrc:v.poster?.src??'',posterAlt:v.poster?.alt??'',date:v.date.slice(0,10),isPromotion:v.isPromotion,category:v.category as 'Nails'|'Hair'|'Bridal',enabled:true})),academyPhotos:academyDefaults,academyVideos:[],spotlight:spotlightDefault,featuredVideo:{...spotlightDefault,posterSrc:'',posterAlt:'',loop:false},imageSettings:[...Object.keys(imagery),'logo','academyArtwork'].map(id=>({id,enabled:true}))},
+  media:{photos:photos.map(({id,src,alt,credit,sourceUrl,date,isPromotion,category,width,height})=>({id,src,alt,credit,sourceUrl,date:date.slice(0,10),isPromotion,category:category as 'Nails'|'Bridal'|'Hair',width,height,enabled:true})),videos:videos.map(v=>({id:v.id,label:v.label,description:v.description,credit:v.credit,isReplacement:false,url:v.url,src:v.src??'',posterSrc:v.poster?.src??'',posterAlt:v.poster?.alt??'',date:v.date.slice(0,10),isPromotion:v.isPromotion,category:v.category as 'Nails'|'Hair'|'Bridal',enabled:true})),academyPhotos:academyDefaults,academyVideos:[],spotlight:spotlightDefault,featuredVideo:{...spotlightDefault,posterSrc:'',posterAlt:'',loop:false},imageSettings:[...Object.keys(imagery),'logo','academyArtwork'].map(id=>({id,enabled:true}))},
 }
 export function resolveContent(documents:WebsiteDocument[]):WebsiteContent {
   const output={...defaultContent}
@@ -64,6 +64,8 @@ export function resolveContent(documents:WebsiteDocument[]):WebsiteContent {
     if(!row)continue
     try { const parsed=contentSchemas[key].safeParse(JSON.parse(row.value));if(parsed.success)Object.assign(output,{[key]:parsed.data}) }catch{/* Retain the preserved starting version. */}
   }
+  const ownerPhotos = defaultContent.media.photos.filter(photo => photo.id.startsWith('owner-') && !output.media.photos.some(saved => saved.id === photo.id))
+  if (ownerPhotos.length) output.media = { ...output.media, photos: [...ownerPhotos, ...output.media.photos] }
   // Expand older wording/action drafts without changing their saved replacements.
   output.copy=[...defaultCopy.filter(d=>!output.copy.some(r=>r.page===d.page && r.original===d.original)),...output.copy]
   output.actions=[...defaultActions.filter(d=>!output.actions.some(r=>r.page===d.page && r.original===d.original)),...output.actions]

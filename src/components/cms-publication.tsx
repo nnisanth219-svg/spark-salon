@@ -11,7 +11,7 @@ export function PublicationControls({ initial }: { initial: PublicationStatus })
   const [confirmed, setConfirmed] = useState(false)
   const operation = useRef('')
   const publish = useAction(publishWebsite, {
-    onSuccess: result => { if ('success' in result && result.success) { setNotice('Published successfully. The live website now uses your saved content. Open pages refresh automatically within a few seconds.'); setConfirmed(false) } },
+    onSuccess: result => { if ('success' in result && result.success) { setNotice('Published successfully. The live website now uses your saved content. Open pages refresh automatically within 15 seconds.'); setConfirmed(false) } },
     onError: message => { if (/confirm|connection/i.test(message)) setUnconfirmed(true) },
   })
   const inspect = useAction(getPublicationStatus, { onSuccess: next => {

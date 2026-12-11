@@ -23,14 +23,14 @@
 @media(max-width:380px){.header-book{font-size:11px;min-height:34px;max-height:34px;padding:0 10px;gap:4px;border-radius:999px}.header-inner{gap:6px}}
 /* Show the full homepage portrait instead of a face crop. */
 .cinematic-hero{overflow:hidden;background:#141311}
-.hero-layout{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2vw,32px);align-items:center;height:100%}
-.hero-image{position:relative;inset:auto;left:auto;right:auto;width:auto;max-width:100%;height:auto;max-height:min(760px,calc(100svh - 110px));margin-inline:auto;object-fit:contain;object-position:center center;z-index:1;background:transparent;border:0;border-radius:0;box-shadow:none;mask-image:linear-gradient(to right,transparent 0%,#000 7%,#000 93%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 7%,#000 92%,transparent 100%);mask-composite:intersect}
+.hero-layout{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(260px,.78fr);gap:clamp(20px,3vw,48px);align-items:center;height:100%}
+.hero-image{position:relative;inset:auto;left:auto;right:auto;width:auto;max-width:100%;height:auto;max-height:min(680px,calc(100svh - 168px));margin-inline:auto;object-fit:contain;object-position:center center;z-index:1;background:#141311;border:0;border-radius:0;box-shadow:none}
 .hero-shade{background:linear-gradient(90deg,#141311 0%,#141311 46%,#141311cc 68%,#14131155 100%);z-index:1;pointer-events:none}
 .hero-content{height:auto;padding-block:36px;z-index:2;min-width:0}
 .hero-content h1{max-width:640px}
-@media(min-width:1600px){.hero-image{object-position:center center;max-height:min(800px,calc(100svh - 110px))}}
-@media(max-width:1000px){.cinematic-hero{height:auto;min-height:680px}.hero-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-block:28px}.hero-image{width:auto;max-width:100%;height:auto;max-height:640px;object-position:center center}.hero-content h1{font-size:clamp(52px,7vw,78px)}.hero-bottom{margin-top:48px}}
-@media(max-width:760px){.cinematic-hero{height:auto;min-height:0;max-height:none;align-items:stretch}.hero-layout{grid-template-columns:minmax(0,1fr);gap:8px;height:auto;padding-block:8px 8px}.hero-image{order:-1;width:100%;max-width:100%;height:auto;max-height:min(64vh,540px);margin-inline:auto;object-fit:contain;object-position:center center;background:transparent}.hero-shade{background:#141311}.hero-content{height:auto;padding-top:8px;padding-bottom:22px}.hero-content h1{font-size:clamp(48px,11vw,72px)}}
+@media(min-width:1600px){.hero-image{object-position:center center;max-height:min(740px,calc(100svh - 168px))}}
+@media(max-width:1000px){.cinematic-hero{height:auto;min-height:680px}.hero-layout{grid-template-columns:minmax(0,1fr) minmax(220px,.72fr);padding-block:28px}.hero-image{width:auto;max-width:100%;height:auto;max-height:560px;object-position:center center}.hero-content h1{font-size:clamp(52px,7vw,78px)}.hero-bottom{margin-top:48px}}
+@media(max-width:760px){.cinematic-hero{height:auto;min-height:0;max-height:none;align-items:stretch}.hero-layout{grid-template-columns:minmax(0,1fr);gap:8px;height:auto;padding-block:8px 8px}.hero-image{order:-1;width:100%;max-width:100%;height:auto;max-height:min(64vh,540px);margin-inline:auto;object-fit:contain;object-position:center center;background:#141311}.hero-shade{background:#141311}.hero-content{height:auto;padding-top:8px;padding-bottom:22px}.hero-content h1{font-size:clamp(48px,11vw,72px)}}
 @media(max-width:380px){.hero-content h1{font-size:46px}}
 /* Keep Home in the header without crowding the booking button on narrower screens. */
 @media(max-width:1179px){.desktop-nav{display:none}.mobile-toggle{display:grid}.header-book{margin-left:auto;white-space:nowrap}.header-inner{align-items:center;flex-wrap:nowrap}.site-header .brand-official{flex:0 1 auto;min-width:0}.header-book{flex:0 0 auto}.mobile-toggle{flex:0 0 auto;align-self:center}}

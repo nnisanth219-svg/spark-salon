@@ -14,6 +14,7 @@ export const getWebsiteSnapshot = createServerFn({method:'GET'}).validator((inpu
     return {...draft, publicationRevision:-1, publishedAt:''}
   }
   const db = await getDb()
+  try { const { refreshWebsiteImageLibrary } = await import('./image-library.server'); await refreshWebsiteImageLibrary() } catch (error) { console.error('Could not refresh the live website images', error) }
   const row = await db.select().from(websitePublication).where(eq(websitePublication.id,'website')).get()
   if (!row) throw new Error('Published website content is temporarily unavailable.')
   const images = await db.select().from(websiteImages).where(notLike(websiteImages.id, 'asset-%'))

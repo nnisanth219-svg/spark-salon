@@ -29,7 +29,7 @@ export function PublishedWebsite({ snapshot, preview, children }: { snapshot: Pu
       } catch { /* Preserve the last published website during connection loss. */ }
       finally { running = false }
     }
-    const interval = window.setInterval(() => { void refresh() }, 5000)
+    const interval = window.setInterval(() => { void refresh() }, 15000)
     const focus = () => { void refresh() }
     window.addEventListener('focus', focus)
     document.addEventListener('visibilitychange', focus)

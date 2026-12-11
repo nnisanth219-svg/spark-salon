@@ -11,7 +11,6 @@ function snapshotImage(image: typeof websiteImages.$inferSelect): ImageOverride 
     url: image.url,
     alt: image.alt,
     updatedAt: image.updatedAt,
-    operationId: image.operationId,
     credit: image.credit,
     sourceUrl: image.sourceUrl,
     takenOn: image.takenOn,

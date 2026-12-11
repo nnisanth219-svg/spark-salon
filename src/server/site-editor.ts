@@ -1,10 +1,11 @@
 import { createServerFn } from '@tanstack/react-start'
-import { eq, notLike, notInArray, sql } from 'drizzle-orm'
+import { and, eq, like, notLike, notInArray, sql } from 'drizzle-orm'
 import { getDb } from '@/lib/db'
 import { currentUser } from '@/lib/session.server'
 import { storePublicFile } from '@/lib/storage'
 import { user, websiteImages, websiteDocuments, websiteImageLibrary, websiteMediaRevision } from '@/db/schema'
 import { buildImageLibrary } from '@/lib/image-library'
+import { imagery } from '@/lib/brand'
 import { publishSavedImage } from './live-publication'
 import { imageFormSchema } from '@/lib/site-images'
 import { validateInput } from '@/lib/monstarx/validation'
@@ -26,6 +27,15 @@ export const getWebsiteDraft = createServerFn({ method: 'GET' }).handler(async (
   // Read the replacement revision first: a concurrent write must invalidate
   // an editor snapshot rather than let an old draft hide the replacement.
   const mediaRevision = (await db.select().from(websiteMediaRevision).where(eq(websiteMediaRevision.id, 'media')).get())?.revision ?? -1
+  const staleHero = await db.select().from(websiteImages).where(and(eq(websiteImages.id, 'hero'), like(websiteImages.url, '%/photos/owner-hero.jpg%'))).get()
+  if (staleHero) {
+    await db.update(websiteImages).set({
+      url: imagery.hero.src,
+      alt: imagery.hero.alt,
+      updatedAt: new Date().toISOString(),
+    }).where(eq(websiteImages.id, 'hero'))
+    await publishSavedImage('hero')
+  }
   const [images, documents] = await Promise.all([
     db.select().from(websiteImages).where(notLike(websiteImages.id, 'asset-%')),
     db.select().from(websiteDocuments),

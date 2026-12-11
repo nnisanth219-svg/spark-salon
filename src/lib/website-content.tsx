@@ -110,9 +110,9 @@ export function useWebsiteCopy(page:string){
       if(action){
         if(action.label!==action.original){props.children=[action.label,...Children.toArray(element.props.children).filter(c=>isValidElement(c)&&!nodeText(c))];if(element.props['aria-label'])props['aria-label']=action.label}
         if(action.destination){
-          const {to:_to,href:_href,search:_search,hash:_hash,...rest}={...element.props,...props}
-          if(action.destination.startsWith('/')){const url=new URL(action.destination,'https://spark-salon.monstarx.app');return createElement(Link,{...rest,key:element.key,to:url.pathname,search:(previous:Record<string,unknown>)=>({...previous,...Object.fromEntries(url.searchParams)}),hash:url.hash.slice(1),target:undefined})}
-          return createElement('a',{...rest,key:element.key,href:action.destination,rel:'noopener noreferrer'})
+          const {to:_to,href:_href,search:_search,hash:_hash,title,...rest}={...element.props,...props}
+          if(action.destination.startsWith('/')){const url=new URL(action.destination,'https://spark-salon.monstarx.app');return createElement(Link,{...rest,...(typeof title==='string'?{title}:{}),key:element.key,to:url.pathname,search:((previous:Record<string,unknown>)=>({...previous,...Object.fromEntries(url.searchParams)})) as never,hash:url.hash.slice(1),target:undefined})}
+          return createElement('a',{...rest,...(typeof title==='string'?{title}:{}),key:element.key,href:action.destination,rel:'noopener noreferrer'})
         }
       }
     }

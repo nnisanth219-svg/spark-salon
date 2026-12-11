@@ -2,7 +2,7 @@ import { createServerFn } from '@tanstack/react-start'
 import { eq, notLike, notInArray, sql } from 'drizzle-orm'
 import { getDb } from '@/lib/db'
 import { currentUser } from '@/lib/session.server'
-import { storePublicFile } from '@/lib/storage'
+import { storage } from '@/lib/storage'
 import { user, websiteImages, websiteDocuments, websiteImageLibrary, websiteMediaRevision } from '@/db/schema'
 import { buildImageLibrary } from '@/lib/image-library'
 import { publishSavedImage } from './live-publication'
@@ -108,7 +108,7 @@ export const uploadWebsiteImage = createServerFn({ method: 'POST' }).validator((
   const webp = String.fromCharCode(...head.slice(0, 4)) === 'RIFF' && String.fromCharCode(...head.slice(8, 12)) === 'WEBP'
   if (!((file.type === 'image/jpeg' && jpg) || (file.type === 'image/png' && png) || (file.type === 'image/webp' && webp))) return { error: 'The image file is invalid. Choose a valid JPG, PNG or WebP.' }
     const ext = file.type === 'image/jpeg' ? 'jpg' : file.type === 'image/png' ? 'png' : 'webp'
-    url = await storePublicFile(`public/website/${crypto.randomUUID()}.${ext}`, bytes, file.type)
+    url = (await storage.put(`public/website/${crypto.randomUUID()}.${ext}`, bytes, { contentType: file.type })).url
   }
     const values = { operationId, url, alt: String(data.get('alt')).trim(), credit: String(data.get('credit') ?? '').trim(), sourceUrl: String(data.get('sourceUrl') ?? '').trim(), takenOn: String(data.get('takenOn') ?? ''), archive: data.get('archive') === 'true', updatedAt: new Date().toISOString() }
     await db.insert(websiteImages).values({ id, ...values }).onConflictDoUpdate({ target: websiteImages.id, set: values })

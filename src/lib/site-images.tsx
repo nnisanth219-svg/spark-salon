@@ -14,7 +14,7 @@ export const imageSlots: ImageSlot[] = [
   ...photos.map((p,i)=>({id:`photo-${p.id}`,label:`Real-work photograph ${i+1} · ${p.category}`,src:p.src,alt:p.alt,kind:'photo' as const})),
   ...videos.flatMap((v,i)=>v.poster?[{id:`poster-${v.id}`,label:`Film cover ${i+1} · ${v.label}`,src:v.poster.src,alt:v.poster.alt,kind:'poster' as const}]:[]),
 ]
-export type ImageOverride = { id:string;url:string;alt:string;credit:string;sourceUrl:string;takenOn:string;archive:boolean;updatedAt?:string;mediaRevision?:number }
+export type ImageOverride = { id:string;url:string;alt:string;credit:string;sourceUrl:string;takenOn:string;archive:boolean;updatedAt?:string;mediaRevision?:number;operationId?:string }
 const ImageContext=createContext<ImageOverride[]>([])
 export function ImageProvider({images,children}:{images:ImageOverride[];children:ReactNode}){return <ImageContext.Provider value={images}>{children}</ImageContext.Provider>}
 const retiredEditorial = new Set([

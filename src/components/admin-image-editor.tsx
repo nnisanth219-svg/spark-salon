@@ -8,6 +8,7 @@ import { academyPhotos } from '@/lib/academy-media'
 import { ReplacementPicker } from '@/components/replacement-picker'
 import { validateInput } from '@/lib/monstarx/validation'
 import { inspectImageSave, uploadWebsiteImage } from '@/server/site-editor'
+import { mediaSrc } from '@/lib/media-src'
 
 export function ImageEditor({ slot }: { slot: ImageSlot }) {
   const [generation, setGeneration] = useState(0)
@@ -52,7 +53,7 @@ function ImageForm({ slot, reconciled }: { slot: ImageSlot; reconciled: () => vo
   const errorId = `image-error-${slot.id}`
   const cls = 'mt-2 block w-full rounded border border-neutral-400 bg-white px-3 py-2 text-neutral-900'
   return <form id={`image-${slot.id}`} onSubmit={submit} className="min-w-0 scroll-mt-32 rounded-xl border border-neutral-300 bg-white p-5 text-neutral-900 shadow-sm">
-    <h3 className="text-xl">{slot.label}</h3><p className="mt-3 text-xs font-semibold uppercase tracking-wide text-neutral-600">Current website image</p><img src={current.src} alt={current.alt} className="mt-4 h-48 w-full rounded bg-neutral-100 object-contain" />
+    <h3 className="text-xl">{slot.label}</h3><p className="mt-3 text-xs font-semibold uppercase tracking-wide text-neutral-600">Current website image</p><img src={mediaSrc(current.src)} alt={current.alt} className="mt-4 h-48 w-full rounded bg-neutral-100 object-contain" />
     <p className="mt-3 text-xs text-neutral-600">{slot.kind === 'photo' ? 'Real salon work only. For a replacement, update its own credit, source and date below.' : slot.kind === 'poster' ? 'Cover for this film only; change the video separately under Video stories.' : slot.kind === 'brand' ? 'Brand artwork.' : 'Editorial inspiration, not a client result.'} JPG / JPEG, PNG or WebP, up to 5 MB. Select a replacement below, then save to change this exact image everywhere it is used.</p>
     <fieldset disabled={!save.ready || save.pending || blocked} className="mt-4 space-y-4">
       <ReplacementPicker key={pickerVersion} inputRef={input} name="file" onFileChange={setSelection} />

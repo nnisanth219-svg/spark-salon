@@ -3,6 +3,7 @@ import { Link, useRouterState } from '@tanstack/react-router'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { useBrand, useWebsiteCopy } from '@/lib/website-content'
 import { useSiteImage } from '@/lib/site-images'
+import { mediaSrc } from '@/lib/media-src'
 import { academyInstagram } from '@/lib/brand'
 
 const navigation = [
@@ -13,7 +14,7 @@ const navigation = [
 export function Brand() {
   const { site } = useBrand()
   const logo = useSiteImage('logo', { src: site.logo, alt: 'SPARK Salon & Academy — official logo' })
-  return <span className="brand brand-official"><img src={logo.src} alt={logo.alt} width="1240" height="515" fetchPriority="high" /></span>
+  return <span className="brand brand-official"><img src={mediaSrc(logo.src)} alt={logo.alt} width="1240" height="515" fetchPriority="high" /></span>
 }
 export function Header() {
   const edit = useWebsiteCopy('all')

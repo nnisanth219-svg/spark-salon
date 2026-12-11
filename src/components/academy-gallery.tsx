@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Expand, X } from 'lucide-react'
 import { academyInstagramUrl } from '@/lib/academy-media'
 import { useAcademyPhotos } from '@/lib/site-images'
+import { mediaSrc } from '@/lib/media-src'
 import { useWebsiteCopy } from '@/lib/website-content'
 
 export function AcademyGallery({ homepage = false }: { homepage?: boolean }) {
@@ -84,7 +85,7 @@ export function AcademyGallery({ homepage = false }: { homepage?: boolean }) {
               onClick={() => setActive(index)}
               aria-label={`Enlarge academy photograph ${index + 1}`}
             >
-              <img src={photo.src} width={photo.width} height={photo.height} loading="lazy" alt={photo.alt} />
+              <img src={mediaSrc(photo.src)} width={photo.width} height={photo.height} loading="lazy" alt={photo.alt} />
               <span className="photo-expand" aria-hidden="true">
                 <Expand size={17} />
               </span>
@@ -142,7 +143,7 @@ export function AcademyGallery({ homepage = false }: { homepage?: boolean }) {
               </button>
             </header>
             <div className="dialog-photo-wrap">
-              <img src={selected.src} width={selected.width} height={selected.height} alt={selected.alt} />
+              <img src={mediaSrc(selected.src)} width={selected.width} height={selected.height} alt={selected.alt} />
             </div>
             <div className="dialog-photo-info" aria-live="polite">
               <p>

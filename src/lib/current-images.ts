@@ -6,10 +6,10 @@ export const currentHero = {
 
 export const academyCertificatePhotos: Record<string, { src: string; alt: string }> = {
   'academy-1': { src: '/photos/owner-academy-1.jpg', alt: 'Spark Academy student receiving a course certificate in the salon' },
-  'academy-2': { src: '/photos/owner-academy-2.jpg', alt: 'Spark Academy student in a purple kurta holding a course certificate' },
-  'academy-3': { src: '/photos/owner-academy-3.jpg', alt: 'Spark Academy student in a teal dress holding a course certificate' },
-  'academy-4': { src: '/photos/owner-academy-4.jpg', alt: 'Spark Academy student in a pink saree holding a course certificate' },
-  'academy-5': { src: '/photos/owner-academy-5.jpg', alt: 'Spark Academy graduate holding an advanced makeup course certificate' },
+  'academy-2': { src: 'https://files.monstarx.app/pdp6m2imxo/public/ai/l5ls5lyd5k35.webp', alt: 'Spark Academy student in a purple kurta holding a course certificate' },
+  'academy-3': { src: 'https://files.monstarx.app/pdp6m2imxo/public/ai/6llclpeo9i8c.webp', alt: 'Spark Academy student in a teal dress holding a course certificate' },
+  'academy-4': { src: 'https://files.monstarx.app/pdp6m2imxo/public/ai/kz2sfckxtudo.webp', alt: 'Spark Academy student in a pink saree holding a course certificate' },
+  'academy-5': { src: 'https://files.monstarx.app/pdp6m2imxo/public/ai/cilms52x8l9x.webp', alt: 'Spark Academy graduate holding an advanced makeup course certificate' },
 }
 
 const retiredAcademyImages = [

@@ -1,7 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { and, eq } from 'drizzle-orm'
 import { getDb } from '@/lib/db'
-import { storage } from '@/lib/storage'
+import { storeUploadedFile } from '@/lib/upload-file.server'
 import { websiteDocuments, websiteImages, websiteMediaRevision } from '@/db/schema'
 import { getEditorAccess } from './site-editor'
 import { contentSchemas } from '@/lib/website-content'
@@ -72,7 +72,7 @@ export const uploadLibraryMedia = createServerFn({method:'POST'}).validator((inp
   if (!valid) return {error:'The file contents do not match its format. Choose a valid media file.'}
   const ext = file.type === 'video/mp4' ? 'mp4' : file.type === 'image/jpeg' ? 'jpg' : file.type === 'image/png' ? 'png' : 'webp'
   try {
-    const url = (await storage.put(`public/website/library/${operationId}.${ext}`, bytes, { contentType: file.type })).url
+    const url = await storeUploadedFile(`public/website/library/${operationId}.${ext}`, bytes, file.type)
     await db.insert(websiteImages).values({id,url,alt:file.name.slice(0,200),credit:'',sourceUrl:'',takenOn:'',archive:false,operationId,updatedAt:new Date().toISOString()}).onConflictDoNothing()
     return {success:true,url}
   } catch (error) {console.error('Media upload could not be confirmed',error); return {error:'Upload could not be confirmed. Check saved upload before trying again.'}}

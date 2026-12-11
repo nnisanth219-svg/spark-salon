@@ -6,6 +6,8 @@ import { storePublicFile } from '@/lib/storage'
 import { user, websiteImages, websiteDocuments, websiteImageLibrary, websiteMediaRevision } from '@/db/schema'
 import { buildImageLibrary } from '@/lib/image-library'
 import { imagery } from '@/lib/brand'
+import { academyPhotos } from '@/lib/academy-media'
+import { isRetiredAcademyImage } from '@/lib/site-images'
 import { publishSavedImage } from './live-publication'
 import { imageFormSchema } from '@/lib/site-images'
 import { validateInput } from '@/lib/monstarx/validation'
@@ -17,16 +19,8 @@ export const getWebsiteImages = createServerFn({ method: 'GET' }).handler(async 
   catch (error) { console.error('Could not load website images', error); return [] }
 })
 
-// Refresh the Manage → Admin index from the resolved public content. Direct
-// image-address edits there update websiteImages via a database trigger. Mark
-// refreshes with syncedImage so they are not mistaken for user edits.
-export const getWebsiteDraft = createServerFn({ method: 'GET' }).handler(async () => {
-  const access = await getEditorAccess()
-  if (!access.admin) throw new Error('Administrator access is required.')
+async function replaceStaleWebsiteImages() {
   const db = await getDb()
-  // Read the replacement revision first: a concurrent write must invalidate
-  // an editor snapshot rather than let an old draft hide the replacement.
-  const mediaRevision = (await db.select().from(websiteMediaRevision).where(eq(websiteMediaRevision.id, 'media')).get())?.revision ?? -1
   const staleHero = await db.select().from(websiteImages).where(and(eq(websiteImages.id, 'hero'), like(websiteImages.url, '%/photos/owner-hero.jpg%'))).get()
   if (staleHero) {
     await db.update(websiteImages).set({
@@ -36,6 +30,41 @@ export const getWebsiteDraft = createServerFn({ method: 'GET' }).handler(async (
     }).where(eq(websiteImages.id, 'hero'))
     await publishSavedImage('hero')
   }
+  const staleAcademy = await db.select().from(websiteImages).where(and(eq(websiteImages.id, 'academy'), like(websiteImages.url, '%spark-academy-editorial.webp%'))).get()
+  if (staleAcademy) {
+    await db.update(websiteImages).set({
+      url: imagery.academy.src,
+      alt: imagery.academy.alt,
+      updatedAt: new Date().toISOString(),
+    }).where(eq(websiteImages.id, 'academy'))
+    await publishSavedImage('academy')
+  }
+  const academyRows = await db.select().from(websiteImages).where(like(websiteImages.id, 'photo-academy-%'))
+  for (const row of academyRows) {
+    if (!isRetiredAcademyImage(row.url)) continue
+    const photo = academyPhotos.find(item => `photo-${item.id}` === row.id)
+    if (!photo) {
+      await db.delete(websiteImages).where(eq(websiteImages.id, row.id))
+      continue
+    }
+    await db.update(websiteImages).set({
+      url: photo.src,
+      alt: photo.alt,
+      updatedAt: new Date().toISOString(),
+    }).where(eq(websiteImages.id, row.id))
+    await publishSavedImage(row.id)
+  }
+}
+
+// Refresh the Manage → Admin index from the resolved public content. Direct
+// image-address edits there update websiteImages via a database trigger. Mark
+// refreshes with syncedImage so they are not mistaken for user edits.
+export async function refreshWebsiteImageLibrary() {
+  const db = await getDb()
+  await replaceStaleWebsiteImages()
+  // Read the replacement revision first: a concurrent write must invalidate
+  // an editor snapshot rather than let an old draft hide the replacement.
+  const mediaRevision = (await db.select().from(websiteMediaRevision).where(eq(websiteMediaRevision.id, 'media')).get())?.revision ?? -1
   const [images, documents] = await Promise.all([
     db.select().from(websiteImages).where(notLike(websiteImages.id, 'asset-%')),
     db.select().from(websiteDocuments),
@@ -65,6 +94,12 @@ export const getWebsiteDraft = createServerFn({ method: 'GET' }).handler(async (
     }
   } catch (error) { console.error('Could not refresh the website image index', error) }
   return { images, documents, mediaRevision }
+}
+
+export const getWebsiteDraft = createServerFn({ method: 'GET' }).handler(async () => {
+  const access = await getEditorAccess()
+  if (!access.admin) throw new Error('Administrator access is required.')
+  return refreshWebsiteImageLibrary()
 })
 
 export const getEditorAccess = createServerFn({ method: 'GET' }).handler(async () => {

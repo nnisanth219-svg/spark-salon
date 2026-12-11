@@ -24,12 +24,25 @@ const retiredEditorial = new Set([
   'https://files.monstarx.app/pdp6m2imxo/public/images/spark-bridal-editorial.webp',
   'https://files.monstarx.app/pdp6m2imxo/public/images/spark-academy-editorial.webp',
 ])
+const retiredAcademyImages = [
+  'spark-academy-editorial.webp',
+  'spark-hair-editorial.webp',
+  'spark-skin-editorial.webp',
+  'spark-nail-editorial.webp',
+  'spark-bridal-editorial.webp',
+  'spark-obsidian-beauty.webp',
+  'spark-skin-model-glow.webp',
+]
+export function isRetiredAcademyImage(url: string) {
+  return retiredAcademyImages.some(name => url.includes(name))
+}
 export function useSiteImage(id:string,fallback:{src:string;alt:string}){
   const images=useContext(ImageContext)
   const {content}=useWebsite()
   const image=images.find(item=>item.id===id)
   const previousHero = id === 'hero' && !!image && (image.url === '/photos/owner-hero.jpg' || image.url.endsWith('/photos/owner-hero.jpg') || image.url.includes('/photos/owner-hero.jpg'))
-  const current=image && !retiredEditorial.has(image.url) && !previousHero?image:undefined
+  const previousAcademy = id === 'academy' && !!image && isRetiredAcademyImage(image.url)
+  const current=image && !retiredEditorial.has(image.url) && !previousHero && !previousAcademy && !(id === 'academy' && isRetiredAcademyImage(image.url))?image:undefined
   return {...(current?{src:current.url,alt:current.alt}:fallback),enabled:content.media.imageSettings.find(item=>item.id===id)?.enabled!==false}
 }
 export function useImageRecord(id:string){return useContext(ImageContext).find(item=>item.id===id)}
@@ -38,7 +51,7 @@ export function useEditorialImage(fallback:{src:string;alt:string}){const slot=i
 export function useAcademyPhotos(includeDisabled=false){
   const images=useContext(ImageContext),{content,documents}=useWebsite(),document=documents.find(d=>d.id==='media')
   return content.media.academyPhotos.filter(p=>includeDisabled||p.enabled).map(photo=>{
-    const r=images.find(i=>i.id===`photo-${photo.id}`&&isMediaOverrideNewer(i,document))
+    const r=images.find(i=>i.id===`photo-${photo.id}`&&isMediaOverrideNewer(i,document)&&!isRetiredAcademyImage(i.url))
     return r?{...photo,src:r.url,alt:r.alt,credit:r.credit,sourceUrl:r.sourceUrl,date:r.takenOn,isPromotion:r.archive}:photo
   })
 }

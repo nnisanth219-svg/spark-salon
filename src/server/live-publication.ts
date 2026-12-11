@@ -2,6 +2,7 @@ import { eq } from 'drizzle-orm'
 import { getDb } from '@/lib/db'
 import { websiteDocuments, websiteImages, websiteImageLibrary, websiteMediaRevision, websitePublication } from '@/db/schema'
 import { parseSnapshot } from '@/lib/cms'
+import { libraryImageSrc } from '@/lib/media-src'
 import type { ImageOverride } from '@/lib/site-images'
 import type { WebsiteDocument } from '@/lib/website-content'
 
@@ -45,9 +46,9 @@ export async function publishSavedImage(id: string) {
     publishedAt: new Date().toISOString(),
   }).where(eq(websitePublication.id, 'website'))
   await db.update(websiteImageLibrary).set({
-    currentImage: image.url,
+    currentImage: libraryImageSrc(image.url),
     imageDescription: image.alt,
-    syncedImage: image.url,
+    syncedImage: libraryImageSrc(image.url),
   }).where(eq(websiteImageLibrary.id, id))
 }
 

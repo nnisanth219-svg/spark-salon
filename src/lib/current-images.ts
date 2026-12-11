@@ -1,7 +1,7 @@
 // Current website images. Automatic placeholder and stand-in addresses are not owner replacements.
 export const currentHero = {
-  src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-obsidian-beauty.webp?v=home-20261211',
-  alt: 'Editorial beauty portrait with sculptural dark hair and luminous makeup',
+  src: '/hero-model.jpg',
+  alt: 'Stylish modern beauty portrait with glowing skin and soft glam makeup',
 }
 
 export const academyCertificatePhotos: Record<string, { src: string; alt: string }> = {
@@ -33,7 +33,7 @@ export function isPlaceholderImage(url: string) {
 export function isStaleSlotImage(id: string, url: string) {
   if (!url) return true
   if (isPlaceholderImage(url)) return true
-  if (id === 'hero' && (url.includes('/photos/owner-hero.jpg') || url.includes('/hero-model.jpg'))) return true
+  if (id === 'hero' && (url.includes('/photos/owner-hero.jpg') || url.includes('spark-obsidian-beauty.webp'))) return true
   if (id === 'logo' && (url.includes('spark-salon-academy') || url.includes('/placeholders/'))) return true
   if (id === 'academy' && isRetiredAcademyImage(url)) return true
   return false

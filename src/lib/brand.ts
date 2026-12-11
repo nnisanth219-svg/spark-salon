@@ -19,7 +19,7 @@ export function whatsapp(message: string) {
 export const appointmentWhatsApp = whatsapp('Hello SPARK SALON & ACADEMY, I would like to enquire about an appointment.')
 export const academyInstagram = 'https://www.instagram.com/spark_academy_tnj/'
 export const imagery = {
-  hero: { src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-obsidian-beauty.webp?v=home-20261211', alt: 'Editorial beauty portrait with sculptural dark hair and luminous makeup' },
+  hero: { src: '/hero-model.jpg', alt: 'Stylish modern beauty portrait with glowing skin and soft glam makeup' },
   hair: { src: '/photos/owner-hair.jpg', alt: 'Long, straight, glossy black hair after a smoothing treatment' },
   skin: { src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-skin-model-glow-2.webp', alt: 'Radiant young Indian model with glowing skin and soft glam makeup' },
   nails: { src: '/photos/owner-nails.jpg', alt: 'Burgundy and gold nail art with a red stone and pearls' },

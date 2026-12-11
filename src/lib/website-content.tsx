@@ -1,5 +1,5 @@
 import { Children, cloneElement, createContext, createElement, isValidElement, useContext } from 'react'
-import type { ReactNode, ReactElement, ComponentProps } from 'react'
+import type { ReactNode, ReactElement } from 'react'
 import { Link } from '@tanstack/react-router'
 import { z } from 'zod'
 import { site, serviceCategories, courses, imagery, academyInstagram } from './brand'
@@ -111,7 +111,7 @@ export function useWebsiteCopy(page:string){
         if(action.label!==action.original){props.children=[action.label,...Children.toArray(element.props.children).filter(c=>isValidElement(c)&&!nodeText(c))];if(element.props['aria-label'])props['aria-label']=action.label}
         if(action.destination){
           const {to:_to,href:_href,search:_search,hash:_hash,...rest}={...element.props,...props}
-          if(action.destination.startsWith('/')){const url=new URL(action.destination,'https://spark-salon.monstarx.app');const linkProps={...rest,key:element.key,to:url.pathname,search:(previous:Record<string,unknown>)=>({...previous,...Object.fromEntries(url.searchParams)}),hash:url.hash.slice(1),target:undefined} as unknown as ComponentProps<typeof Link>;return createElement(Link,linkProps)}
+          if(action.destination.startsWith('/')){const url=new URL(action.destination,'https://spark-salon.monstarx.app');return createElement(Link,{...rest,key:element.key,to:url.pathname,search:(previous:Record<string,unknown>)=>({...previous,...Object.fromEntries(url.searchParams)}),hash:url.hash.slice(1),target:undefined})}
           return createElement('a',{...rest,key:element.key,href:action.destination,rel:'noopener noreferrer'})
         }
       }

@@ -114,21 +114,23 @@ function PhotoForm({ image, reconciled }: { image: LibraryImage; reconciled: () 
     {message && <p role="status" className="px-4 pb-4 text-xs leading-5 text-green-800">{message}</p>}
   </article>
 }
-export function MarketingPhotos() {
+export function MarketingPhotos({ pageScope = 'media' }: { pageScope?: string }) {
   const images = useImageRecords()
   const { documents } = useWebsite()
   const library = buildImageLibrary(images, documents).filter(image => !image.id.startsWith('video-'))
   const { photoPage } = useSearch({ from: '/admin' })
   const filter: PageFilter = photoPage ?? 'All'
   const navigate = useNavigate({ from: '/admin' })
-  const visible = library.filter(image => filter === 'All' || pagesFor(image).includes(filter))
+  const scopeNames: Record<string, string> = { home: 'Homepage', about: 'About', services: 'Services', bridal: 'Bridal', academy: 'Academy', gallery: 'Gallery', contact: 'Contact', appointment: 'Appointment', pricing: 'Pricing' }
+  const belongs = (image: LibraryImage) => pageScope === 'media' ? filter === 'All' || pagesFor(image).includes(filter) : pageScope === 'shared' ? image.collection === 'Logo & branding' : image.id === 'logo' || !!scopeNames[pageScope] && image.appearsOn.toLowerCase().includes(scopeNames[pageScope].toLowerCase())
+  const visible = library.filter(belongs)
   return <section id="marketing-photos" aria-label="Marketing photos" className="my-10 min-w-0 scroll-mt-32 rounded-xl border border-neutral-300 bg-white p-4 text-neutral-900 sm:p-6">
-    <h2 className="text-3xl">Marketing photos <span className="text-lg">({visible.length} of {library.length})</span></h2>
+    <h2 className="text-3xl">{pageScope === 'media' ? 'All website images' : 'Images on this page'} <span className="text-lg">({visible.length})</span></h2>
     <p className="mt-3 max-w-3xl text-sm leading-6">Find your homepage, gallery and academy photos here. Choose a JPG, preview it and save that photo only. Replacements automatically fit the existing website shape without stretching. Changing filters keeps your unsaved choices.</p>
     <p className="mt-2 text-xs text-neutral-600">Real-work photos and editorial inspiration remain separate. A shared photo changes everywhere listed on its card.</p>
     <p className="mt-2 text-xs leading-5 text-neutral-600">In Manage → Admin → Website Image Library, you can also save a public HTTPS image address in Current image. Update the image description to match the new photo. For a replacement’s own credit and source, or to choose a JPG from your device, use the cards below. Playable video rows accept direct public MP4 addresses; to upload a video from your device use Advanced salon media below, then save the salon collection. A saved photo appears on the live website.</p>
-    <div role="group" aria-label="Filter photos by page" className="mt-5 flex flex-wrap gap-2">{(['All', 'Homepage', 'Gallery', 'Academy'] as const).map(page => <button key={page} type="button" aria-pressed={filter === page} onClick={() => { void navigate({ search: previous => ({ ...previous, photoPage: page === 'All' ? undefined : page }), hash: 'marketing-photos', resetScroll: false }) }} className={`rounded-full border px-4 py-2 text-sm font-semibold ${filter === page ? 'border-neutral-900 bg-neutral-900 text-white' : 'border-neutral-300 bg-white text-neutral-900 hover:border-neutral-900'}`}>{page} ({page === 'All' ? library.length : library.filter(image => pagesFor(image).includes(page)).length})</button>)}</div>
+    {pageScope === 'media' && <div role="group" aria-label="Filter photos by page" className="mt-5 flex flex-wrap gap-2">{(['All', 'Homepage', 'Gallery', 'Academy'] as const).map(page => <button key={page} type="button" aria-pressed={filter === page} onClick={() => { void navigate({ search: previous => ({ ...previous, photoPage: page === 'All' ? undefined : page }), hash: 'marketing-photos', resetScroll: false }) }} className={`rounded-full border px-4 py-2 text-sm font-semibold ${filter === page ? 'border-neutral-900 bg-neutral-900 text-white' : 'border-neutral-300 bg-white text-neutral-900 hover:border-neutral-900'}`}>{page} ({page === 'All' ? library.length : library.filter(image => pagesFor(image).includes(page)).length})</button>)}</div>}
     {!visible.length && <p className="mt-6 text-sm">No photos appear on this page yet.</p>}
-    <div className="mt-6 grid min-w-0 grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">{library.map(image => <div id={`marketing-${image.id}`} key={image.id} hidden={filter !== 'All' && !pagesFor(image).includes(filter)} className="min-w-0 scroll-mt-32"><MarketingPhotoCard image={image} /></div>)}</div>
+    <div className="mt-6 grid min-w-0 grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">{library.map(image => <div id={`marketing-${image.id}`} key={image.id} hidden={!belongs(image)} className="min-w-0 scroll-mt-32"><MarketingPhotoCard image={image} /></div>)}</div>
   </section>
 }

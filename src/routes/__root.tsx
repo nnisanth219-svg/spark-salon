@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { HeadContent, Outlet, Scripts, createRootRoute, redirect, retainSearchParams } from '@tanstack/react-router'
+import { HeadContent, Outlet, Scripts, createRootRoute, redirect, retainSearchParams, useRouterState } from '@tanstack/react-router'
 import { seoConfig, seoHead } from '@/lib/monstarx/seo'
 import { Header, Footer } from '@/components/site-shell'
 import { getWebsiteSnapshot } from '@/server/cms'
@@ -45,7 +45,8 @@ function RootDocument({ children }: { children: ReactNode }) {
 function RootLayout() {
   const snapshot = Route.useLoaderData()
   const { cmsPreview } = Route.useSearch()
-  return <PublishedWebsite snapshot={snapshot} preview={!!cmsPreview}><div className="salon-site"><Header /><main id="main" tabIndex={-1}><Outlet /></main><Footer /></div></PublishedWebsite>
+  const adminWorkspace = useRouterState({ select: state => state.location.pathname === '/admin' })
+  return <PublishedWebsite snapshot={snapshot} preview={!!cmsPreview}><div className="salon-site">{adminWorkspace ? <Outlet /> : <><Header /><main id="main" tabIndex={-1}><Outlet /></main><Footer /></>}</div></PublishedWebsite>
 }
 
 function NotFound() {

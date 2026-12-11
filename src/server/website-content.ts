@@ -1,10 +1,9 @@
 import { createServerFn } from '@tanstack/react-start'
 import { and, eq } from 'drizzle-orm'
 import { getDb } from '@/lib/db'
-import { storePublicFile } from '@/lib/storage'
+import { storage } from '@/lib/storage'
 import { websiteDocuments, websiteImages, websiteMediaRevision } from '@/db/schema'
 import { getEditorAccess } from './site-editor'
-import { publishSavedDocument } from './live-publication'
 import { contentSchemas } from '@/lib/website-content'
 import type { ContentKey } from '@/lib/website-content'
 import { validateInput } from '@/lib/monstarx/validation'
@@ -17,6 +16,7 @@ export const getWebsiteDocuments = createServerFn({method:'GET'}).handler(async 
   return await db.select().from(websiteDocuments)
 })
 export const saveWebsiteDocument = createServerFn({method:'POST'}).validator((input:{id:ContentKey; value:unknown; revision:number; operationId:string; mediaRevision?:number}) => input).handler(async ({data}) => {
+  const { publishSavedDocument } = await import('@/lib/live-publication.server')
   const access = await getEditorAccess()
   if (!access.admin) return {error:'Administrator access is required.'}
   if (!Object.hasOwn(contentSchemas,data.id) || !Number.isInteger(data.revision) || data.revision < 0 || !/^[\w-]{36}$/.test(data.operationId)) return {error:'Please reopen this editor before saving.'}
@@ -72,7 +72,7 @@ export const uploadLibraryMedia = createServerFn({method:'POST'}).validator((inp
   if (!valid) return {error:'The file contents do not match its format. Choose a valid media file.'}
   const ext = file.type === 'video/mp4' ? 'mp4' : file.type === 'image/jpeg' ? 'jpg' : file.type === 'image/png' ? 'png' : 'webp'
   try {
-    const url = await storePublicFile(`public/website/library/${operationId}.${ext}`,bytes,file.type)
+    const { url } = await storage.put(`public/website/library/${operationId}.${ext}`,bytes,{contentType:file.type})
     await db.insert(websiteImages).values({id,url,alt:file.name.slice(0,200),credit:'',sourceUrl:'',takenOn:'',archive:false,operationId,updatedAt:new Date().toISOString()}).onConflictDoNothing()
     return {success:true,url}
   } catch (error) {console.error('Media upload could not be confirmed',error); return {error:'Upload could not be confirmed. Check saved upload before trying again.'}}

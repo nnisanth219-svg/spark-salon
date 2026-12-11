@@ -28,7 +28,8 @@ export function useSiteImage(id:string,fallback:{src:string;alt:string}){
   const images=useContext(ImageContext)
   const {content}=useWebsite()
   const image=images.find(item=>item.id===id)
-  const current=image && !retiredEditorial.has(image.url)?image:undefined
+  const previousHero = id === 'hero' && !!image && (image.url === '/photos/owner-hero.jpg' || image.url.endsWith('/photos/owner-hero.jpg') || image.url.includes('/photos/owner-hero.jpg'))
+  const current=image && !retiredEditorial.has(image.url) && !previousHero?image:undefined
   return {...(current?{src:current.url,alt:current.alt}:fallback),enabled:content.media.imageSettings.find(item=>item.id===id)?.enabled!==false}
 }
 export function useImageRecord(id:string){return useContext(ImageContext).find(item=>item.id===id)}

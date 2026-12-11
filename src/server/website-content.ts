@@ -1,9 +1,10 @@
 import { createServerFn } from '@tanstack/react-start'
 import { and, eq } from 'drizzle-orm'
 import { getDb } from '@/lib/db'
-import { storage } from '@/lib/storage'
+import { storePublicFile } from '@/lib/storage'
 import { websiteDocuments, websiteImages, websiteMediaRevision } from '@/db/schema'
 import { getEditorAccess } from './site-editor'
+import { publishSavedDocument } from './live-publication'
 import { contentSchemas } from '@/lib/website-content'
 import type { ContentKey } from '@/lib/website-content'
 import { validateInput } from '@/lib/monstarx/validation'
@@ -24,7 +25,10 @@ export const saveWebsiteDocument = createServerFn({method:'POST'}).validator((in
   const db = await getDb()
   try {
     const current = await db.select().from(websiteDocuments).where(eq(websiteDocuments.id,data.id)).get()
-    if (current?.operationId === data.operationId) return {success:true, revision:current.revision}
+    if (current?.operationId === data.operationId) {
+      await publishSavedDocument(data.id)
+      return {success:true, revision:current.revision}
+    }
     if (data.id === 'media') {
       const mediaState = await db.select().from(websiteMediaRevision).where(eq(websiteMediaRevision.id, 'media')).get()
       if (!Number.isInteger(data.mediaRevision) || data.mediaRevision !== mediaState?.revision) return {error:'Website photo or video replacements changed while this draft was open. Your draft is kept. Open Website admin in a new tab to review the latest collection before editing again.'}
@@ -34,6 +38,7 @@ export const saveWebsiteDocument = createServerFn({method:'POST'}).validator((in
       ? await db.insert(websiteDocuments).values({id:data.id,...values}).onConflictDoNothing().returning()
       : await db.update(websiteDocuments).set(values).where(and(eq(websiteDocuments.id,data.id),eq(websiteDocuments.revision,data.revision))).returning()
     if (!saved.length) return {error:'This section changed in another window. Your draft is kept here. Open the saved version below and compare before saving again.'}
+    await publishSavedDocument(data.id)
     return {success:true,revision:values.revision}
   } catch (error) {
     if (data.id === 'media') {
@@ -67,8 +72,8 @@ export const uploadLibraryMedia = createServerFn({method:'POST'}).validator((inp
   if (!valid) return {error:'The file contents do not match its format. Choose a valid media file.'}
   const ext = file.type === 'video/mp4' ? 'mp4' : file.type === 'image/jpeg' ? 'jpg' : file.type === 'image/png' ? 'png' : 'webp'
   try {
-    const result = await storage.put(`public/website/library/${operationId}.${ext}`,bytes,{contentType:file.type})
-    await db.insert(websiteImages).values({id,url:result.url,alt:file.name.slice(0,200),credit:'',sourceUrl:'',takenOn:'',archive:false,operationId,updatedAt:new Date().toISOString()}).onConflictDoNothing()
-    return {success:true,url:result.url}
+    const url = await storePublicFile(`public/website/library/${operationId}.${ext}`,bytes,file.type)
+    await db.insert(websiteImages).values({id,url,alt:file.name.slice(0,200),credit:'',sourceUrl:'',takenOn:'',archive:false,operationId,updatedAt:new Date().toISOString()}).onConflictDoNothing()
+    return {success:true,url}
   } catch (error) {console.error('Media upload could not be confirmed',error); return {error:'Upload could not be confirmed. Check saved upload before trying again.'}}
 })

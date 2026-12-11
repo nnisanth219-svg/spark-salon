@@ -2,9 +2,10 @@ import { createServerFn } from '@tanstack/react-start'
 import { eq, notLike, notInArray, sql } from 'drizzle-orm'
 import { getDb } from '@/lib/db'
 import { currentUser } from '@/lib/session.server'
-import { storage } from '@/lib/storage'
+import { storePublicFile } from '@/lib/storage'
 import { user, websiteImages, websiteDocuments, websiteImageLibrary, websiteMediaRevision } from '@/db/schema'
 import { buildImageLibrary } from '@/lib/image-library'
+import { publishSavedImage } from './live-publication'
 import { imageFormSchema } from '@/lib/site-images'
 import { validateInput } from '@/lib/monstarx/validation'
 
@@ -92,7 +93,10 @@ export const uploadWebsiteImage = createServerFn({ method: 'POST' }).validator((
   if (!slot || id.startsWith('video-')) return { error: 'This photo is no longer on the website. Refresh the editor to see the latest photos.' }
   const existing = allImages.find(image => image.id === id)
   const operationId = String(data.get('operationId'))
-  if (existing?.operationId === operationId) return { success: true }
+  if (existing?.operationId === operationId) {
+    await publishSavedImage(id)
+    return { success: true }
+  }
   const file = data.get('file')
   let url = existing?.url ?? slot.currentImage
   try {
@@ -104,11 +108,11 @@ export const uploadWebsiteImage = createServerFn({ method: 'POST' }).validator((
   const webp = String.fromCharCode(...head.slice(0, 4)) === 'RIFF' && String.fromCharCode(...head.slice(8, 12)) === 'WEBP'
   if (!((file.type === 'image/jpeg' && jpg) || (file.type === 'image/png' && png) || (file.type === 'image/webp' && webp))) return { error: 'The image file is invalid. Choose a valid JPG, PNG or WebP.' }
     const ext = file.type === 'image/jpeg' ? 'jpg' : file.type === 'image/png' ? 'png' : 'webp'
-    const saved = await storage.put(`public/website/${crypto.randomUUID()}.${ext}`, bytes, { contentType: file.type })
-    url = saved.url
+    url = await storePublicFile(`public/website/${crypto.randomUUID()}.${ext}`, bytes, file.type)
   }
     const values = { operationId, url, alt: String(data.get('alt')).trim(), credit: String(data.get('credit') ?? '').trim(), sourceUrl: String(data.get('sourceUrl') ?? '').trim(), takenOn: String(data.get('takenOn') ?? ''), archive: data.get('archive') === 'true', updatedAt: new Date().toISOString() }
     await db.insert(websiteImages).values({ id, ...values }).onConflictDoUpdate({ target: websiteImages.id, set: values })
+    await publishSavedImage(id)
     return { success: true }
   } catch (error) { console.error('Website image save failed', error); return { error: 'The save could not be confirmed. Check the website in another tab before trying again.' } }
 })

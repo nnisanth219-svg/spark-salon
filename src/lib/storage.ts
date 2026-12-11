@@ -43,6 +43,34 @@ function urlFor(key: string): string {
   return `/api/files/${encodeKey(key)}`
 }
 
+function bytesToBase64(bytes: ArrayBuffer) {
+  const data = new Uint8Array(bytes)
+  let binary = ''
+  for (let index = 0; index < data.length; index += 0x8000) binary += String.fromCharCode(...data.subarray(index, index + 0x8000))
+  return btoa(binary)
+}
+
+async function fileBytes(body: FileBody): Promise<ArrayBuffer> {
+  if (typeof body === 'string') return new TextEncoder().encode(body).buffer
+  if (body instanceof Blob) return await body.arrayBuffer()
+  if (body instanceof ArrayBuffer) return body
+  const view = body as ArrayBufferView
+  const copy = new Uint8Array(view.byteLength)
+  copy.set(new Uint8Array(view.buffer, view.byteOffset, view.byteLength))
+  return copy.buffer
+}
+
+/** Public URL for an uploaded file. Local development keeps the file with the site when MonstarX storage is unavailable. */
+export async function storePublicFile(key: string, body: FileBody, contentType: string): Promise<string> {
+  try {
+    return (await storage.put(key, body, { contentType })).url
+  } catch (error) {
+    if (!(error instanceof Error) || !error.message.includes('File storage is only available')) throw error
+    const bytes = await fileBytes(body)
+    return `data:${contentType};base64,${bytesToBase64(bytes)}`
+  }
+}
+
 export const storage = {
   /** Store a file. Use `public/...` keys for anything that may be linked from pages (images, downloads). */
   async put(key: string, body: FileBody, options: { contentType?: string } = {}): Promise<StoredFile> {

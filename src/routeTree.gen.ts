@@ -21,6 +21,7 @@ import { Route as Favicon16x16DotpngRouteImport } from './routes/favicon-16x16[.
 import { Route as Favicon32x32DotpngRouteImport } from './routes/favicon-32x32[.]png'
 import { Route as FaviconDoticoRouteImport } from './routes/favicon[.]ico'
 import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as HeroModelDotjpgRouteImport } from './routes/hero-model[.]jpg'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as OgImageDotjpgRouteImport } from './routes/og-image[.]jpg'
@@ -93,6 +94,11 @@ const GalleryRoute = GalleryRouteImport.update({
   path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HeroModelDotjpgRoute = HeroModelDotjpgRouteImport.update({
+  id: '/hero-model.jpg',
+  path: '/hero-model.jpg',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   id: '/llms.txt',
   path: '/llms.txt',
@@ -162,6 +168,7 @@ export interface FileRoutesByFullPath {
   '/favicon-32x32.png': typeof Favicon32x32DotpngRoute
   '/favicon.ico': typeof FaviconDoticoRoute
   '/gallery': typeof GalleryRoute
+  '/hero-model.jpg': typeof HeroModelDotjpgRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/login': typeof LoginRoute
   '/og-image.jpg': typeof OgImageDotjpgRoute
@@ -187,6 +194,7 @@ export interface FileRoutesByTo {
   '/favicon-32x32.png': typeof Favicon32x32DotpngRoute
   '/favicon.ico': typeof FaviconDoticoRoute
   '/gallery': typeof GalleryRoute
+  '/hero-model.jpg': typeof HeroModelDotjpgRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/login': typeof LoginRoute
   '/og-image.jpg': typeof OgImageDotjpgRoute
@@ -213,6 +221,7 @@ export interface FileRoutesById {
   '/favicon-32x32.png': typeof Favicon32x32DotpngRoute
   '/favicon.ico': typeof FaviconDoticoRoute
   '/gallery': typeof GalleryRoute
+  '/hero-model.jpg': typeof HeroModelDotjpgRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/login': typeof LoginRoute
   '/og-image.jpg': typeof OgImageDotjpgRoute
@@ -240,6 +249,7 @@ export interface FileRouteTypes {
     | '/favicon-32x32.png'
     | '/favicon.ico'
     | '/gallery'
+    | '/hero-model.jpg'
     | '/llms.txt'
     | '/login'
     | '/og-image.jpg'
@@ -265,6 +275,7 @@ export interface FileRouteTypes {
     | '/favicon-32x32.png'
     | '/favicon.ico'
     | '/gallery'
+    | '/hero-model.jpg'
     | '/llms.txt'
     | '/login'
     | '/og-image.jpg'
@@ -290,6 +301,7 @@ export interface FileRouteTypes {
     | '/favicon-32x32.png'
     | '/favicon.ico'
     | '/gallery'
+    | '/hero-model.jpg'
     | '/llms.txt'
     | '/login'
     | '/og-image.jpg'
@@ -316,6 +328,7 @@ export interface RootRouteChildren {
   Favicon32x32DotpngRoute: typeof Favicon32x32DotpngRoute
   FaviconDoticoRoute: typeof FaviconDoticoRoute
   GalleryRoute: typeof GalleryRoute
+  HeroModelDotjpgRoute: typeof HeroModelDotjpgRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   LoginRoute: typeof LoginRoute
   OgImageDotjpgRoute: typeof OgImageDotjpgRoute
@@ -415,6 +428,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hero-model.jpg': {
+      id: '/hero-model.jpg'
+      path: '/hero-model.jpg'
+      fullPath: '/hero-model.jpg'
+      preLoaderRoute: typeof HeroModelDotjpgRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/llms.txt': {
       id: '/llms.txt'
       path: '/llms.txt'
@@ -508,6 +528,7 @@ const rootRouteChildren: RootRouteChildren = {
   Favicon32x32DotpngRoute: Favicon32x32DotpngRoute,
   FaviconDoticoRoute: FaviconDoticoRoute,
   GalleryRoute: GalleryRoute,
+  HeroModelDotjpgRoute: HeroModelDotjpgRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   LoginRoute: LoginRoute,
   OgImageDotjpgRoute: OgImageDotjpgRoute,

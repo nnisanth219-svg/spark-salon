@@ -21,7 +21,10 @@ export function PublishedWebsite({ snapshot, preview, children }: { snapshot: Pu
         if (!response.ok) return
         const next = await response.json() as PublishedSnapshot
         if (!disposed && Array.isArray(next.images) && Array.isArray(next.documents) && typeof next.publicationRevision === 'number') {
-          setCurrent(previous => next.publicationRevision > previous.publicationRevision || next.publishedAt !== previous.publishedAt ? next : previous)
+          setCurrent(previous => {
+            const imagesChanged = JSON.stringify([...next.images].sort((a, b) => a.id.localeCompare(b.id)).map(image => [image.id, image.url, image.alt, image.updatedAt ?? ''])) !== JSON.stringify([...previous.images].sort((a, b) => a.id.localeCompare(b.id)).map(image => [image.id, image.url, image.alt, image.updatedAt ?? '']))
+            return next.publicationRevision > previous.publicationRevision || next.publishedAt !== previous.publishedAt || imagesChanged ? next : previous
+          })
         }
       } catch { /* Preserve the last published website during connection loss. */ }
       finally { running = false }

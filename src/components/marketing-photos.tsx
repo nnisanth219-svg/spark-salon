@@ -52,7 +52,7 @@ function PhotoForm({ image, reconciled }: { image: LibraryImage; reconciled: () 
   const save = useAction(uploadWebsiteImage, {
     validate: input => validateInput(imageFormSchema, input?.data),
     onSuccess: () => {
-      setMessage('Saved as a private draft. It is not on the live website yet. Click Publish Changes above, then refresh the live page.')
+      setMessage('Saved. The live website now uses this photo.')
       setLocalError(''); setFile(null)
       if (input.current) input.current.value = ''
     },
@@ -126,7 +126,7 @@ export function MarketingPhotos() {
     <h2 className="text-3xl">Marketing photos <span className="text-lg">({visible.length} of {library.length})</span></h2>
     <p className="mt-3 max-w-3xl text-sm leading-6">Find your homepage, gallery and academy photos here. Choose a JPG, preview it and save that photo only. Replacements automatically fit the existing website shape without stretching. Changing filters keeps your unsaved choices.</p>
     <p className="mt-2 text-xs text-neutral-600">Real-work photos and editorial inspiration remain separate. A shared photo changes everywhere listed on its card.</p>
-    <p className="mt-2 text-xs leading-5 text-neutral-600">In Manage → Admin → Website Image Library, you can also save a public HTTPS image address in Current image. Update the image description to match the new photo. For a replacement’s own credit and source, or to choose a JPG from your device, use the cards below. Playable video rows accept direct public MP4 addresses; to upload a video from your device use Advanced salon media below, then save the salon collection. Publish the latest website changes before using the library on your live site.</p>
+    <p className="mt-2 text-xs leading-5 text-neutral-600">In Manage → Admin → Website Image Library, you can also save a public HTTPS image address in Current image. Update the image description to match the new photo. For a replacement’s own credit and source, or to choose a JPG from your device, use the cards below. Playable video rows accept direct public MP4 addresses; to upload a video from your device use Advanced salon media below, then save the salon collection. A saved photo appears on the live website.</p>
     <div role="group" aria-label="Filter photos by page" className="mt-5 flex flex-wrap gap-2">{(['All', 'Homepage', 'Gallery', 'Academy'] as const).map(page => <button key={page} type="button" aria-pressed={filter === page} onClick={() => { void navigate({ search: previous => ({ ...previous, photoPage: page === 'All' ? undefined : page }), hash: 'marketing-photos', resetScroll: false }) }} className={`rounded-full border px-4 py-2 text-sm font-semibold ${filter === page ? 'border-neutral-900 bg-neutral-900 text-white' : 'border-neutral-300 bg-white text-neutral-900 hover:border-neutral-900'}`}>{page} ({page === 'All' ? library.length : library.filter(image => pagesFor(image).includes(page)).length})</button>)}</div>
     {!visible.length && <p className="mt-6 text-sm">No photos appear on this page yet.</p>}
     <div className="mt-6 grid min-w-0 grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">{library.map(image => <div id={`marketing-${image.id}`} key={image.id} hidden={filter !== 'All' && !pagesFor(image).includes(filter)} className="min-w-0 scroll-mt-32"><MarketingPhotoCard image={image} /></div>)}</div>

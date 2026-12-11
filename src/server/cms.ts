@@ -1,7 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
-import { eq, sql } from 'drizzle-orm'
+import { eq, notLike, sql } from 'drizzle-orm'
 import { getDb } from '@/lib/db'
-import { websitePublication, websiteDocuments } from '@/db/schema'
+import { websitePublication, websiteDocuments, websiteImages } from '@/db/schema'
 import { getEditorAccess, getWebsiteDraft } from './site-editor'
 import { contentSchemas } from '@/lib/website-content'
 import type { ContentKey } from '@/lib/website-content'
@@ -16,7 +16,8 @@ export const getWebsiteSnapshot = createServerFn({method:'GET'}).validator((inpu
   const db = await getDb()
   const row = await db.select().from(websitePublication).where(eq(websitePublication.id,'website')).get()
   if (!row) throw new Error('Published website content is temporarily unavailable.')
-  return {...parseSnapshot(row.snapshot), publicationRevision:row.publishedRevision, publishedAt:row.publishedAt}
+  const images = await db.select().from(websiteImages).where(notLike(websiteImages.id, 'asset-%'))
+  return {...parseSnapshot(row.snapshot), images, publicationRevision:row.publishedRevision, publishedAt:row.publishedAt}
 })
 export const getPublicationStatus = createServerFn({method:'GET'}).handler(async () => {
   const access = await getEditorAccess()

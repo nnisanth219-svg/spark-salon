@@ -49,6 +49,7 @@ function Pricing() {
         {visible.map(section => <a key={section.id} href={`#menu-${section.id}`} className="text-xs underline decoration-current/30 underline-offset-4 hover:decoration-current">{section.title}</a>)}
       </nav>}
       <div className="space-y-14">
+        {visible.length === 0 && unpriced.length === 0 && <div className="border-y border-current/15 py-8" role="status"><p>No services found for this category.</p><Link to="/pricing" search={defaults} className="text-link mt-4">View all services <ArrowUpRight size={16} /></Link></div>}
         {visible.map(section => <article key={section.id} id={`menu-${section.id}`} aria-labelledby={`heading-${section.id}`} className="min-w-0 scroll-mt-32">
           <header className="mb-5"><p className="eyebrow">{serviceCategories.find(item => item.id === section.category)?.name}</p><h2 id={`heading-${section.id}`} className="text-3xl md:text-5xl">{section.title}</h2>{section.note && <p className="mt-3 text-xs muted">{section.note}</p>}</header>
           <table className="w-full table-fixed border-collapse text-left" aria-describedby="menu-price-note">

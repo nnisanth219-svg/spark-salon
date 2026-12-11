@@ -8,7 +8,7 @@ export const site = {
   tagline: 'Where Beauty Meets Artistry.',
   address: 'HIG-326, RR Nagar Bus Stop, Prisma Upstairs, Near New Bus Stand, Thanjavur – 613005',
   email: 'dmsparksalon@gmail.com',
-  logo: '/placeholders/spark-salon-academy-2.svg?v=4',
+  logo: '/spark-logo.svg?v=5',
   officialLogoSource: 'https://files.monstarx.app/pdp6m2imxo/public/uploads/chat/r5a4lewm1g/SPARK_LOGO_JUNE_16_2025.jpg.jpg',
   academyArtwork: 'https://files.monstarx.app/pdp6m2imxo/public/uploads/chat/5c8qb1d65f/Spark_academy_1_.png',
   directions: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent('SPARK SALON & ACADEMY, HIG-326, RR Nagar Bus Stop, Prisma Upstairs, Near New Bus Stand, Thanjavur 613005, Tamil Nadu, India')}`,

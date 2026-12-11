@@ -4,12 +4,15 @@ import { imagery, site } from '@/lib/brand'
 import { photos, videos } from '@/lib/business'
 import { academyPhotos } from '@/lib/academy-media'
 import { isMediaOverrideNewer, useWebsite } from '@/lib/website-content'
+import { currentAcademyPhoto, isRetiredAcademyImage as retiredAcademyImage, isStaleAcademyPhoto, isStaleSlotImage } from '@/lib/current-images'
 
 export type ImageSlot = { id: string; label: string; src: string; alt: string; kind: 'editorial' | 'brand' | 'photo' | 'poster' }
 export const imageSlots: ImageSlot[] = [
   ...Object.entries(imagery).map(([id, image]) => ({ id, label: id === 'hero' ? 'Homepage hero' : `${id[0].toUpperCase()}${id.slice(1)} editorial`, ...image, kind: 'editorial' as const })),
   { id:'logo',label:'Salon logo',src:site.logo,alt:'SPARK Salon & Academy official logo',kind:'brand' },
   { id:'academyArtwork',label:'Academy artwork',src:site.academyArtwork,alt:'Spark Academy brand artwork',kind:'brand' },
+  { id:'share',label:'Social sharing image',src:'/og-image.jpg',alt:'SPARK SALON premium share image',kind:'brand' },
+  { id:'favicon',label:'Website icon',src:'/favicon-32x32.png?v=4',alt:'SPARK SALON website icon',kind:'brand' },
   ...academyPhotos.map((p,i)=>({id:`photo-${p.id}`,label:`Academy gallery photograph ${i+1}`,src:p.src,alt:p.alt,kind:'photo' as const})),
   ...photos.map((p,i)=>({id:`photo-${p.id}`,label:`Real-work photograph ${i+1} · ${p.category}`,src:p.src,alt:p.alt,kind:'photo' as const})),
   ...videos.flatMap((v,i)=>v.poster?[{id:`poster-${v.id}`,label:`Film cover ${i+1} · ${v.label}`,src:v.poster.src,alt:v.poster.alt,kind:'poster' as const}]:[]),
@@ -24,25 +27,14 @@ const retiredEditorial = new Set([
   'https://files.monstarx.app/pdp6m2imxo/public/images/spark-bridal-editorial.webp',
   'https://files.monstarx.app/pdp6m2imxo/public/images/spark-academy-editorial.webp',
 ])
-const retiredAcademyImages = [
-  'spark-academy-editorial.webp',
-  'spark-hair-editorial.webp',
-  'spark-skin-editorial.webp',
-  'spark-nail-editorial.webp',
-  'spark-bridal-editorial.webp',
-  'spark-obsidian-beauty.webp',
-  'spark-skin-model-glow.webp',
-]
 export function isRetiredAcademyImage(url: string) {
-  return retiredAcademyImages.some(name => url.includes(name))
+  return retiredAcademyImage(url)
 }
 export function useSiteImage(id:string,fallback:{src:string;alt:string}){
   const images=useContext(ImageContext)
   const {content}=useWebsite()
   const image=images.find(item=>item.id===id)
-  const previousHero = id === 'hero' && !!image && (image.url === '/photos/owner-hero.jpg' || image.url.endsWith('/photos/owner-hero.jpg') || image.url.includes('/photos/owner-hero.jpg'))
-  const previousAcademy = id === 'academy' && !!image && isRetiredAcademyImage(image.url)
-  const current=image && !retiredEditorial.has(image.url) && !previousHero && !previousAcademy && !(id === 'academy' && isRetiredAcademyImage(image.url))?image:undefined
+  const current=image && !retiredEditorial.has(image.url) && !isStaleSlotImage(id, image.url)?image:undefined
   return {...(current?{src:current.url,alt:current.alt}:fallback),enabled:content.media.imageSettings.find(item=>item.id===id)?.enabled!==false}
 }
 export function useImageRecord(id:string){return useContext(ImageContext).find(item=>item.id===id)}
@@ -51,8 +43,9 @@ export function useEditorialImage(fallback:{src:string;alt:string}){const slot=i
 export function useAcademyPhotos(includeDisabled=false){
   const images=useContext(ImageContext),{content,documents}=useWebsite(),document=documents.find(d=>d.id==='media')
   return content.media.academyPhotos.filter(p=>includeDisabled||p.enabled).map(photo=>{
-    const r=images.find(i=>i.id===`photo-${photo.id}`&&isMediaOverrideNewer(i,document)&&!isRetiredAcademyImage(i.url))
-    return r?{...photo,src:r.url,alt:r.alt,credit:r.credit,sourceUrl:r.sourceUrl,date:r.takenOn,isPromotion:r.archive}:photo
+    const r=images.find(i=>i.id===`photo-${photo.id}`&&isMediaOverrideNewer(i,document)&&!isStaleAcademyPhoto(i.url))
+    const shown=currentAcademyPhoto(photo.id, r?.url??photo.src, r?.alt??photo.alt)
+    return r?{...photo,src:shown.src,alt:shown.alt,credit:r.credit,sourceUrl:r.sourceUrl,date:r.takenOn,isPromotion:r.archive}:{...photo,src:shown.src,alt:shown.alt}
   })
 }
 export function useSalonPhotos(includeDisabled=false){

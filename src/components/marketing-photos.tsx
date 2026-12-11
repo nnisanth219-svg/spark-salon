@@ -17,6 +17,7 @@ function pagesFor(image: LibraryImage): PageFilter[] {
 }
 function formatSize(bytes: number) { return `${(bytes / 1024 / 1024).toFixed(2)} MB` }
 function frameFor(image: LibraryImage) {
+  if (image.id === 'share') return 'aspect-[1200/630] bg-neutral-950 [&_img]:object-contain'
   if (image.collection === 'Logo & branding') return 'aspect-[4/3] bg-neutral-950 [&_img]:object-contain'
   if (image.collection === 'Video covers') return 'aspect-[9/16] bg-neutral-950 [&_img]:object-contain'
   if (image.id === 'hero') return 'aspect-[2/3] max-h-80 bg-neutral-950 [&_img]:object-contain'
@@ -88,7 +89,7 @@ function PhotoForm({ image, reconciled }: { image: LibraryImage; reconciled: () 
   const field = 'mt-1 block w-full min-w-0 rounded border border-neutral-400 bg-white px-3 py-2 text-sm text-neutral-900'
   return <article className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white text-neutral-900">
     <div className="p-4 pb-0"><h3 className="break-words text-lg font-semibold">{image.name}</h3><p className="mt-1 text-xs leading-5 text-neutral-600"><strong>Appears on:</strong> {image.appearsOn}</p></div>
-    <div className="p-4"><p className="mb-2 text-xs font-semibold">Current photo</p><div className={`w-full overflow-hidden rounded-lg ${frameFor(image)}`}><img src={mediaSrc(image.currentImage)} alt={image.imageDescription} loading="lazy" className="h-full w-full" /></div></div>
+    <div className="p-4"><p className="mb-2 text-xs font-semibold">Current photo</p><div className={`w-full overflow-hidden rounded-lg ${frameFor(image)}`}><img src={mediaSrc(image.currentImage)} alt={image.imageDescription} loading="eager" className="h-full w-full" /></div></div>
     <form noValidate onSubmit={submit} className="min-w-0 px-4 pb-4">
       <fieldset disabled={!save.ready || save.pending || blocked} className="min-w-0 space-y-3">
         <label className="block text-sm font-semibold">Choose JPG

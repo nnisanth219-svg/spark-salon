@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { createFileRoute, Link, redirect, stripSearchParams, useLocation, useNavigate } from '@tanstack/react-router'
 import { ArrowUpRight, CheckCircle2, Image, LayoutDashboard, LogOut } from 'lucide-react'
 import { MarketingPhotos } from '@/components/marketing-photos'
+import { AdminImageLibrary } from '@/components/admin-image-library'
 import { PublicationControls } from '@/components/cms-publication'
 import { AdminSeoSettings } from '@/components/admin-seo-settings'
 import { useAction } from '@/lib/actions'
@@ -80,6 +81,7 @@ function Admin() {
           <ContentHelp/>
           {isPage && <><div id="edit-words"><ContentEditor key={`copy-${page}`} section="copy" page={page} title="Headings & page wording" description="Open an existing phrase and edit its replacement. Only entries for this page appear here. Shared website details contains wording used across pages."/></div><div id="edit-actions"><ContentEditor key={`actions-${page}`} section="actions" page={page} title="Buttons & links" description="Change labels and destinations for this page. Leave a destination blank to keep its original automatic link. The existing button style and placement stay the same."/></div></>}
           {['home','about','services','bridal','academy','gallery','contact','appointment','pricing','shared','media'].includes(section) && <MarketingPhotos pageScope={section}/>}
+          {section === 'media' && <AdminImageLibrary />}
           {['home','academy','gallery','media'].includes(section) && <div id="edit-media"><ContentEditor key={`media-${section}`} section="media" fields={section==='home'?['spotlight']:section==='academy'?['academyPhotos','academyVideos']:section==='gallery'?['photos','videos','featuredVideo']:undefined} title={section==='home'?'Homepage salon film':section==='academy'?'Academy media collection':section==='gallery'?'Salon photographs & video stories':'Complete media collections'} description="Add, replace, remove or reorder the relevant media. Save the collection after uploading. Images keep their existing website containers; source-only films retain their original links. Shared collections affect every listed placement."/></div>}
           {['contact','shared'].includes(section) && <div id="edit-details"><ContentEditor section="business" title="Business & contact details" description="Manage the salon name, address, phone, WhatsApp, email and Instagram profiles used throughout the website."/></div>}
           {['services','pricing','academy'].includes(section) && <div id="edit-treatments"><ContentEditor key={`offerings-${section}`} section="offerings" fields={section==='academy'?['courses']:section==='services'?['categories']:['membershipCardPrice','menu']} title={section==='academy'?'Academy courses':section==='services'?'Salon service categories':'Prices & membership'} description="Edit the existing entries. Keep category and section IDs unchanged. Prices remain independent member and non-member values in whole rupees."/></div>}

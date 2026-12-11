@@ -4,6 +4,7 @@ import { Link } from '@tanstack/react-router'
 import { z } from 'zod'
 import { site, serviceCategories, courses, imagery, academyInstagram } from './brand'
 import { academyPhotos } from './academy-media'
+import { currentAcademyPhoto } from './current-images'
 import { photos, videos } from './business'
 import { menuSections, membershipCardPrice, menuServiceName } from './service-menu'
 import { copyPages, defaultCopy, defaultActions } from './website-copy'
@@ -66,6 +67,7 @@ export function resolveContent(documents:WebsiteDocument[]):WebsiteContent {
   }
   const ownerPhotos = defaultContent.media.photos.filter(photo => photo.id.startsWith('owner-') && !output.media.photos.some(saved => saved.id === photo.id))
   if (ownerPhotos.length) output.media = { ...output.media, photos: [...ownerPhotos, ...output.media.photos] }
+  output.media = { ...output.media, academyPhotos: output.media.academyPhotos.map(photo => ({ ...photo, ...currentAcademyPhoto(photo.id, photo.src, photo.alt) })) }
   // Expand older wording/action drafts without changing their saved replacements.
   output.copy=[...defaultCopy.filter(d=>!output.copy.some(r=>r.page===d.page && r.original===d.original)),...output.copy]
   output.actions=[...defaultActions.filter(d=>!output.actions.some(r=>r.page===d.page && r.original===d.original)),...output.actions]

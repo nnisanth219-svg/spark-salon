@@ -32,3 +32,21 @@
 @media(max-width:1000px){.cinematic-hero{height:auto;min-height:680px}.hero-layout{grid-template-columns:minmax(0,1fr) minmax(220px,.72fr);padding-block:28px}.hero-image{height:auto;max-height:620px;object-position:center center}.hero-content h1{font-size:clamp(52px,7vw,78px)}.hero-bottom{margin-top:48px}}
 @media(max-width:760px){.cinematic-hero{height:auto;min-height:0;max-height:none;align-items:stretch}.hero-layout{grid-template-columns:minmax(0,1fr);gap:8px;height:auto;padding-block:16px 8px}.hero-image{order:-1;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center center}.hero-shade{background:#141311}.hero-content{height:auto;padding-top:12px;padding-bottom:22px}.hero-content h1{font-size:clamp(48px,11vw,72px)}}
 @media(max-width:380px){.hero-content h1{font-size:46px}}
+/* Keep Home in the header without crowding the booking button on narrower screens. */
+@media(max-width:1179px){.desktop-nav{display:none}.mobile-toggle{display:grid}.header-book{margin-left:auto;white-space:nowrap}}
+@media(min-width:1180px){.mobile-nav{display:none}}
+/* Keep the salon film actions inside narrow phone screens. */
+@media(max-width:430px){.film-spotlight-actions{flex-wrap:wrap}.film-spotlight-actions .button{flex:1 1 100%;white-space:normal;justify-content:center;text-align:center}}
+/* Keep white link labels readable on dark admin controls. */
+a.text-white{color:#fff}
+/* Highlight the member offer on the homepage. */
+.home-member-offer{background:#151513;color:#f7f4ed;border-top:2px solid #c7ad7c;padding-block:42px}
+.home-member-offer-inner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:32px;align-items:center}
+.home-member-offer .eyebrow{color:#d3bd97;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.home-member-offer h2{font-size:clamp(32px,3.4vw,48px);line-height:1.05}
+.home-member-offer h2 em{color:#e8d5a8;font-style:italic}
+.home-member-offer-copy p:not(.eyebrow):not(.home-member-offer-fine){font-size:13px;line-height:1.8;color:#d8d3c9;margin-top:12px;max-width:620px}
+.home-member-offer-fine{font-size:11px;line-height:1.8;color:#b9b4a6;margin-top:8px;max-width:620px}
+.home-member-offer .button{white-space:nowrap;flex-shrink:0}
+@media(max-width:900px){.home-member-offer-inner{grid-template-columns:auto minmax(0,1fr);gap:22px}.home-member-offer .button{grid-column:1/-1;width:100%;white-space:normal;justify-content:center;text-align:center}}
+@media(max-width:560px){.home-member-offer{padding-block:30px}.home-member-offer-inner{grid-template-columns:minmax(0,1fr);justify-items:start;gap:18px}.home-member-offer .member-offer-badge{min-width:112px;min-height:112px;width:112px;height:112px;font-size:18px}.home-member-offer h2{font-size:34px}}

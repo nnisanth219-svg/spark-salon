@@ -17,11 +17,24 @@ export const Route = createRootRoute({
   staleTime: 0,
   headers: () => ({ 'Cache-Control': 'private, no-store, max-age=0' }),
   // All page metadata remains owned by the managed SEO/GEO integration.
+  // WhatsApp needs a public JPEG share card — WebP + mismatched og:image:type often shows no preview.
   head: (ctx) => {
     const seo = seoHead(ctx)
-    const shareImage = seo.meta.find(item => item.property === 'og:image')?.content
-    const shareMeta = shareImage ? [{ property: 'og:image:secure_url', content: shareImage }, { property: 'og:image:type', content: 'image/jpeg' }, { property: 'og:image:width', content: '1200' }, { property: 'og:image:height', content: '630' }] : []
-    return { ...seo, meta: [...seo.meta, ...shareMeta], links: [...seo.links, { rel: 'stylesheet', href: appCss }, { rel: 'preconnect', href: 'https://fonts.googleapis.com' }, { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' }, { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap' }, { rel: 'icon', type: 'image/x-icon', sizes: '16x16 32x32', href: '/favicon.ico?v=4' }, { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png?v=4' }, { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png?v=4' }, { rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: '/favicon.svg?v=4' }, { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png?v=4' }] }
+    const preferredShare = 'https://spark-salon.monstarx.app/og-image.jpg'
+    const configured = seo.meta.find(item => item.property === 'og:image')?.content ?? ''
+    const shareImage = /\.(jpe?g)(\?|$)/i.test(configured) ? configured : preferredShare
+    const meta = seo.meta
+      .filter(item => item.property !== 'og:image' && item.property !== 'og:image:alt' && item.name !== 'twitter:image')
+      .concat([
+        { property: 'og:image', content: shareImage },
+        { property: 'og:image:secure_url', content: shareImage },
+        { property: 'og:image:type', content: 'image/jpeg' },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: seoConfig.imageAlt || 'SPARK SALON premium share image' },
+        { name: 'twitter:image', content: shareImage },
+      ])
+    return { ...seo, meta, links: [...seo.links, { rel: 'stylesheet', href: appCss }, { rel: 'preconnect', href: 'https://fonts.googleapis.com' }, { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' }, { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap' }, { rel: 'icon', type: 'image/x-icon', sizes: '16x16 32x32', href: '/favicon.ico?v=4' }, { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png?v=4' }, { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png?v=4' }, { rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: '/favicon.svg?v=4' }, { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png?v=4' }] }
   },
   shellComponent: RootDocument,
   component: RootLayout,

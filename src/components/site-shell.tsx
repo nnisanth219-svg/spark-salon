@@ -34,7 +34,74 @@ export function Header() {
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
   }, [open])
-  return edit(<><a href="#main" className="skip-link">Skip to content</a><header className="site-header"><div className="header-inner site-container"><Link to="/" aria-label="SPARK SALON & ACADEMY home"><Brand /></Link><nav className="desktop-nav" aria-label="Main navigation">{navigation.map(link => <Link key={link.to} to={link.to} activeProps={{ className: 'nav-active' }} activeOptions={link.to === '/' ? { exact: true } : undefined}>{link.label}</Link>)}</nav><Link to="/appointment" search={{ service: '' }} className="button button-gold header-book">Book appointment <ArrowUpRight size={14} /></Link><button id="navigation-toggle" className="mobile-toggle" type="button" aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}>{open ? <X size={24} /> : <Menu size={24} />}</button></div>{open && <nav className="mobile-nav site-container" id="mobile-navigation" aria-label="Mobile navigation">{navigation.map(link => <Link key={link.to} to={link.to} activeProps={{ className: 'nav-active' }} activeOptions={link.to === '/' ? { exact: true } : undefined} onClick={() => setOpen(false)}>{link.label}<ArrowUpRight size={15} /></Link>)}<Link to="/appointment" search={{ service: '' }} onClick={() => setOpen(false)}>Book appointment <ArrowUpRight size={15} /></Link></nav>}</header></>)
+  return edit(
+    <>
+      <a href="#main" className="skip-link">Skip to content</a>
+      <header className="site-header">
+        <div className="header-inner site-container">
+          <Link to="/" aria-label="SPARK SALON & ACADEMY home">
+            <Brand />
+          </Link>
+          <nav className="desktop-nav" aria-label="Main navigation">
+            {navigation.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                activeProps={{ className: 'nav-active' }}
+                activeOptions={link.to === '/' ? { exact: true } : undefined}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <Link
+            to="/appointment"
+            search={{ service: '' }}
+            className="button cta-book cta-book-nav header-book"
+          >
+            Book appointment
+            <ArrowUpRight className="cta-book-arrow" size={16} strokeWidth={1.75} />
+          </Link>
+          <button
+            id="navigation-toggle"
+            className="mobile-toggle"
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            aria-label={open ? 'Close navigation' : 'Open navigation'}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+        {open && (
+          <nav className="mobile-nav site-container" id="mobile-navigation" aria-label="Mobile navigation">
+            {navigation.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                activeProps={{ className: 'nav-active' }}
+                activeOptions={link.to === '/' ? { exact: true } : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {link.label}
+                <ArrowUpRight size={15} />
+              </Link>
+            ))}
+            <Link
+              to="/appointment"
+              search={{ service: '' }}
+              className="button cta-book cta-book-nav-mobile"
+              onClick={() => setOpen(false)}
+            >
+              Book appointment
+              <ArrowUpRight className="cta-book-arrow" size={17} strokeWidth={1.75} />
+            </Link>
+          </nav>
+        )}
+      </header>
+    </>,
+  )
 }
 export function ContactSection() {
   const { site } = useBrand()

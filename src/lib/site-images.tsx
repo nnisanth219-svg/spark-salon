@@ -3,18 +3,36 @@ import type { ReactNode } from 'react'
 import { imagery, site } from '@/lib/brand'
 import { photos, videos } from '@/lib/business'
 import { academyPhotos } from '@/lib/academy-media'
+import { campaignPhotos } from '@/lib/campaign-media'
+import { galleryOwnerPhotos } from '@/lib/gallery-owner-media'
 import { isMediaOverrideNewer, useWebsite } from '@/lib/website-content'
 import { currentAcademyPhoto, isRetiredAcademyImage as retiredAcademyImage, isStaleAcademyPhoto, isStaleSlotImage } from '@/lib/current-images'
 
+const editorialLabels: Record<string, string> = {
+  hero: 'Homepage hero',
+  hair: 'Hair atelier editorial',
+  skin: 'Skin & beauty editorial',
+  nails: 'Nail art editorial',
+  bridal: 'Bridal studio editorial',
+  academy: 'Academy editorial',
+  hairColor: 'Homepage · Hair colouring feature',
+  hairColorSecondary: 'Homepage · Hair colouring secondary',
+  hairSmooth: 'Homepage · Hair smoothening feature',
+  hairSmoothSecondary: 'Homepage · Hair smoothening secondary',
+  salonMood: 'Homepage · Salon experience',
+}
+
 export type ImageSlot = { id: string; label: string; src: string; alt: string; kind: 'editorial' | 'brand' | 'photo' | 'poster' }
 export const imageSlots: ImageSlot[] = [
-  ...Object.entries(imagery).map(([id, image]) => ({ id, label: id === 'hero' ? 'Homepage hero' : `${id[0].toUpperCase()}${id.slice(1)} editorial`, ...image, kind: 'editorial' as const })),
+  ...Object.entries(imagery).map(([id, image]) => ({ id, label: editorialLabels[id] ?? `${id[0].toUpperCase()}${id.slice(1)} editorial`, ...image, kind: 'editorial' as const })),
   { id:'logo',label:'Salon logo',src:site.logo,alt:'SPARK Salon & Academy official logo',kind:'brand' },
   { id:'academyArtwork',label:'Academy artwork',src:site.academyArtwork,alt:'Spark Academy brand artwork',kind:'brand' },
   { id:'share',label:'Social sharing image',src:'/og-image.jpg',alt:'SPARK SALON premium share image',kind:'brand' },
   { id:'favicon',label:'Website icon',src:'/favicon-32x32.png?v=4',alt:'SPARK SALON website icon',kind:'brand' },
   ...academyPhotos.map((p,i)=>({id:`photo-${p.id}`,label:`Academy gallery photograph ${i+1}`,src:p.src,alt:p.alt,kind:'photo' as const})),
-  ...photos.map((p,i)=>({id:`photo-${p.id}`,label:`Real-work photograph ${i+1} · ${p.category}`,src:p.src,alt:p.alt,kind:'photo' as const})),
+  ...photos.map((p,i)=>({id:`photo-${p.id}`,label:`Salon photograph ${i+1} · ${p.category}`,src:p.src,alt:p.alt,kind:'photo' as const})),
+  ...campaignPhotos.map((p,i)=>({id:`photo-${p.id}`,label:`Campaign photograph ${i+1} · ${p.focus}`,src:p.src,alt:p.alt,kind:'photo' as const})),
+  ...galleryOwnerPhotos.map((p,i)=>({id:`photo-${p.id}`,label:`Salon gallery photograph ${i+1} · ${p.category}`,src:p.src,alt:p.alt,kind:'photo' as const})),
   ...videos.flatMap((v,i)=>v.poster?[{id:`poster-${v.id}`,label:`Film cover ${i+1} · ${v.label}`,src:v.poster.src,alt:v.poster.alt,kind:'poster' as const}]:[]),
 ]
 export type ImageOverride = { id:string;url:string;alt:string;credit:string;sourceUrl:string;takenOn:string;archive:boolean;updatedAt?:string;mediaRevision?:number }

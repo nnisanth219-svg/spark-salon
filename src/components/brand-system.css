@@ -1,0 +1,599 @@
+/*
+  SPARK SALON — Brand system
+  60% Paper · 30% Obsidian · 10% Champagne (+ Beige as paper-family support)
+  Controlled derivatives only — no rogue golds.
+*/
+
+:root {
+  --spark-paper: #f7f4ed;
+  --spark-obsidian: #151513;
+  --spark-champagne: #c7ad7c;
+  --spark-beige: #eae4da;
+
+  --spark-surface-dark: #141311;
+  --spark-surface-deep: #12110f;
+  --spark-surface-panel: #191a17;
+  --spark-champagne-hover: #d4bd90;
+  --spark-champagne-muted: #79603a;
+  --spark-ink-soft: #3a3732;
+  --spark-muted: #67635c;
+  --spark-muted-soft: #8a8478;
+  --spark-rule: #cec7b8;
+  --spark-on-dark: #f7f4ed;
+  --spark-on-dark-muted: #d8d3c9;
+
+  --spark-font-serif: var(--font-serif);
+  --spark-font-sans: var(--font-sans);
+
+  --spark-text-display: clamp(52px, 6.7vw, 100px);
+  --spark-text-h1: clamp(48px, 5.8vw, 88px);
+  --spark-text-h2: clamp(40px, 4.6vw, 68px);
+  --spark-text-h3: clamp(26px, 2.4vw, 34px);
+  --spark-text-body: 14px;
+  --spark-text-small: 12px;
+  --spark-text-micro: 10px;
+
+  --spark-leading-display: 1.02;
+  --spark-leading-body: 1.85;
+  --spark-tracking-display: -0.02em;
+  --spark-tracking-eyebrow: 0.18em;
+
+  --spark-space-1: 8px;
+  --spark-space-2: 16px;
+  --spark-space-3: 24px;
+  --spark-space-4: 40px;
+  --spark-space-5: 64px;
+  --spark-space-6: 96px;
+  --spark-section: clamp(72px, 9vw, 112px);
+  --spark-container: min(1320px, calc(100% - 112px));
+  --spark-header-offset: 105px;
+
+  --spark-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spark-dur-fast: 0.22s;
+  --spark-dur-med: 0.35s;
+  --spark-dur-slow: 0.75s;
+}
+
+@theme {
+  --color-obsidian: #151513;
+  --color-paper: #f7f4ed;
+  --color-champagne: #c7ad7c;
+  --color-beige: #eae4da;
+}
+
+/* ——— Foundation ——— */
+html {
+  scroll-padding-top: var(--spark-header-offset);
+  scroll-behavior: smooth;
+}
+
+.salon-site {
+  background: var(--spark-paper);
+  color: var(--spark-obsidian);
+}
+
+.site-container {
+  width: var(--spark-container);
+  margin-inline: auto;
+}
+
+.section-space {
+  padding-block: var(--spark-section);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--spark-font-serif);
+  font-weight: 400;
+  line-height: var(--spark-leading-display);
+}
+
+h1 {
+  font-size: var(--spark-text-display);
+  letter-spacing: var(--spark-tracking-display);
+}
+
+h2 {
+  font-size: var(--spark-text-h2);
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: var(--spark-text-h3);
+  letter-spacing: -0.01em;
+}
+
+em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--spark-champagne);
+}
+
+.dark-panel em,
+.cinematic-hero em,
+.bridal-feature em,
+.appointment-banner em,
+.membership-atelier em,
+.catalogue-membership em,
+.catalogue-band-obsidian em,
+.site-footer em {
+  color: var(--spark-champagne);
+}
+
+.eyebrow {
+  font-family: var(--spark-font-sans);
+  font-size: var(--spark-text-micro);
+  font-weight: 600;
+  letter-spacing: var(--spark-tracking-eyebrow);
+  line-height: 1.7;
+  text-transform: uppercase;
+  color: var(--spark-champagne-muted);
+  margin-bottom: var(--spark-space-3);
+}
+
+.muted {
+  color: var(--spark-muted);
+}
+
+.fine-print {
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--spark-muted-soft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--spark-champagne);
+  outline-offset: 5px;
+}
+
+/* ——— Buttons ——— */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 14px 24px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-family: var(--spark-font-sans);
+  font-size: var(--spark-text-micro);
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  line-height: 1.5;
+  transition:
+    background var(--spark-dur-med) var(--spark-ease),
+    color var(--spark-dur-med) var(--spark-ease),
+    border-color var(--spark-dur-med) var(--spark-ease),
+    transform var(--spark-dur-fast) var(--spark-ease),
+    letter-spacing var(--spark-dur-med) var(--spark-ease),
+    box-shadow var(--spark-dur-med) var(--spark-ease);
+}
+
+.button:hover {
+  letter-spacing: 0.09em;
+  transform: translateY(-1px);
+}
+
+.button-gold {
+  background: var(--spark-champagne);
+  color: var(--spark-obsidian);
+  border-color: var(--spark-champagne);
+}
+
+.button-gold:hover {
+  background: var(--spark-champagne-hover);
+  border-color: var(--spark-champagne-hover);
+  color: var(--spark-obsidian);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--spark-champagne) 22%, transparent);
+}
+
+.button-dark {
+  background: var(--spark-obsidian);
+  color: var(--spark-paper);
+  border-color: var(--spark-obsidian);
+}
+
+.button-dark:hover {
+  background: #2a2926;
+  border-color: #2a2926;
+  color: #fff;
+}
+
+.button-outline {
+  background: transparent;
+  color: var(--spark-paper);
+  border-color: color-mix(in srgb, var(--spark-paper) 55%, transparent);
+}
+
+.button-outline:hover {
+  background: var(--spark-paper);
+  color: var(--spark-obsidian);
+  border-color: var(--spark-paper);
+}
+
+.button-paper {
+  background: var(--spark-paper);
+  color: var(--spark-obsidian);
+  border-color: var(--spark-paper);
+}
+
+.button-paper:hover {
+  background: var(--spark-beige);
+  color: var(--spark-obsidian);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-block: 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--spark-champagne) 55%, transparent);
+  font-family: var(--spark-font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.8;
+  transition:
+    color var(--spark-dur-fast) ease,
+    border-color var(--spark-dur-fast) ease,
+    gap var(--spark-dur-med) var(--spark-ease);
+}
+
+.text-link:hover {
+  color: var(--spark-champagne-muted);
+  border-color: var(--spark-champagne);
+  gap: 24px;
+}
+
+/* ——— Navigation ——— */
+.site-header {
+  background: var(--spark-obsidian);
+  color: var(--spark-paper);
+  border-bottom: 1px solid color-mix(in srgb, #fff 10%, transparent);
+}
+
+.desktop-nav {
+  font-family: var(--spark-font-sans);
+  font-weight: 500;
+}
+
+.desktop-nav a {
+  position: relative;
+  transition: color var(--spark-dur-fast) ease;
+}
+
+.desktop-nav a:hover,
+.desktop-nav .nav-active,
+.nav-active {
+  color: var(--spark-champagne);
+}
+
+.desktop-nav .nav-active {
+  border-bottom: 1px solid var(--spark-champagne);
+}
+
+.brand-type {
+  color: var(--spark-champagne);
+}
+
+.header-book {
+  border-radius: 0;
+}
+
+.mobile-toggle {
+  border-color: color-mix(in srgb, var(--spark-champagne) 40%, transparent);
+  transition:
+    background var(--spark-dur-fast) ease,
+    border-color var(--spark-dur-fast) ease;
+}
+
+.mobile-toggle:hover {
+  border-color: var(--spark-champagne);
+  background: #1b1a18;
+}
+
+.mobile-nav a.nav-active,
+.mobile-nav a:hover {
+  color: var(--spark-champagne);
+}
+
+/* ——— Editorial media ——— */
+.editorial-photo {
+  background: var(--spark-beige);
+  overflow: hidden;
+}
+
+.editorial-photo > img {
+  transition: transform var(--spark-dur-slow) var(--spark-ease);
+}
+
+.experience-photo-link:hover .editorial-photo > img,
+.page-photo:hover .editorial-photo > img,
+.bridal-feature-media:hover .editorial-photo > img,
+.academy-feature-media:hover .editorial-photo > img,
+.service-visual:hover .editorial-photo > img {
+  transform: scale(1.035);
+}
+
+.page-intro {
+  padding-block: clamp(64px, 8vw, 96px) clamp(48px, 6vw, 72px);
+  border-bottom: 1px solid var(--spark-rule);
+}
+
+.page-intro h1 em,
+.section-heading h2 em,
+.intro-section h2 em,
+.feature-copy h2 em,
+.academy-copy h2 em,
+.brand-values h2 em {
+  color: var(--spark-champagne-muted);
+}
+
+.bridal-feature .feature-copy h2 em,
+.appointment-banner h2 em,
+.cinematic-hero h1 em {
+  color: var(--spark-champagne);
+}
+
+.section-heading {
+  margin-bottom: clamp(36px, 4vw, 52px);
+  gap: var(--spark-space-4);
+}
+
+.category-chip {
+  border: 1px solid var(--spark-rule);
+  border-radius: 0;
+  font-family: var(--spark-font-sans);
+  font-size: var(--spark-text-micro);
+  letter-spacing: 0.04em;
+  transition:
+    background var(--spark-dur-fast) ease,
+    color var(--spark-dur-fast) ease,
+    border-color var(--spark-dur-fast) ease;
+}
+
+.category-chip:hover,
+.category-chip.active {
+  background: var(--spark-obsidian);
+  color: var(--spark-paper);
+  border-color: var(--spark-obsidian);
+}
+
+/* ——— Dark surfaces unified ——— */
+.cinematic-hero,
+.catalogue-band-obsidian {
+  background: var(--spark-surface-dark);
+}
+
+.membership-atelier,
+.catalogue-membership {
+  background: var(--spark-surface-deep);
+  color: var(--spark-on-dark);
+}
+
+.bridal-feature,
+.dark-panel {
+  background: var(--spark-surface-panel);
+  color: var(--spark-on-dark);
+}
+
+.appointment-banner {
+  background: var(--spark-surface-panel);
+  color: var(--spark-on-dark);
+}
+
+.site-footer {
+  background: var(--spark-surface-deep);
+}
+
+.hero-content .eyebrow,
+.feature-copy .eyebrow,
+.appointment-banner .eyebrow,
+.membership-atelier .eyebrow,
+.catalogue-membership .eyebrow,
+.dark-panel .eyebrow,
+.catalogue-band-obsidian .eyebrow {
+  color: var(--spark-champagne);
+}
+
+.footer-grid h2 {
+  color: var(--spark-champagne);
+}
+
+.footer-grid a:hover,
+.footer-designed:hover {
+  color: var(--spark-champagne);
+}
+
+/* ——— Gold consistency: replace scattered golds ——— */
+.hero-content h1 em,
+.light-link:hover,
+.membership-perks span,
+.membership-figure sup,
+.membership-caption,
+.membership-enquire,
+.membership-atelier h2 em,
+.catalogue-membership h2 em,
+.catalogue-membership-amount sup,
+.catalogue-membership-caption,
+.catalogue-text-cta,
+.catalogue-price-member span,
+.catalogue-save,
+.catalogue-section-enquire,
+.catalogue-service-cta,
+.nav-active {
+  color: var(--spark-champagne);
+}
+
+.button-membership,
+.button-gold,
+.offer-pill,
+.member-offer-badge,
+.catalogue-key-member {
+  background: var(--spark-champagne);
+}
+
+.button-membership:hover {
+  background: var(--spark-champagne-hover);
+  border-color: var(--spark-champagne-hover);
+}
+
+.membership-enquire,
+.catalogue-text-cta,
+.catalogue-section-enquire,
+.text-link {
+  border-bottom-color: color-mix(in srgb, var(--spark-champagne) 45%, transparent);
+}
+
+.catalogue-price-member {
+  border-color: color-mix(in srgb, var(--spark-champagne) 40%, transparent);
+  background: color-mix(in srgb, var(--spark-champagne) 12%, transparent);
+}
+
+.catalogue-price-member strong {
+  color: var(--spark-champagne-muted);
+}
+
+.catalogue-band-obsidian .catalogue-price-member {
+  background: color-mix(in srgb, var(--spark-champagne) 14%, transparent);
+  border-color: color-mix(in srgb, var(--spark-champagne) 40%, transparent);
+}
+
+.catalogue-band-obsidian .catalogue-price-member strong,
+.catalogue-band-obsidian .catalogue-save,
+.catalogue-band-obsidian .catalogue-service-cta {
+  color: var(--spark-champagne);
+}
+
+/* ——— Gallery / films: align to brand (keep features) ——— */
+.films-section {
+  background: var(--spark-beige);
+}
+
+.photo-open {
+  background: var(--spark-beige);
+  color: var(--spark-obsidian);
+}
+
+.photo-open img {
+  transition: transform var(--spark-dur-slow) var(--spark-ease);
+}
+
+.photo-open:hover img {
+  transform: scale(1.04);
+}
+
+.film-arrow {
+  border-color: var(--spark-rule);
+  color: var(--spark-obsidian);
+  border-radius: 0;
+  transition:
+    background var(--spark-dur-fast) ease,
+    color var(--spark-dur-fast) ease,
+    border-color var(--spark-dur-fast) ease;
+}
+
+.film-arrow:hover {
+  background: var(--spark-obsidian);
+  color: var(--spark-paper);
+  border-color: var(--spark-obsidian);
+}
+
+.films-track {
+  scrollbar-color: var(--spark-champagne) transparent;
+}
+
+.film-meta > p,
+.film-help,
+.inspiration-photo figcaption p {
+  color: var(--spark-muted);
+}
+
+.film-spotlight-media {
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--spark-surface-dark);
+}
+
+.film-spotlight-play {
+  border-radius: 0;
+  background: var(--spark-champagne);
+  color: var(--spark-obsidian);
+  box-shadow: none;
+}
+
+.film-spotlight-tap,
+.film-spotlight-open,
+.film-spotlight-controls button {
+  border-radius: 0;
+  backdrop-filter: none;
+  background: color-mix(in srgb, var(--spark-obsidian) 88%, transparent);
+  border: 1px solid color-mix(in srgb, #fff 18%, transparent);
+}
+
+.film-spotlight-badge {
+  border-radius: 0;
+  background: var(--spark-paper);
+  color: var(--spark-obsidian);
+}
+
+.film-spotlight-controls button:hover {
+  background: var(--spark-champagne);
+  color: var(--spark-obsidian);
+  border-color: var(--spark-champagne);
+}
+
+.film-spotlight-copy h2 em {
+  color: var(--spark-champagne-muted);
+}
+
+/* Soften mobile header-book pills toward brand geometry */
+@media (max-width: 760px) {
+  .header-book {
+    border-radius: 0;
+  }
+
+  html {
+    scroll-padding-top: 85px;
+  }
+
+  .site-container {
+    width: calc(100% - 40px);
+  }
+
+  .section-space {
+    padding-block: clamp(56px, 12vw, 72px);
+  }
+}
+
+@media (max-width: 1200px) {
+  .site-container {
+    width: calc(100% - 72px);
+  }
+}
+
+@media (max-width: 380px) {
+  .site-container {
+    width: calc(100% - 36px);
+  }
+
+  .header-book {
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .button:hover,
+  .text-link:hover,
+  .editorial-photo > img,
+  .photo-open img {
+    transform: none;
+  }
+}

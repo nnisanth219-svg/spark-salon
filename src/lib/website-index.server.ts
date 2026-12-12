@@ -2,6 +2,7 @@ import { eq, notLike, notInArray, sql } from 'drizzle-orm'
 import { getDb } from '@/lib/db'
 import { websiteImages, websiteDocuments, websiteImageLibrary, websiteMediaRevision } from '@/db/schema'
 import { buildImageLibrary } from '@/lib/image-library'
+import { MEDIA_CDN } from '@/lib/media-src'
 import { imageSlots } from '@/lib/site-images'
 import { academyCertificatePhotos, isStaleAcademyPhoto, isStaleSlotImage } from '@/lib/current-images'
 import { resolveContent } from '@/lib/website-content'
@@ -64,9 +65,11 @@ async function recordCurrentImages() {
   const media = resolveContent(documents).media
   const photoMeta = new Map([...media.photos, ...media.academyPhotos].map(photo => [`photo-${photo.id}`, photo]))
   const missing = buildImageLibrary(images, documents).filter(image => !image.id.startsWith('video-') && !existing.has(image.id) && image.currentImage)
-  const cdn = 'https://cdn.jsdelivr.net/gh/nnisanth219-svg/spark-salon@main/public'
   for (const image of missing) {
-    const url = image.currentImage.startsWith(`${cdn}/`) ? image.currentImage.slice(cdn.length) : image.currentImage
+    // Store relative /photos paths so production can rewrite them through the GitHub CDN.
+    const url = image.currentImage.startsWith(`${MEDIA_CDN}/`)
+      ? image.currentImage.slice(MEDIA_CDN.length)
+      : image.currentImage.replace(/^https:\/\/cdn\.jsdelivr\.net\/gh\/[^/]+\/[^/@]+@[^/]+\/public/, '')
     const photo = photoMeta.get(image.id)
     await db.insert(websiteImages).values({ id: image.id, url, alt: image.imageDescription, updatedAt: now, operationId: '', credit: photo?.credit ?? '', sourceUrl: photo?.sourceUrl ?? '', takenOn: photo?.date ?? '', archive: photo?.isPromotion ?? false }).onConflictDoNothing()
   }

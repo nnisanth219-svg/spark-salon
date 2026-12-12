@@ -1,7 +1,7 @@
 // Current website images. Automatic placeholder and stand-in addresses are not owner replacements.
 export const currentHero = {
-  src: '/hero-model.jpg',
-  alt: 'Stylish modern beauty portrait with glowing skin and soft glam makeup',
+  src: '/hero-model.jpg?v=blend',
+  alt: 'Editorial beauty portrait with sculptural dark hair and luminous makeup',
 }
 
 export const academyCertificatePhotos: Record<string, { src: string; alt: string }> = {
@@ -33,9 +33,22 @@ export function isPlaceholderImage(url: string) {
 export function isStaleSlotImage(id: string, url: string) {
   if (!url) return true
   if (isPlaceholderImage(url)) return true
-  if (id === 'hero' && (url.includes('/photos/owner-hero.jpg') || url.includes('spark-obsidian-beauty.webp'))) return true
+  if (id === 'hero' && (url.includes('/photos/owner-hero.jpg') || url.includes('spark-obsidian-beauty.webp') || (url.includes('/hero-model.jpg') && !url.includes('v=blend')))) return true
+  if (id === 'bridal' && (url.includes('spark-bridal-editorial.webp') || (url.includes('/photos/owner-bridal.jpg') && !url.includes('v=studio2')))) return true
   if (id === 'logo' && (url.includes('spark-salon-academy') || url.includes('/placeholders/'))) return true
   if (id === 'academy' && isRetiredAcademyImage(url)) return true
+  if (
+    (id === 'hairColor' || id === 'hairColorSecondary' || id === 'hairSmoothSecondary') &&
+    (url.includes('/photos/campaign/hair-color-1.jpg') ||
+      url.includes('/photos/campaign/hair-color-2.jpg') ||
+      url.includes('/photos/campaign/hair-color-3.jpg') ||
+      url.includes('/photos/campaign/hair-color-balayage.jpg') ||
+      url.includes('/photos/campaign/hair-color-4.jpg') ||
+      url.includes('/photos/campaign/hair-style-1.jpg') ||
+      url.includes('/photos/campaign/hair-smooth-2.jpg'))
+  ) {
+    return true
+  }
   return false
 }
 

@@ -4,6 +4,8 @@ import { Link } from '@tanstack/react-router'
 import { z } from 'zod'
 import { site, serviceCategories, courses, imagery, academyInstagram } from './brand'
 import { academyPhotos } from './academy-media'
+import { campaignPhotos, removedCampaignPhotoIds } from './campaign-media'
+import { galleryOwnerPhotos } from './gallery-owner-media'
 import { currentAcademyPhoto } from './current-images'
 import { photos, videos } from './business'
 import { menuSections, membershipCardPrice, menuServiceName } from './service-menu'
@@ -36,7 +38,7 @@ export const contentSchemas = {
   business: z.object({ name:short, tagline:short, address:text, phone:z.string().regex(/^\+?[\d ()-]{8,24}$/, 'Enter a phone number with 8–15 digits.').refine(v => v.replace(/\D/g,'').length >= 8 && v.replace(/\D/g,'').length <= 15, 'Use 8–15 digits.'), email:z.email('Enter a valid email address.'), academyEmail:z.union([z.literal(''),z.email('Enter a valid Academy email address.')]).default(''), whatsappNumber:z.string().regex(/^\d{8,15}$/, 'Enter 8–15 digits, including the country code; no + or spaces.'), instagram:https.refine(isInstagram,'Use an Instagram profile link.'), academyInstagram:https.refine(isInstagram,'Use an Instagram profile link.').default(academyInstagram) }),
   copy: z.array(z.object({page:z.enum(copyPages),original:text,replacement:text})).max(800).superRefine((rows,ctx) => { const keys=rows.map(r=>`${r.page}:${r.original}`); if(new Set(keys).size!==keys.length)ctx.addIssue({code:'custom',message:'Keep only one wording entry for each phrase on a page.'}) }),
   actions: z.array(z.object({page:z.enum(copyPages),original:short,label:short,destination:actionDestination})).max(300).superRefine((rows,ctx) => {const keys=rows.map(r=>`${r.page}:${r.original}`);if(new Set(keys).size!==keys.length)ctx.addIssue({code:'custom',message:'Keep only one entry for each button on a page.'})}),
-  offerings: z.object({ membershipCardPrice:price, categories:z.array(z.object({id:category,name:short,line:short,description:text,imageKey:z.enum(['hero','hair','skin','nails','bridal','academy']).optional(),items:z.array(short).min(1).max(100)})).min(1,'Keep at least one service category.').max(30), menu:z.array(z.object({id:z.string().regex(/^[a-z0-9-]+$/,'Use lowercase letters, numbers and hyphens for the section ID.'),category,title:short,note:optional,rows:z.array(z.object({name:short,variant:z.string().max(200),nonMember:price,member:price})).min(1).max(200)})).max(100), courses:z.array(z.object({name:short,description:text,highlights:short})).max(100) }).superRefine((value,ctx) => {for(const [key,ids] of [['categories',value.categories.map(v=>v.id)],['menu',value.menu.map(v=>v.id)]] as const)if(new Set(ids).size!==ids.length)ctx.addIssue({code:'custom',path:[key],message:'Each category or section ID must be unique.'})}),
+  offerings: z.object({ membershipCardPrice:price, categories:z.array(z.object({id:category,name:short,line:short,description:text,imageKey:z.enum(['hero','hair','skin','nails','bridal','academy','hairColor','hairColorSecondary','hairSmooth','hairSmoothSecondary','salonMood']).optional(),items:z.array(short).min(1).max(100)})).min(1,'Keep at least one service category.').max(30), menu:z.array(z.object({id:z.string().regex(/^[a-z0-9-]+$/,'Use lowercase letters, numbers and hyphens for the section ID.'),category,title:short,note:optional,rows:z.array(z.object({name:short,variant:z.string().max(200),nonMember:price,member:price})).min(1).max(200)})).max(100), courses:z.array(z.object({name:short,description:text,highlights:short})).max(100) }).superRefine((value,ctx) => {for(const [key,ids] of [['categories',value.categories.map(v=>v.id)],['menu',value.menu.map(v=>v.id)]] as const)if(new Set(ids).size!==ids.length)ctx.addIssue({code:'custom',path:[key],message:'Each category or section ID must be unique.'})}),
   media: z.object({
     photos:z.array(photo).max(150), videos:z.array(film).max(100),
     academyPhotos:z.array(photo).max(150).default(academyDefaults), academyVideos:z.array(film).max(100).default([]),
@@ -56,7 +58,11 @@ export const defaultContent:WebsiteContent = {
   business:{name:site.name,tagline:site.tagline,address:site.address,phone:site.phone,email:site.email,academyEmail:'',whatsappNumber:'917845173998',instagram:site.instagram,academyInstagram},
   copy:defaultCopy, actions:defaultActions,
   offerings:{membershipCardPrice,categories:serviceCategories.map(({id,name,line,description,items})=>({id,name,line,description,items:[...items]})),menu:menuSections.map(s=>({...s,note:s.note??'',rows:s.rows.map(r=>({...r,variant:r.variant??''}))})),courses:courses.map(c=>({...c}))},
-  media:{photos:photos.map(({id,src,alt,credit,sourceUrl,date,isPromotion,category,width,height})=>({id,src,alt,credit,sourceUrl,date:date.slice(0,10),isPromotion,category:category as 'Nails'|'Bridal'|'Hair',width,height,enabled:true})),videos:videos.map(v=>({id:v.id,label:v.label,description:v.description,credit:v.credit,isReplacement:false,url:v.url,src:v.src??'',posterSrc:v.poster?.src??'',posterAlt:v.poster?.alt??'',date:v.date.slice(0,10),isPromotion:v.isPromotion,category:v.category as 'Nails'|'Hair'|'Bridal',enabled:true})),academyPhotos:academyDefaults,academyVideos:[],spotlight:spotlightDefault,featuredVideo:{...spotlightDefault,posterSrc:'',posterAlt:'',loop:false},imageSettings:[...Object.keys(imagery),'logo','academyArtwork'].map(id=>({id,enabled:true}))},
+  media:{photos:[
+    ...photos.map(({id,src,alt,credit,sourceUrl,date,isPromotion,category,width,height})=>({id,src,alt,credit,sourceUrl,date:date.slice(0,10),isPromotion,category:category as 'Nails'|'Bridal'|'Hair',width,height,enabled:true})),
+    ...campaignPhotos.map(({id,src,alt,credit,sourceUrl,date,isPromotion,category,width,height,enabled})=>({id,src,alt,credit,sourceUrl,date,isPromotion,category,width,height,enabled})),
+    ...galleryOwnerPhotos.map(({id,src,alt,credit,sourceUrl,date,isPromotion,category,width,height,enabled})=>({id,src,alt,credit,sourceUrl,date,isPromotion,category,width,height,enabled})),
+  ],videos:videos.map(v=>({id:v.id,label:v.label,description:v.description,credit:v.credit,isReplacement:false,url:v.url,src:v.src??'',posterSrc:v.poster?.src??'',posterAlt:v.poster?.alt??'',date:v.date.slice(0,10),isPromotion:v.isPromotion,category:v.category as 'Nails'|'Hair'|'Bridal',enabled:true})),academyPhotos:academyDefaults,academyVideos:[],spotlight:spotlightDefault,featuredVideo:{...spotlightDefault,posterSrc:'',posterAlt:'',loop:false},imageSettings:[...Object.keys(imagery),'logo','academyArtwork'].map(id=>({id,enabled:true}))},
 }
 export function resolveContent(documents:WebsiteDocument[]):WebsiteContent {
   const output={...defaultContent}
@@ -65,8 +71,15 @@ export function resolveContent(documents:WebsiteDocument[]):WebsiteContent {
     if(!row)continue
     try { const parsed=contentSchemas[key].safeParse(JSON.parse(row.value));if(parsed.success)Object.assign(output,{[key]:parsed.data}) }catch{/* Retain the preserved starting version. */}
   }
-  const ownerPhotos = defaultContent.media.photos.filter(photo => photo.id.startsWith('owner-') && !output.media.photos.some(saved => saved.id === photo.id))
-  if (ownerPhotos.length) output.media = { ...output.media, photos: [...ownerPhotos, ...output.media.photos] }
+  const seededFront = defaultContent.media.photos.filter(photo => (photo.id.startsWith('owner-') || photo.id.startsWith('campaign-')) && !photo.id.startsWith('gallery-') && !output.media.photos.some(saved => saved.id === photo.id))
+  if (seededFront.length) output.media = { ...output.media, photos: [...seededFront, ...output.media.photos] }
+  // Owner gallery additions stay after existing photos so they do not lead the gallery.
+  const seededGallery = defaultContent.media.photos.filter(photo => photo.id.startsWith('gallery-') && !output.media.photos.some(saved => saved.id === photo.id))
+  if (seededGallery.length) output.media = { ...output.media, photos: [...output.media.photos, ...seededGallery] }
+  const removed = new Set<string>(removedCampaignPhotoIds)
+  if (output.media.photos.some(photo => removed.has(photo.id))) {
+    output.media = { ...output.media, photos: output.media.photos.filter(photo => !removed.has(photo.id)) }
+  }
   output.media = { ...output.media, academyPhotos: output.media.academyPhotos.map(photo => ({ ...photo, ...currentAcademyPhoto(photo.id, photo.src, photo.alt) })) }
   // Expand older wording/action drafts without changing their saved replacements.
   output.copy=[...defaultCopy.filter(d=>!output.copy.some(r=>r.page===d.page && r.original===d.original)),...output.copy]

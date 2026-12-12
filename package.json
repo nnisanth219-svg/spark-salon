@@ -10,6 +10,8 @@
     "build:railway": "vite build --config vite.config.ts",
     "start:railway": "node .output/server/index.mjs",
     "typecheck": "tsc --noEmit",
+    "verify:assets": "node scripts/verify-publish-assets.mjs",
+    "prepublish:check": "npm run typecheck && npm run verify:assets",
     "deploy": "npm run build && wrangler deploy",
     "db:migrate:local": "wrangler d1 migrations apply spark-salon-db --local",
     "db:migrate": "wrangler d1 migrations apply spark-salon-db --remote",

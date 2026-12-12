@@ -1,4 +1,5 @@
 import { business } from './business'
+import { campaignImagery } from './campaign-media'
 import { menuServiceNames } from './service-menu'
 
 // Owner-supplied relaunch details. Original imported evidence stays untouched.
@@ -19,12 +20,17 @@ export function whatsapp(message: string) {
 export const appointmentWhatsApp = whatsapp('Hello SPARK SALON & ACADEMY, I would like to enquire about an appointment.')
 export const academyInstagram = 'https://www.instagram.com/spark_academy_tnj/'
 export const imagery = {
-  hero: { src: '/hero-model.jpg', alt: 'Stylish modern beauty portrait with glowing skin and soft glam makeup' },
+  hero: { src: '/hero-model.jpg?v=blend', alt: 'Editorial beauty portrait with sculptural dark hair and luminous makeup' },
   hair: { src: '/photos/owner-hair.jpg', alt: 'Long, straight, glossy black hair after a smoothing treatment' },
   skin: { src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-skin-model-glow-2.webp', alt: 'Radiant young Indian model with glowing skin and soft glam makeup' },
   nails: { src: '/photos/owner-nails.jpg', alt: 'Burgundy and gold nail art with a red stone and pearls' },
-  bridal: { src: '/photos/owner-bridal.jpg', alt: 'Bridal makeup with a maang tikka, jhumkas and a coral silk saree' },
+  bridal: { src: '/photos/owner-bridal.jpg?v=studio2', alt: 'Traditional South Indian bridal look with temple jewellery, jasmine gajra and luminous makeup' },
   academy: { src: '/photos/owner-academy.jpg', alt: 'Spark Academy students holding their course certificates in the salon' },
+  hairColor: campaignImagery.hairColor,
+  hairColorSecondary: campaignImagery.hairColorSecondary,
+  hairSmooth: campaignImagery.hairSmooth,
+  hairSmoothSecondary: campaignImagery.hairSmoothSecondary,
+  salonMood: campaignImagery.salonMood,
 }
 export type EditorialImage = { src: string; alt: string }
 export const serviceCategories = [

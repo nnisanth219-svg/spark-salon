@@ -8,7 +8,7 @@ export const Route = createFileRoute('/hero-model.jpg')({
       GET: async () => new Response(heroModelJpeg(), {
         headers: {
           'Content-Type': 'image/jpeg',
-          'Cache-Control': 'public, max-age=3600',
+          'Cache-Control': 'public, max-age=60',
           'X-Content-Type-Options': 'nosniff',
         },
       }),

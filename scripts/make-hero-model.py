@@ -1,41 +1,53 @@
-"""Compose a frameless hero portrait that fades into the dark homepage background."""
+"""Compose a seamless dark-luxury hero portrait that merges into the site background."""
 from pathlib import Path
 import base64
 from PIL import Image, ImageEnhance, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = Path(r"C:\Users\91638\AppData\Local\Temp\spark-skin-model-glow-2.webp")
+SOURCE = Path(r"C:\Users\91638\AppData\Local\Temp\spark-obsidian-beauty.webp")
 OUT = ROOT / "public" / "hero-model.jpg"
 DATA = ROOT / "src" / "lib" / "hero-model-data.ts"
+# Match .cinematic-hero background #141311
 BACKGROUND = (20, 19, 17)
 
 source = Image.open(SOURCE).convert("RGB")
-portrait = source.crop((500, 0, 1440, 1024))
-portrait = portrait.resize((1120, 1220), Image.Resampling.LANCZOS)
-portrait = ImageEnhance.Contrast(portrait).enhance(1.04)
-portrait = ImageEnhance.Color(portrait).enhance(1.03)
-portrait = ImageEnhance.Sharpness(portrait).enhance(1.08)
-portrait = portrait.filter(ImageFilter.UnsharpMask(radius=1.1, percent=70, threshold=3))
+# Model lives on the right of the landscape original; keep her and a dark margin on the left.
+crop = source.crop((780, 0, 1792, 1024))
+canvas_w, canvas_h = 1200, 1400
+scale = max(canvas_w / crop.width, canvas_h / crop.height)
+fitted = crop.resize((round(crop.width * scale), round(crop.height * scale)), Image.Resampling.LANCZOS)
+# Bias the crop toward the face / shoulder so cover placement stays elegant.
+left = max(0, fitted.width - canvas_w)
+top = max(0, (fitted.height - canvas_h) // 5)
+portrait = fitted.crop((left, top, left + canvas_w, top + canvas_h))
 
-width, height = portrait.size
-mask = Image.new("L", (width, height), 255)
+# Gentle luxury grade: slightly deeper shadows, preserve skin.
+portrait = ImageEnhance.Brightness(portrait).enhance(0.97)
+portrait = ImageEnhance.Contrast(portrait).enhance(1.06)
+portrait = ImageEnhance.Color(portrait).enhance(0.98)
+
+# Soft radial-edge merge into the hero background (stronger on the left toward copy).
+mask = Image.new("L", (canvas_w, canvas_h), 255)
 pixels = mask.load()
-fade_x = int(width * 0.16)
-fade_top = int(height * 0.10)
-fade_bottom = int(height * 0.14)
-for y in range(height):
-    top = min(1.0, y / fade_top)
-    bottom = min(1.0, (height - 1 - y) / fade_bottom)
-    for x in range(width):
-        left = min(1.0, x / fade_x)
-        right = min(1.0, (width - 1 - x) / fade_x)
-        edge = min(left, right, top, bottom)
-        pixels[x, y] = int(255 * (edge ** 1.15))
-mask = mask.filter(ImageFilter.GaussianBlur(radius=18))
+fade_left = int(canvas_w * 0.28)
+fade_right = int(canvas_w * 0.10)
+fade_top = int(canvas_h * 0.14)
+fade_bottom = int(canvas_h * 0.18)
+for y in range(canvas_h):
+    top_t = min(1.0, y / fade_top) if fade_top else 1.0
+    bottom_t = min(1.0, (canvas_h - 1 - y) / fade_bottom) if fade_bottom else 1.0
+    for x in range(canvas_w):
+        left_t = min(1.0, x / fade_left) if fade_left else 1.0
+        right_t = min(1.0, (canvas_w - 1 - x) / fade_right) if fade_right else 1.0
+        # Ease the left more aggressively so the photo dissolves into the headline field.
+        left_eased = left_t ** 1.35
+        edge = min(left_eased, right_t, top_t ** 1.1, bottom_t ** 1.15)
+        pixels[x, y] = int(255 * edge)
+mask = mask.filter(ImageFilter.GaussianBlur(radius=42))
 
-canvas = Image.new("RGB", (width, height), BACKGROUND)
+canvas = Image.new("RGB", (canvas_w, canvas_h), BACKGROUND)
 canvas.paste(portrait, (0, 0), mask)
-canvas.save(OUT, "JPEG", quality=88, optimize=True, progressive=True)
+canvas.save(OUT, "JPEG", quality=90, optimize=True, progressive=True)
 
 encoded = base64.b64encode(OUT.read_bytes()).decode("ascii")
 chunks = [encoded[i:i + 120] for i in range(0, len(encoded), 120)]

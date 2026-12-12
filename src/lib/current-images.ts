@@ -1,6 +1,6 @@
 // Current website images. Automatic placeholder and stand-in addresses are not owner replacements.
 export const currentHero = {
-  src: '/hero-model.jpg?v=blend',
+  src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-obsidian-beauty.webp',
   alt: 'Editorial beauty portrait with sculptural dark hair and luminous makeup',
 }
 
@@ -18,7 +18,6 @@ const retiredAcademyImages = [
   'spark-skin-editorial.webp',
   'spark-nail-editorial.webp',
   'spark-bridal-editorial.webp',
-  'spark-obsidian-beauty.webp',
   'spark-skin-model-glow.webp',
 ]
 
@@ -33,7 +32,10 @@ export function isPlaceholderImage(url: string) {
 export function isStaleSlotImage(id: string, url: string) {
   if (!url) return true
   if (isPlaceholderImage(url)) return true
-  if (id === 'hero' && (url.includes('/photos/owner-hero.jpg') || url.includes('spark-obsidian-beauty.webp') || (url.includes('/hero-model.jpg') && !url.includes('v=blend')))) return true
+  // Keep older local hero files from replacing the current Obsidian beauty portrait.
+  if (id === 'hero' && (url.includes('/photos/owner-hero.jpg') || url.includes('/hero-model.jpg'))) return true
+  // Finishing touches now uses the mehendi editorial, not the shared hair photo.
+  if (id === 'finishing' && (url.includes('/photos/owner-hair.jpg') || url.includes('v=finishing'))) return true
   if (id === 'bridal' && (url.includes('spark-bridal-editorial.webp') || (url.includes('/photos/owner-bridal.jpg') && !url.includes('v=studio2')))) return true
   if (id === 'logo' && (url.includes('spark-salon-academy') || url.includes('/placeholders/'))) return true
   if (id === 'academy' && isRetiredAcademyImage(url)) return true

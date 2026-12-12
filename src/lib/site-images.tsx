@@ -11,6 +11,7 @@ import { currentAcademyPhoto, isRetiredAcademyImage as retiredAcademyImage, isSt
 const editorialLabels: Record<string, string> = {
   hero: 'Homepage hero',
   hair: 'Hair atelier editorial',
+  finishing: 'Finishing touches editorial',
   skin: 'Skin & beauty editorial',
   nails: 'Nail art editorial',
   bridal: 'Bridal studio editorial',
@@ -39,7 +40,6 @@ export type ImageOverride = { id:string;url:string;alt:string;credit:string;sour
 const ImageContext=createContext<ImageOverride[]>([])
 export function ImageProvider({images,children}:{images:ImageOverride[];children:ReactNode}){return <ImageContext.Provider value={images}>{children}</ImageContext.Provider>}
 const retiredEditorial = new Set([
-  'https://files.monstarx.app/pdp6m2imxo/public/images/spark-obsidian-beauty.webp',
   'https://files.monstarx.app/pdp6m2imxo/public/images/spark-hair-editorial.webp',
   'https://files.monstarx.app/pdp6m2imxo/public/images/spark-nail-editorial.webp',
   'https://files.monstarx.app/pdp6m2imxo/public/images/spark-bridal-editorial.webp',

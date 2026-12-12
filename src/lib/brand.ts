@@ -20,8 +20,9 @@ export function whatsapp(message: string) {
 export const appointmentWhatsApp = whatsapp('Hello SPARK SALON & ACADEMY, I would like to enquire about an appointment.')
 export const academyInstagram = 'https://www.instagram.com/spark_academy_tnj/'
 export const imagery = {
-  hero: { src: '/hero-model.jpg?v=blend', alt: 'Editorial beauty portrait with sculptural dark hair and luminous makeup' },
+  hero: { src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-obsidian-beauty.webp', alt: 'Editorial beauty portrait with sculptural dark hair and luminous makeup' },
   hair: { src: '/photos/owner-hair.jpg', alt: 'Long, straight, glossy black hair after a smoothing treatment' },
+  finishing: { src: '/photos/finishing-mehendi.jpg', alt: 'Intricate bridal mehendi on palm and forearm against tropical greenery' },
   skin: { src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-skin-model-glow-2.webp', alt: 'Radiant young Indian model with glowing skin and soft glam makeup' },
   nails: { src: '/photos/owner-nails.jpg', alt: 'Burgundy and gold nail art with a red stone and pearls' },
   bridal: { src: '/photos/owner-bridal.jpg?v=studio2', alt: 'Traditional South Indian bridal look with temple jewellery, jasmine gajra and luminous makeup' },
@@ -38,7 +39,7 @@ export const serviceCategories = [
   { id: 'hair', name: 'The Hair Atelier', line: 'A new way to wear you.', description: 'Cut, colour, texture and care. Discover styling and treatment options for women and men, and talk to us about your hair, your routine and the finish you love.', image: imagery.hair, items: ["Women's Hair Spa", "Women's Hair Treatment", 'Global Colouring', 'Hair Smoothening', 'Hair Straightening', 'Keratin', 'Botox', 'Nanoplastia', "Men's Hair Spa", "Men's Haircut and Styling", 'Head Massage', 'Hair Colouring'] },
   { id: 'nails', name: 'Nail Art', line: 'Artistry in the details.', description: 'A quiet nude, a sculpted extension or an expressive set. Explore polish and extension options, then make the details your own.', image: imagery.nails, items: ['Gel Polish', 'Toe Polish', 'Temporary Extension', 'Soft Gel Extension', 'Polygel Extension', 'Acrylic Extension'] },
   { id: 'makeup', name: 'Makeup Artistry', line: 'Your moment. Your expression.', description: 'From occasion-ready beauty to your wedding-day look. Begin with the mood, the outfit and the version of yourself you want to celebrate.', image: imagery.bridal, items: ['Professional Makeup', 'Bridal Makeup', 'Occasion Makeup'] },
-  { id: 'finishing', name: 'The Finishing Touches', line: 'Beautifully brought together.', description: 'Discover mehendi and hair extensions for those personal details that complete your look. Speak with our team about the possibilities.', image: imagery.hair, items: ['Mehendi', 'Hair Extensions'] },
+  { id: 'finishing', name: 'The Finishing Touches', line: 'Beautifully brought together.', description: 'Discover mehendi and hair extensions for those personal details that complete your look. Speak with our team about the possibilities.', image: imagery.finishing, items: ['Mehendi', 'Hair Extensions'] },
 ] as const
 export const courses = [
   { name: 'Skin & Hair Classes', description: 'Explore the foundations of skin care and hair artistry, from thoughtful preparation to technique and finish.', highlights: 'Skin & hair foundations · Care · Styling' },

@@ -29,18 +29,7 @@ function Home() {
   return edit(
     <>
       <section className="cinematic-hero">
-        <div className="hero-media">
-          <img
-            className="hero-image"
-            src={mediaSrc(hero.src)}
-            alt={hero.alt}
-            width={1200}
-            height={1400}
-            fetchPriority="high"
-          />
-        </div>
-        <div className="hero-shade" aria-hidden="true" />
-        <div className="site-container hero-layout">
+        <div className="hero-layout">
           <div className="hero-content">
             <p className="eyebrow">SPARK SALON & ACADEMY · THANJAVUR</p>
             <h1>
@@ -48,21 +37,23 @@ function Home() {
               <br />
               <em>Make it yours.</em>
             </h1>
-            <div className="hero-actions">
-              <Link to="/appointment" search={{ service: '' }} className="button cta-book cta-book-hero">
-                Book appointment
-                <ArrowUpRight className="cta-book-arrow" size={17} />
-              </Link>
-              <Link to="/gallery" search={{ category: 'all' }} className="button button-outline button-hero-secondary">
-                View gallery <ArrowUpRight size={16} />
-              </Link>
-            </div>
             <div className="hero-bottom">
               <span>WHERE BEAUTY MEETS ARTISTRY.</span>
               <a href="#membership" aria-label="Discover membership">
                 <ArrowDown size={20} strokeWidth={1} />
               </a>
             </div>
+          </div>
+          <div className="hero-media">
+            <img
+              className="hero-image"
+              src={mediaSrc(hero.src)}
+              alt={hero.alt}
+              width={1200}
+              height={1500}
+              decoding="async"
+              fetchPriority="high"
+            />
           </div>
         </div>
       </section>

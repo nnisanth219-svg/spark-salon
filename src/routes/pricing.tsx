@@ -68,7 +68,7 @@ function Pricing() {
     skin: imagery.skin,
     nails: imagery.nails,
     makeup: imagery.bridal,
-    finishing: imagery.hairSmooth,
+    finishing: imagery.finishing,
   }
 
   return edit(

@@ -8,14 +8,14 @@ import type { SeoConfig } from '@/lib/monstarx/seo'
 export const seo: SeoConfig = {
   "siteUrl": "",
   "siteName": "Spark Salon",
-  "defaultTitle": "Spark Salon & Academy | Beauty and Bridal in Thanjavur",
+  "defaultTitle": "Spark Salon & Academy | Luxury Salon, Bridal & Beauty Courses in Thanjavur",
   "titleTemplate": "%s | Spark Salon & Academy",
   "defaultDescription": "Explore salon services, bridal makeup and beauty academy courses at Spark Salon & Academy in Thanjavur. Enquire about appointments on WhatsApp.",
   "keywords": [],
   "locale": "en",
   "themeColor": "",
-  "image": "https://files.monstarx.app/pdp6m2imxo/public/images/spark-obsidian-beauty.webp",
-  "imageAlt": "SPARK SALON – Premium Beauty and Salon Experience",
+  "image": "https://files.monstarx.app/pdp6m2imxo/public/images/spark-social-preview.webp",
+  "imageAlt": "Spark Salon & Academy — luxury salon, bridal artistry and beauty courses in Thanjavur",
   "twitterSite": "",
   "twitterCard": "summary_large_image",
   "indexable": false,
@@ -57,9 +57,9 @@ export const seo: SeoConfig = {
   "pages": [
     {
       "path": "/",
-      "title": "SPARK SALON | Premium Salon and Academy",
-      "description": "Experience exceptional beauty, hair styling, skincare and professional salon services at SPARK SALON.",
-      "image": "https://spark-salon.monstarx.app/og-image.jpg",
+      "title": "Luxury Salon, Bridal & Academy in Thanjavur",
+      "description": "Experience luxury hair, skin, nails, bridal artistry and beauty academy courses at Spark Salon & Academy in Thanjavur. Book on WhatsApp.",
+      "image": "https://files.monstarx.app/pdp6m2imxo/public/images/spark-social-preview.webp",
       "summary": "Spark Salon & Academy in Thanjavur offers hair, skin, nails, makeup, bridal artistry and beauty classes. Enquire about appointments and courses on WhatsApp."
     },
     {

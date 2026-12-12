@@ -17,21 +17,43 @@ export const Route = createRootRoute({
   staleTime: 0,
   headers: () => ({ 'Cache-Control': 'private, no-store, max-age=0' }),
   // All page metadata remains owned by the managed SEO/GEO integration.
-  // WhatsApp needs a public JPEG share card — WebP + mismatched og:image:type often shows no preview.
+  // WhatsApp/Facebook need JPEG OG tags with a clear title + description.
   head: (ctx) => {
     const seo = seoHead(ctx)
-    const preferredShare = 'https://spark-salon.monstarx.app/og-image.jpg'
-    const configured = seo.meta.find(item => item.property === 'og:image')?.content ?? ''
-    const shareImage = /\.(jpe?g)(\?|$)/i.test(configured) ? configured : preferredShare
+    const shareTitle = 'Spark Salon | Beauty is an Art'
+    const shareDescription =
+      'Discover your beauty at Spark Salon. Explore our services and gallery, and book an appointment with our team.'
+    const shareImage = 'https://spark-salon.monstarx.app/og-image.jpg?v=hero-1200'
     const meta = seo.meta
-      .filter(item => item.property !== 'og:image' && item.property !== 'og:image:alt' && item.name !== 'twitter:image')
+      .filter(
+        (item) =>
+          item.property !== 'og:title' &&
+          item.property !== 'og:description' &&
+          item.property !== 'og:image' &&
+          item.property !== 'og:image:alt' &&
+          item.property !== 'og:image:secure_url' &&
+          item.property !== 'og:image:type' &&
+          item.property !== 'og:image:width' &&
+          item.property !== 'og:image:height' &&
+          item.name !== 'twitter:card' &&
+          item.name !== 'twitter:title' &&
+          item.name !== 'twitter:description' &&
+          item.name !== 'twitter:image' &&
+          item.name !== 'description',
+      )
       .concat([
+        { name: 'description', content: shareDescription },
+        { property: 'og:title', content: shareTitle },
+        { property: 'og:description', content: shareDescription },
         { property: 'og:image', content: shareImage },
         { property: 'og:image:secure_url', content: shareImage },
         { property: 'og:image:type', content: 'image/jpeg' },
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },
-        { property: 'og:image:alt', content: seoConfig.imageAlt || 'SPARK SALON premium share image' },
+        { property: 'og:image:alt', content: shareTitle },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:title', content: shareTitle },
+        { name: 'twitter:description', content: shareDescription },
         { name: 'twitter:image', content: shareImage },
       ])
     return { ...seo, meta, links: [...seo.links, { rel: 'stylesheet', href: appCss }, { rel: 'preconnect', href: 'https://fonts.googleapis.com' }, { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' }, { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap' }, { rel: 'icon', type: 'image/x-icon', sizes: '16x16 32x32', href: '/favicon.ico?v=4' }, { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png?v=4' }, { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png?v=4' }, { rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: '/favicon.svg?v=4' }, { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png?v=4' }] }

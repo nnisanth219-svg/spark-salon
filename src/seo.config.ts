@@ -8,14 +8,14 @@ import type { SeoConfig } from '@/lib/monstarx/seo'
 export const seo: SeoConfig = {
   "siteUrl": "https://spark-salon.monstarx.app",
   "siteName": "Spark Salon",
-  "defaultTitle": "Spark Salon & Academy | Luxury Salon, Bridal & Beauty Courses in Thanjavur",
-  "titleTemplate": "%s | Spark Salon & Academy",
-  "defaultDescription": "Explore salon services, bridal makeup and beauty academy courses at Spark Salon & Academy in Thanjavur. Enquire about appointments on WhatsApp.",
+  "defaultTitle": "Spark Salon | Beauty is an Art",
+  "titleTemplate": "%s | Spark Salon",
+  "defaultDescription": "Discover your beauty at Spark Salon. Explore our services and gallery, and book an appointment with our team.",
   "keywords": [],
   "locale": "en",
   "themeColor": "",
-  "image": "https://spark-salon.monstarx.app/og-image.jpg",
-  "imageAlt": "Spark Salon & Academy — luxury salon, bridal artistry and beauty courses in Thanjavur",
+  "image": "https://spark-salon.monstarx.app/og-image.jpg?v=hero-1200",
+  "imageAlt": "Spark Salon | Beauty is an Art",
   "twitterSite": "",
   "twitterCard": "summary_large_image",
   "indexable": true,
@@ -57,10 +57,10 @@ export const seo: SeoConfig = {
   "pages": [
     {
       "path": "/",
-      "title": "Luxury Salon, Bridal & Academy in Thanjavur",
-      "description": "Experience luxury hair, skin, nails, bridal artistry and beauty academy courses at Spark Salon & Academy in Thanjavur. Book on WhatsApp.",
-      "image": "https://spark-salon.monstarx.app/og-image.jpg",
-      "summary": "Spark Salon & Academy in Thanjavur offers hair, skin, nails, makeup, bridal artistry and beauty classes. Enquire about appointments and courses on WhatsApp."
+      "title": "Spark Salon | Beauty is an Art",
+      "description": "Discover your beauty at Spark Salon. Explore our services and gallery, and book an appointment with our team.",
+      "image": "https://spark-salon.monstarx.app/og-image.jpg?v=hero-1200",
+      "summary": "Discover your beauty at Spark Salon. Explore our services and gallery, and book an appointment with our team."
     },
     {
       "path": "/about",

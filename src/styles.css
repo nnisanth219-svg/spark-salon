@@ -111,7 +111,7 @@
   margin:0;
   padding:0;
   object-fit:cover;
-  object-position:72% center;
+  object-position:58% center;
   background:#2a2622;
   border:0!important;
   border-radius:0!important;
@@ -124,13 +124,14 @@
 }
 @media(min-width:1600px){
   .hero-layout{grid-template-columns:minmax(320px,0.85fr) minmax(0,1.25fr)}
-  .hero-image{object-position:70% center}
+  .hero-image{object-position:55% center}
 }
 @media(max-width:1000px){
   .hero-layout{grid-template-columns:minmax(240px,0.9fr) minmax(0,1.1fr);min-height:min(80svh,760px)}
   .hero-content{padding:clamp(36px,5vw,64px) clamp(22px,4vw,40px)}
-  .hero-content h1{font-size:clamp(44px,6.4vw,72px)}
-  .hero-image{object-fit:cover;object-position:68% center}
+  .hero-content h1{font-size:clamp(40px,5.8vw,64px);white-space:normal}
+  .hero-content h1 em{white-space:normal}
+  .hero-image{object-fit:cover;object-position:52% center}
   .hero-bottom{margin-top:40px}
 }
 @media(max-width:760px){
@@ -141,7 +142,7 @@
   }
   .hero-media{
     order:1;
-    min-height:clamp(340px,92vw,560px);
+    min-height:clamp(320px,88vw,520px);
     aspect-ratio:3/4;
     width:100%;
     height:auto;
@@ -154,21 +155,38 @@
     max-width:none;
     max-height:none;
     object-fit:cover;
-    object-position:62% center;
+    object-position:50% 18%;
   }
+  /* On stacked mobile, fade from the bottom edge into charcoal — not a left block */
   .hero-media::before{
-    width:min(55%,280px);
+    inset:auto 0 0 0;
+    width:100%;
+    height:min(42%,220px);
+    background:linear-gradient(
+      0deg,
+      #2a2622 0%,
+      #2a2622e6 28%,
+      #2a262266 68%,
+      #2a262200 100%
+    );
   }
   .hero-content{
     order:2;
     padding:22px 20px 28px;
   }
-  .hero-content h1{font-size:clamp(42px,10vw,64px);max-width:none;white-space:normal}
+  .hero-content h1{font-size:clamp(36px,9.5vw,56px);max-width:none;white-space:normal;line-height:1.05}
   .hero-content h1 em{white-space:normal}
+  .page-photo .editorial-photo>img{
+    aspect-ratio:4/5;
+    object-fit:cover;
+    object-position:center center;
+    width:100%;
+  }
 }
 @media(max-width:380px){
-  .hero-content h1{font-size:40px}
-  .hero-media{min-height:300px}
+  .hero-content h1{font-size:34px}
+  .hero-media{min-height:280px}
+  .gallery-masonry{columns:1;column-gap:0}
 }
 /* Keep Home in the header without crowding the booking button on narrower screens. */
 @media(max-width:1179px){.desktop-nav{display:none}.mobile-toggle{display:grid}.header-book{margin-left:auto;white-space:nowrap}.header-inner{align-items:center;flex-wrap:nowrap}.site-header .brand-official{flex:0 1 auto;min-width:0}.header-book{flex:0 0 auto}.mobile-toggle{flex:0 0 auto;align-self:center}}
@@ -1789,6 +1807,16 @@ em {
   .gallery-masonry {
     columns: 2 140px;
     column-gap: 10px;
+  }
+
+  .gallery-masonry .photo-open img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .page-grid {
+    gap: 28px;
   }
 }
 

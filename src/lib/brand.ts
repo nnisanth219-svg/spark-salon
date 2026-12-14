@@ -20,13 +20,14 @@ export function whatsapp(message: string) {
 export const appointmentWhatsApp = whatsapp('Hello SPARK SALON & ACADEMY, I would like to enquire about an appointment.')
 export const academyInstagram = 'https://www.instagram.com/spark_academy_tnj/'
 export const imagery = {
-  hero: { src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-obsidian-beauty.webp', alt: 'Editorial beauty portrait with sculptural dark hair and luminous makeup' },
+  hero: { src: '/photos/owner-hero-auburn.jpg', alt: 'Glossy auburn layered blowout with soft glam makeup' },
   hair: { src: '/photos/owner-hair.jpg', alt: 'Long, straight, glossy black hair after a smoothing treatment' },
   finishing: { src: '/photos/finishing-mehendi.jpg', alt: 'Intricate bridal mehendi on palm and forearm against tropical greenery' },
   skin: { src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-skin-model-glow-2.webp', alt: 'Radiant young Indian model with glowing skin and soft glam makeup' },
   nails: { src: '/photos/owner-nails.jpg', alt: 'Burgundy and gold nail art with a red stone and pearls' },
   bridal: { src: '/photos/owner-bridal.jpg?v=studio2', alt: 'Traditional South Indian bridal look with temple jewellery, jasmine gajra and luminous makeup' },
   academy: { src: '/photos/owner-academy.jpg', alt: 'Spark Academy students holding their course certificates in the salon' },
+  story: { src: '/photos/owner-salon-reception.jpg', alt: 'Spark Salon reception with marble counter, gold SPARK SALON lettering and warm salon lighting' },
   hairColor: campaignImagery.hairColor,
   hairColorSecondary: campaignImagery.hairColorSecondary,
   hairSmooth: campaignImagery.hairSmooth,

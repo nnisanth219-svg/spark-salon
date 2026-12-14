@@ -14,7 +14,7 @@ export const seo: SeoConfig = {
   "keywords": [],
   "locale": "en",
   "themeColor": "",
-  "image": "https://spark-salon.monstarx.app/og-image.jpg?v=hero-1200",
+  "image": "https://spark-salon.monstarx.app/og-image.jpg?v=auburn-og-2",
   "imageAlt": "Spark Salon | Beauty is an Art",
   "twitterSite": "",
   "twitterCard": "summary_large_image",
@@ -59,7 +59,7 @@ export const seo: SeoConfig = {
       "path": "/",
       "title": "Spark Salon | Beauty is an Art",
       "description": "Discover your beauty at Spark Salon. Explore our services and gallery, and book an appointment with our team.",
-      "image": "https://spark-salon.monstarx.app/og-image.jpg?v=hero-1200",
+      "image": "https://spark-salon.monstarx.app/og-image.jpg?v=auburn-og-2",
       "summary": "Discover your beauty at Spark Salon. Explore our services and gallery, and book an appointment with our team."
     },
     {

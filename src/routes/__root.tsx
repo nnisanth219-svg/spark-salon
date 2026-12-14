@@ -23,7 +23,7 @@ export const Route = createRootRoute({
     const shareTitle = 'Spark Salon | Beauty is an Art'
     const shareDescription =
       'Discover your beauty at Spark Salon. Explore our services and gallery, and book an appointment with our team.'
-    const shareImage = 'https://spark-salon.monstarx.app/og-image.jpg?v=hero-1200'
+    const shareImage = 'https://spark-salon.monstarx.app/og-image.jpg?v=auburn-og-2'
     const meta = seo.meta
       .filter(
         (item) =>

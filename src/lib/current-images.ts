@@ -46,6 +46,16 @@ export function isStaleSlotImage(id: string, url: string) {
   if (id === 'finishing' && (url.includes('/photos/owner-hair.jpg') || url.includes('v=finishing'))) return true
   if (id === 'bridal' && (url.includes('spark-bridal-editorial.webp') || (url.includes('/photos/owner-bridal.jpg') && !url.includes('v=studio2')))) return true
   if (id === 'logo' && (url.includes('spark-salon-academy') || url.includes('/placeholders/'))) return true
+  // Old bridal/social share cards must not replace the current auburn OG JPEG.
+  if (
+    id === 'share' &&
+    (url.includes('spark-social-preview') ||
+      url.includes('spark-obsidian-beauty') ||
+      url.includes('/placeholders/') ||
+      url.includes('/public/ai/'))
+  ) {
+    return true
+  }
   if (id === 'academy' && isRetiredAcademyImage(url)) return true
   if (
     (id === 'hairColor' || id === 'hairColorSecondary' || id === 'hairSmoothSecondary') &&

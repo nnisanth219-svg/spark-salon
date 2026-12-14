@@ -29,7 +29,7 @@ export const imageSlots: ImageSlot[] = [
   ...Object.entries(imagery).map(([id, image]) => ({ id, label: editorialLabels[id] ?? `${id[0].toUpperCase()}${id.slice(1)} editorial`, ...image, kind: 'editorial' as const })),
   { id:'logo',label:'Salon logo',src:site.logo,alt:'SPARK Salon & Academy official logo',kind:'brand' },
   { id:'academyArtwork',label:'Academy artwork',src:site.academyArtwork,alt:'Spark Academy brand artwork',kind:'brand' },
-  { id:'share',label:'Social sharing image',src:'/og-image.jpg',alt:'SPARK SALON premium share image',kind:'brand' },
+  { id:'share',label:'Social sharing image',src:'/og-image.jpg?v=auburn-og-2',alt:'Spark Salon | Beauty is an Art — auburn hero share card',kind:'brand' },
   { id:'favicon',label:'Website icon',src:'/favicon-32x32.png?v=4',alt:'SPARK SALON website icon',kind:'brand' },
   ...academyPhotos.map((p,i)=>({id:`photo-${p.id}`,label:`Academy gallery photograph ${i+1}`,src:p.src,alt:p.alt,kind:'photo' as const})),
   ...photos.map((p,i)=>({id:`photo-${p.id}`,label:`Salon photograph ${i+1} · ${p.category}`,src:p.src,alt:p.alt,kind:'photo' as const})),

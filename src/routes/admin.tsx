@@ -28,9 +28,13 @@ const sections = [
   { id:'seo', title:'SEO & Social Sharing', path:null, description:'Inspect the managed search settings and social sharing previews.' },
 ] as const
 
-type AdminSearch = { photoPage?: 'Homepage' | 'Gallery' | 'Academy'; section?: string }
+const photoPages = ['Homepage', 'About', 'Salon', 'Bridal', 'Academy', 'Gallery', 'Service Menu', 'Shared'] as const
+type AdminSearch = { photoPage?: (typeof photoPages)[number]; section?: string }
 export const Route = createFileRoute('/admin')({
-  validateSearch: (search: Record<string, unknown>): AdminSearch => ({ photoPage: search.photoPage === 'Homepage' || search.photoPage === 'Gallery' || search.photoPage === 'Academy' ? search.photoPage : undefined, section: sections.some(item => item.id === search.section) ? String(search.section) : 'home' }),
+  validateSearch: (search: Record<string, unknown>): AdminSearch => ({
+    photoPage: photoPages.includes(search.photoPage as (typeof photoPages)[number]) ? (search.photoPage as (typeof photoPages)[number]) : undefined,
+    section: sections.some(item => item.id === search.section) ? String(search.section) : 'home',
+  }),
   search: { middlewares: [stripSearchParams({ photoPage: undefined, section: 'home' })] },
   beforeLoad: async () => { const access = await getEditorAccess(); if (!access.signedIn) throw redirect({ to: '/login' }); return { access } },
   loader: async ({ context }) => { if (!context.access.admin) return null; const [draft,status] = await Promise.all([getWebsiteDraft(),getPublicationStatus()]); return {draft,status} },

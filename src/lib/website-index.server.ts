@@ -100,12 +100,16 @@ export async function refreshWebsiteImageLibrary() {
   const library = buildImageLibrary(images, documents)
   try {
     const existing = await db.select().from(websiteImageLibrary)
+    const rowFields = ['name', 'currentImage', 'appearsOn', 'replaceImageLink', 'imageDescription', 'collection'] as const
     const changed = library.filter(image => {
       const row = existing.find(item => item.id === image.id)
-      return !row || (Object.keys(image) as (keyof typeof image)[]).some(key => row[key] !== image[key])
+      return !row || rowFields.some(key => row[key] !== image[key])
     })
     for (let start = 0; start < changed.length; start += 10) {
-      await db.insert(websiteImageLibrary).values(changed.slice(start, start + 10).map(image => ({ ...image, syncedImage: image.currentImage }))).onConflictDoUpdate({
+      await db.insert(websiteImageLibrary).values(changed.slice(start, start + 10).map(image => {
+        const { pages: _pages, ...row } = image
+        return { ...row, syncedImage: image.currentImage }
+      })).onConflictDoUpdate({
         target: websiteImageLibrary.id,
         set: { name: sql`excluded.name`, currentImage: sql`excluded.current_image`, appearsOn: sql`excluded.appears_on`, replaceImageLink: sql`excluded.replace_image_link`, imageDescription: sql`excluded.image_description`, collection: sql`excluded.collection`, syncedImage: sql`excluded.synced_image` },
         setWhere: sql`(SELECT revision FROM website_media_revision WHERE id = 'media') = ${mediaRevision}`,

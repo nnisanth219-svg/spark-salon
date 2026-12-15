@@ -1,15 +1,28 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Expand, X } from 'lucide-react'
-import { useEditorialImage } from '@/lib/site-images'
+import { useSiteImage } from '@/lib/site-images'
 import { imagery } from '@/lib/brand'
 import { storyPhotos } from '@/lib/story-media'
 import { mediaSrc } from '@/lib/media-src'
 
+function useStoryGalleryPhotos() {
+  const cover = useSiteImage('story', imagery.story)
+  const interior1 = useSiteImage('story-interior-1', storyPhotos[1]!)
+  const interior2 = useSiteImage('story-interior-2', storyPhotos[2]!)
+  const interior3 = useSiteImage('story-interior-3', storyPhotos[3]!)
+  const interior4 = useSiteImage('story-interior-4', storyPhotos[4]!)
+  const interior5 = useSiteImage('story-interior-5', storyPhotos[5]!)
+  const resolved = [cover, interior1, interior2, interior3, interior4, interior5]
+  return storyPhotos
+    .map((photo, index) => {
+      const image = resolved[index]!
+      return { ...photo, src: image.src, alt: image.alt, enabled: image.enabled }
+    })
+    .filter((photo) => photo.enabled)
+}
+
 export function StoryPhotoGallery() {
-  const cover = useEditorialImage(imagery.story)
-  const photos = storyPhotos.map((photo, index) =>
-    index === 0 ? { ...photo, src: cover.src, alt: cover.alt, enabled: cover.enabled } : { ...photo, enabled: true },
-  ).filter((photo) => photo.enabled)
+  const photos = useStoryGalleryPhotos()
 
   const [active, setActive] = useState<number | null>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)

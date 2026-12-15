@@ -33,16 +33,22 @@ function useDesktopHoverPause() {
   return enabled
 }
 
+function useHeroSlideImages(): HeroSlide[] {
+  const slide1 = useSiteImage('hero', imagery.hero)
+  const slide2 = useSiteImage('hero-slide-2', heroSlides[1]!)
+  const slide3 = useSiteImage('hero-slide-3', heroSlides[2]!)
+  const slide4 = useSiteImage('hero-slide-4', heroSlides[3]!)
+  const slide5 = useSiteImage('hero-slide-5', heroSlides[4]!)
+  const slide6 = useSiteImage('hero-slide-6', heroSlides[5]!)
+  const overrides = [slide1, slide2, slide3, slide4, slide5, slide6]
+  return heroSlides.map((slide, index) => {
+    const image = overrides[index]!
+    return { ...slide, src: image.src, alt: image.alt }
+  })
+}
+
 export function HeroCarousel() {
-  const heroOverride = useSiteImage('hero', imagery.hero)
-  const slides: HeroSlide[] = [
-    {
-      ...heroSlides[0]!,
-      src: heroOverride.src,
-      alt: heroOverride.alt,
-    },
-    ...heroSlides.slice(1),
-  ]
+  const slides = useHeroSlideImages()
   const reducedMotion = usePrefersReducedMotion()
   const desktopHover = useDesktopHoverPause()
   const [index, setIndex] = useState(0)

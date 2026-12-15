@@ -1,7 +1,7 @@
 // Transcribed from the owner's eight menu screenshots supplied in project chat.
 // Prices are independent source values, not calculated member discounts.
 export type MenuRow = { name: string; nonMember: number; member: number; variant?: string }
-export type MenuSection = { id: string; category: 'skin' | 'hair' | 'nails' | 'makeup' | 'finishing'; title: string; note?: string; rows: MenuRow[] }
+export type MenuSection = { id: string; category: 'skin' | 'hair' | 'nails' | 'makeup' | 'finishing' | 'extensions' | 'mens'; title: string; note?: string; rows: MenuRow[] }
 type PriceEntry = readonly [name: string, nonMember: number, member: number, variant?: string]
 function rows(entries: PriceEntry[]): MenuRow[] {
   return entries.map(([name, nonMember, member, variant]) => ({ name, nonMember, member, ...(variant ? { variant } : {}) }))

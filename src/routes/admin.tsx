@@ -22,7 +22,7 @@ const sections = [
   { id:'academy', title:'Academy', path:'/academy', description:'Academy introduction, photographs, courses and admissions links.' },
   { id:'gallery', title:'Gallery', path:'/gallery', description:'Salon photographs, stories, video covers and editorial inspiration.' },
   { id:'contact', title:'Contact', path:'/contact', description:'Contact wording, salon details and social profiles.' },
-  { id:'appointment', title:'Appointment', path:'/appointment', description:'Appointment page wording and links. Customer form validation remains unchanged.' },
+  { id:'appointment', title:'Appointment', path:'/appointment', description:'Appointment page wording, links, and the service list shown in the booking dropdown.' },
   { id:'shared', title:'Shared website details', path:null, description:'Brand details, shared wording, navigation labels, buttons and logo.' },
   { id:'media', title:'Website Media Library', path:null, description:'Every existing image placement and the salon and academy media collections.' },
   { id:'seo', title:'SEO & Social Sharing', path:null, description:'Inspect the managed search settings and social sharing previews.' },
@@ -85,6 +85,7 @@ function Admin() {
           {['home','academy','gallery','media'].includes(section) && <div id="edit-media"><ContentEditor key={`media-${section}`} section="media" fields={section==='home'?['spotlight']:section==='academy'?['academyPhotos','academyVideos']:section==='gallery'?['photos','videos','featuredVideo']:undefined} title={section==='home'?'Homepage salon film':section==='academy'?'Academy media collection':section==='gallery'?'Salon photographs & video stories':'Complete media collections'} description="Add, replace, remove or reorder the relevant media. Save the collection after uploading. Images keep their existing website containers; source-only films retain their original links. Shared collections affect every listed placement."/></div>}
           {['contact','shared'].includes(section) && <div id="edit-details"><ContentEditor section="business" title="Business & contact details" description="Manage the salon name, address, phone, WhatsApp, email and Instagram profiles used throughout the website."/></div>}
           {['services','pricing','academy'].includes(section) && <div id="edit-treatments"><ContentEditor key={`offerings-${section}`} section="offerings" fields={section==='academy'?['courses']:section==='services'?['categories']:['membershipCardPrice','menu']} title={section==='academy'?'Academy courses':section==='services'?'Salon service categories':'Prices & membership'} description="Edit the existing entries. Keep category and section IDs unchanged. Prices remain independent member and non-member values in whole rupees."/></div>}
+          {section==='appointment' && <div id="edit-appointment-services"><ContentEditor key="offerings-appointment" section="offerings" fields={['appointmentServices']} title="Appointment service list" description="These names appear in the Book appointment service dropdown. Add, rename, reorder or remove services, then Save Changes."/></div>}
           {section==='seo' && <AdminSeoSettings/>}
         </main>
       </div>

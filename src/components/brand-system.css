@@ -364,8 +364,12 @@ em {
 
 /* ——— Dark surfaces unified ——— */
 .cinematic-hero,
+.cinematic-hero-slider,
 .catalogue-band-obsidian {
   background: var(--spark-surface-dark);
+}
+.cinematic-hero .hero-content {
+  background: transparent;
 }
 
 .membership-atelier,

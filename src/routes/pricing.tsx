@@ -57,7 +57,7 @@ function Pricing() {
   const { category } = Route.useSearch()
   const visible = menuSections.filter((section) => category === 'all' || section.category === category)
   const unpriced = serviceCategories.filter(
-    (item) => (category === 'all' || item.id === category) && (item.id === 'makeup' || item.id === 'finishing'),
+    (item) => (category === 'all' || item.id === category) && (item.id === 'makeup' || item.id === 'finishing' || item.id === 'extensions' || item.id === 'mens'),
   )
   const membershipMessage = whatsapp(
     `Hello, I would like to enquire about the ${formatRupees(membershipCardPrice)} membership card. Please share membership terms and how to join.`,
@@ -69,6 +69,8 @@ function Pricing() {
     nails: imagery.nails,
     makeup: imagery.bridal,
     finishing: imagery.finishing,
+    extensions: imagery.hairExtensions,
+    mens: imagery.mensStyling,
   }
 
   return edit(

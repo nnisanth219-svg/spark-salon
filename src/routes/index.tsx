@@ -1,16 +1,15 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { ContactSection } from '@/components/site-shell'
 import { AppointmentBanner, EditorialPhoto } from '@/components/editorial'
 import { Reveal } from '@/components/reveal'
+import { HeroCarousel } from '@/components/hero-carousel'
 import { imagery, whatsapp } from '@/lib/brand'
 import { useOfferings, useWebsiteCopy } from '@/lib/website-content'
 import { InspirationGallery } from '@/components/inspiration-gallery'
 import { AcademyGallery } from '@/components/academy-gallery'
 import { SalonFilms } from '@/components/salon-films'
 import { HomeFilmSpotlight } from '@/components/home-film-spotlight'
-import { useSiteImage } from '@/lib/site-images'
-import { mediaSrc } from '@/lib/media-src'
 import { formatRupees } from '@/lib/service-menu'
 
 export const Route = createFileRoute('/')({ component: Home })
@@ -21,42 +20,13 @@ function Home() {
   const featured = (['hair', 'skin', 'nails', 'makeup'] as const).flatMap((id) =>
     serviceCategories.filter((category) => category.id === id),
   )
-  const hero = useSiteImage('hero', imagery.hero)
   const membershipEnquire = whatsapp(
     `Hello, I would like to enquire about the ${formatRupees(membershipCardPrice)} membership card. Please share membership terms and how to join.`,
   )
 
   return edit(
     <>
-      <section className="cinematic-hero">
-        <div className="hero-layout">
-          <div className="hero-content">
-            <p className="eyebrow">SPARK SALON & ACADEMY · THANJAVUR</p>
-            <h1>
-              Beauty is an art.
-              <br />
-              <em>Make it yours.</em>
-            </h1>
-            <div className="hero-bottom">
-              <span>WHERE BEAUTY MEETS ARTISTRY.</span>
-              <a href="#membership" aria-label="Discover membership">
-                <ArrowDown size={20} strokeWidth={1} />
-              </a>
-            </div>
-          </div>
-          <div className="hero-media">
-            <img
-              className="hero-image"
-              src={mediaSrc(hero.src)}
-              alt={hero.alt}
-              width={1200}
-              height={1500}
-              decoding="async"
-              fetchPriority="high"
-            />
-          </div>
-        </div>
-      </section>
+      <HeroCarousel />
 
       <Reveal as="section" id="membership" className="membership-atelier" aria-label="Member offer">
         <div className="site-container membership-atelier-grid">
@@ -90,7 +60,7 @@ function Home() {
         </div>
       </Reveal>
 
-      <Reveal as="section" id="hair-smoothening" className="visual-feature visual-feature-paper">
+      <Reveal as="section" id="hair-smoothening" className="visual-feature visual-feature-paper visual-feature-cinematic">
         <div className="visual-feature-copy">
           <p className="eyebrow">HAIR SMOOTHENING</p>
           <h2>
@@ -100,7 +70,7 @@ function Home() {
           </h2>
           <p>Smoothening. Keratin. Straightening. Soft, healthy-looking shine.</p>
           <div className="visual-feature-actions">
-            <Link to="/appointment" search={{ service: "Women's Hair Treatment — Smoothening (Long)" }} className="button button-dark">
+            <Link to="/appointment" search={{ service: 'Smoothening' }} className="button button-dark">
               Book smoothening <ArrowUpRight size={16} />
             </Link>
             <Link to="/pricing" search={{ category: 'hair' }} className="text-link">
@@ -108,9 +78,8 @@ function Home() {
             </Link>
           </div>
         </div>
-        <div className="visual-feature-media">
-          <EditorialPhoto image={imagery.hairSmooth} priority />
-          <EditorialPhoto image={imagery.hairSmoothSecondary} className="visual-feature-secondary" />
+        <div className="visual-feature-media visual-feature-single">
+          <EditorialPhoto image={imagery.hairSmooth} priority className="visual-feature-hero-shot" />
         </div>
       </Reveal>
 

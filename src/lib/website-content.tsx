@@ -2,13 +2,13 @@ import { Children, cloneElement, createContext, createElement, isValidElement, u
 import type { ReactNode, ReactElement } from 'react'
 import { Link } from '@tanstack/react-router'
 import { z } from 'zod'
-import { site, serviceCategories, courses, imagery, academyInstagram } from './brand'
+import { site, serviceCategories, courses, imagery, academyInstagram, appointmentServiceNames } from './brand'
 import { academyPhotos } from './academy-media'
 import { campaignPhotos, removedCampaignPhotoIds } from './campaign-media'
 import { galleryOwnerPhotos } from './gallery-owner-media'
 import { currentAcademyPhoto } from './current-images'
 import { photos, videos } from './business'
-import { menuSections, membershipCardPrice, menuServiceName } from './service-menu'
+import { menuSections, membershipCardPrice } from './service-menu'
 import { copyPages, defaultCopy, defaultActions } from './website-copy'
 
 const text = z.string().trim().min(1, 'Enter a value.').max(5000, 'Use at most 5,000 characters.')
@@ -38,7 +38,7 @@ export const contentSchemas = {
   business: z.object({ name:short, tagline:short, address:text, phone:z.string().regex(/^\+?[\d ()-]{8,24}$/, 'Enter a phone number with 8–15 digits.').refine(v => v.replace(/\D/g,'').length >= 8 && v.replace(/\D/g,'').length <= 15, 'Use 8–15 digits.'), email:z.email('Enter a valid email address.'), academyEmail:z.union([z.literal(''),z.email('Enter a valid Academy email address.')]).default(''), whatsappNumber:z.string().regex(/^\d{8,15}$/, 'Enter 8–15 digits, including the country code; no + or spaces.'), instagram:https.refine(isInstagram,'Use an Instagram profile link.'), academyInstagram:https.refine(isInstagram,'Use an Instagram profile link.').default(academyInstagram) }),
   copy: z.array(z.object({page:z.enum(copyPages),original:text,replacement:text})).max(800).superRefine((rows,ctx) => { const keys=rows.map(r=>`${r.page}:${r.original}`); if(new Set(keys).size!==keys.length)ctx.addIssue({code:'custom',message:'Keep only one wording entry for each phrase on a page.'}) }),
   actions: z.array(z.object({page:z.enum(copyPages),original:short,label:short,destination:actionDestination})).max(300).superRefine((rows,ctx) => {const keys=rows.map(r=>`${r.page}:${r.original}`);if(new Set(keys).size!==keys.length)ctx.addIssue({code:'custom',message:'Keep only one entry for each button on a page.'})}),
-  offerings: z.object({ membershipCardPrice:price, categories:z.array(z.object({id:category,name:short,line:short,description:text,imageKey:z.enum(['hero','hair','finishing','skin','nails','bridal','academy','story','hairColor','hairColorSecondary','hairSmooth','hairSmoothSecondary','salonMood']).optional(),items:z.array(short).min(1).max(100)})).min(1,'Keep at least one service category.').max(30), menu:z.array(z.object({id:z.string().regex(/^[a-z0-9-]+$/,'Use lowercase letters, numbers and hyphens for the section ID.'),category,title:short,note:optional,rows:z.array(z.object({name:short,variant:z.string().max(200),nonMember:price,member:price})).min(1).max(200)})).max(100), courses:z.array(z.object({name:short,description:text,highlights:short})).max(100) }).superRefine((value,ctx) => {for(const [key,ids] of [['categories',value.categories.map(v=>v.id)],['menu',value.menu.map(v=>v.id)]] as const)if(new Set(ids).size!==ids.length)ctx.addIssue({code:'custom',path:[key],message:'Each category or section ID must be unique.'})}),
+  offerings: z.object({ membershipCardPrice:price, categories:z.array(z.object({id:category,name:short,line:short,description:text,imageKey:z.enum(['hero','hair','finishing','hairExtensions','mensStyling','skin','nails','bridal','academy','story','hairColor','hairColorSecondary','hairSmooth','hairSmoothSecondary','salonMood']).optional(),items:z.array(short).min(1).max(100)})).min(1,'Keep at least one service category.').max(30), menu:z.array(z.object({id:z.string().regex(/^[a-z0-9-]+$/,'Use lowercase letters, numbers and hyphens for the section ID.'),category,title:short,note:optional,rows:z.array(z.object({name:short,variant:z.string().max(200),nonMember:price,member:price})).min(1).max(200)})).max(100), courses:z.array(z.object({name:short,description:text,highlights:short})).max(100), appointmentServices:z.array(short).min(1,'Keep at least one appointment service.').max(100).default([...appointmentServiceNames]) }).superRefine((value,ctx) => {for(const [key,ids] of [['categories',value.categories.map(v=>v.id)],['menu',value.menu.map(v=>v.id)]] as const)if(new Set(ids).size!==ids.length)ctx.addIssue({code:'custom',path:[key],message:'Each category or section ID must be unique.'})}),
   media: z.object({
     photos:z.array(photo).max(150), videos:z.array(film).max(100),
     academyPhotos:z.array(photo).max(150).default(academyDefaults), academyVideos:z.array(film).max(100).default([]),
@@ -57,7 +57,7 @@ export function isMediaOverrideNewer(image:{mediaRevision?:number;updatedAt?:str
 export const defaultContent:WebsiteContent = {
   business:{name:site.name,tagline:site.tagline,address:site.address,phone:site.phone,email:site.email,academyEmail:'',whatsappNumber:'917845173998',instagram:site.instagram,academyInstagram},
   copy:defaultCopy, actions:defaultActions,
-  offerings:{membershipCardPrice,categories:serviceCategories.map(({id,name,line,description,items})=>({id,name,line,description,items:[...items]})),menu:menuSections.map(s=>({...s,note:s.note??'',rows:s.rows.map(r=>({...r,variant:r.variant??''}))})),courses:courses.map(c=>({...c}))},
+  offerings:{membershipCardPrice,categories:serviceCategories.map(({id,name,line,description,items})=>({id,name,line,description,items:[...items]})),menu:menuSections.map(s=>({...s,note:s.note??'',rows:s.rows.map(r=>({...r,variant:r.variant??''}))})),courses:courses.map(c=>({...c})),appointmentServices:[...appointmentServiceNames]},
   media:{photos:[
     ...photos.map(({id,src,alt,credit,sourceUrl,date,isPromotion,category,width,height})=>({id,src,alt,credit,sourceUrl,date:date.slice(0,10),isPromotion,category:category as 'Nails'|'Bridal'|'Hair',width,height,enabled:true})),
     ...campaignPhotos.map(({id,src,alt,credit,sourceUrl,date,isPromotion,category,width,height,enabled})=>({id,src,alt,credit,sourceUrl,date,isPromotion,category,width,height,enabled})),
@@ -84,6 +84,44 @@ export function resolveContent(documents:WebsiteDocument[]):WebsiteContent {
   // Expand older wording/action drafts without changing their saved replacements.
   output.copy=[...defaultCopy.filter(d=>!output.copy.some(r=>r.page===d.page && r.original===d.original)),...output.copy]
   output.actions=[...defaultActions.filter(d=>!output.actions.some(r=>r.page===d.page && r.original===d.original)),...output.actions]
+  // Keep Hair Extensions as its own category after Finishing Touches in older saved offerings.
+  // Sync Skin & Beauty / Hair Atelier treatment lists to the current salon menus.
+  {
+    const defaultFinishing = defaultContent.offerings.categories.find(c => c.id === 'finishing')
+    const defaultExtensions = defaultContent.offerings.categories.find(c => c.id === 'extensions')
+    const defaultMens = defaultContent.offerings.categories.find(c => c.id === 'mens')
+    const defaultById = Object.fromEntries(defaultContent.offerings.categories.map(c => [c.id, c]))
+    let categories = output.offerings.categories.map(c => ({ ...c, items: [...c.items] }))
+    for (const id of ['skin', 'hair', 'mens'] as const) {
+      const current = categories.find(c => c.id === id)
+      const next = defaultById[id]
+      if (current && next) current.items = [...next.items]
+    }
+    const finishing = categories.find(c => c.id === 'finishing')
+    if (finishing?.items.includes('Hair Extensions')) {
+      finishing.items = finishing.items.filter(item => item !== 'Hair Extensions')
+      if (!finishing.items.length) finishing.items = ['Mehendi']
+      if (finishing.description.toLowerCase().includes('hair extension') && defaultFinishing) {
+        finishing.description = defaultFinishing.description
+      }
+    }
+    if (!categories.some(c => c.id === 'extensions') && defaultExtensions) {
+      const finishingIndex = categories.findIndex(c => c.id === 'finishing')
+      categories = [...categories]
+      categories.splice(finishingIndex >= 0 ? finishingIndex + 1 : categories.length, 0, { ...defaultExtensions, items: [...defaultExtensions.items] })
+    }
+    if (!categories.some(c => c.id === 'mens') && defaultMens) {
+      categories = [...categories, { ...defaultMens, items: [...defaultMens.items] }]
+    }
+    output.offerings = { ...output.offerings, categories }
+    const settings = [...output.media.imageSettings]
+    for (const id of ['hairExtensions', 'mensStyling'] as const) {
+      if (!settings.some(item => item.id === id)) settings.push({ id, enabled: true })
+    }
+    if (settings.length !== output.media.imageSettings.length) {
+      output.media = { ...output.media, imageSettings: settings }
+    }
+  }
   return output
 }
 const ContentContext=createContext<{content:WebsiteContent;documents:WebsiteDocument[];mediaRevision:number}>({content:defaultContent,documents:[],mediaRevision:-1})
@@ -97,8 +135,8 @@ export function useBrand(){
 export function useOfferings(){
   const {content}=useWebsite(),data=content.offerings
   const categories=data.categories.map(c=>({...c,image:c.imageKey?imagery[c.imageKey]:(serviceCategories.find(s=>s.id===c.id)?.image??imagery.hair)}))
-  const names=[...new Set([...categories.flatMap(c=>c.items),...data.menu.flatMap(s=>s.rows.map(r=>menuServiceName(s,r))),'Bridal consultation','Academy enquiry','Help me choose'])]
-  return {...data,serviceCategories:categories,serviceNames:names,menuSections:data.menu}
+  const names=(data.appointmentServices?.length ? data.appointmentServices : [...appointmentServiceNames])
+  return {...data,serviceCategories:categories,serviceNames:names,menuSections:data.menu,appointmentServices:names}
 }
 type EditableProps={children?:ReactNode;title?:ReactNode;label?:string;href?:string;to?:string;search?:unknown;hash?:string;target?:string;rel?:string;className?:string;'aria-label'?:string}
 function nodeText(node:ReactNode):string{return Children.toArray(node).map(c=>typeof c==='string'?c:isValidElement<{children?:ReactNode}>(c)?nodeText(c.props.children):'').join('').trim()}

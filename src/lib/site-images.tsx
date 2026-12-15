@@ -12,6 +12,8 @@ const editorialLabels: Record<string, string> = {
   hero: 'Homepage hero',
   hair: 'Hair atelier editorial',
   finishing: 'Finishing touches editorial',
+  hairExtensions: 'Hair extensions editorial',
+  mensStyling: "Men's styling editorial",
   skin: 'Skin & beauty editorial',
   nails: 'Nail art editorial',
   bridal: 'Bridal studio editorial',

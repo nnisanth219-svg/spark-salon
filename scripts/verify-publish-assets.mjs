@@ -9,6 +9,8 @@ const root = process.cwd()
 const mediaFiles = [
   'src/lib/gallery-owner-media.ts',
   'src/lib/campaign-media.ts',
+  'src/lib/hero-slides.ts',
+  'src/lib/story-media.ts',
   'src/lib/academy-media.ts',
   'src/lib/brand.ts',
   'src/lib/business.ts',

@@ -1,7 +1,5 @@
 import { business } from './business'
 import { campaignImagery } from './campaign-media'
-import { menuServiceNames } from './service-menu'
-
 // Owner-supplied relaunch details. Original imported evidence stays untouched.
 export const site = {
   ...business,
@@ -20,9 +18,11 @@ export function whatsapp(message: string) {
 export const appointmentWhatsApp = whatsapp('Hello SPARK SALON & ACADEMY, I would like to enquire about an appointment.')
 export const academyInstagram = 'https://www.instagram.com/spark_academy_tnj/'
 export const imagery = {
-  hero: { src: '/photos/owner-hero-auburn.jpg', alt: 'Glossy auburn layered blowout with soft glam makeup' },
+  hero: { src: '/photos/campaign/hero-new-1.jpg', alt: 'Glossy auburn layered blowout with soft glam makeup' },
   hair: { src: '/photos/owner-hair.jpg', alt: 'Long, straight, glossy black hair after a smoothing treatment' },
   finishing: { src: '/photos/finishing-mehendi.jpg', alt: 'Intricate bridal mehendi on palm and forearm against tropical greenery' },
+  hairExtensions: { src: '/photos/hair-extensions.jpg', alt: 'Long, voluminous glossy hair extensions with soft layered movement and salon shine' },
+  mensStyling: { src: '/photos/mens-styling.jpg', alt: 'Professional men’s haircut and styling in a luxury salon chair' },
   skin: { src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-skin-model-glow-2.webp', alt: 'Radiant young Indian model with glowing skin and soft glam makeup' },
   nails: { src: '/photos/owner-nails.jpg', alt: 'Burgundy and gold nail art with a red stone and pearls' },
   bridal: { src: '/photos/owner-bridal.jpg?v=studio2', alt: 'Traditional South Indian bridal look with temple jewellery, jasmine gajra and luminous makeup' },
@@ -36,11 +36,13 @@ export const imagery = {
 }
 export type EditorialImage = { src: string; alt: string }
 export const serviceCategories = [
-  { id: 'skin', name: 'Skin & Beauty', line: 'A ritual of radiance.', description: 'From a quick refresh to a considered bridal ritual. Explore facial care and finishing essentials, with a conversation about what suits your skin.', image: imagery.skin, items: ['Skin and Hair Services', 'Facials', 'Express Facials', 'Maintenance Facials', 'Advanced and Bridal Facials', 'Luxury Facials', 'Threading', 'Waxing'] },
-  { id: 'hair', name: 'The Hair Atelier', line: 'A new way to wear you.', description: 'Cut, colour, texture and care. Discover styling and treatment options for women and men, and talk to us about your hair, your routine and the finish you love.', image: imagery.hair, items: ["Women's Hair Spa", "Women's Hair Treatment", 'Global Colouring', 'Hair Smoothening', 'Hair Straightening', 'Keratin', 'Botox', 'Nanoplastia', "Men's Hair Spa", "Men's Haircut and Styling", 'Head Massage', 'Hair Colouring'] },
+  { id: 'skin', name: 'Skin & Beauty', line: 'A ritual of radiance.', description: 'From a quick refresh to a considered bridal ritual. Explore facial care and finishing essentials, with a conversation about what suits your skin.', image: imagery.skin, items: ['Facials', 'Express Facial', 'Waxing', 'Pedicure', 'Manicure', 'Threading'] },
+  { id: 'hair', name: 'The Hair Atelier', line: 'A new way to wear you.', description: 'Cut, colour, texture and care. Discover styling and treatment options for women and men, and talk to us about your hair, your routine and the finish you love.', image: imagery.hair, items: ['Hair cuts', 'Head massage', 'Hair spa', 'Dandruff treatment', 'Smoothening', 'Straightening', 'Keratin', 'Botox', 'Nanoplastia', 'Neoplastia', 'Colouring'] },
   { id: 'nails', name: 'Nail Art', line: 'Artistry in the details.', description: 'A quiet nude, a sculpted extension or an expressive set. Explore polish and extension options, then make the details your own.', image: imagery.nails, items: ['Gel Polish', 'Toe Polish', 'Temporary Extension', 'Soft Gel Extension', 'Polygel Extension', 'Acrylic Extension'] },
   { id: 'makeup', name: 'Makeup Artistry', line: 'Your moment. Your expression.', description: 'From occasion-ready beauty to your wedding-day look. Begin with the mood, the outfit and the version of yourself you want to celebrate.', image: imagery.bridal, items: ['Professional Makeup', 'Bridal Makeup', 'Occasion Makeup'] },
-  { id: 'finishing', name: 'The Finishing Touches', line: 'Beautifully brought together.', description: 'Discover mehendi and hair extensions for those personal details that complete your look. Speak with our team about the possibilities.', image: imagery.finishing, items: ['Mehendi', 'Hair Extensions'] },
+  { id: 'finishing', name: 'The Finishing Touches', line: 'Beautifully brought together.', description: 'Discover mehendi for those personal details that complete your look. Speak with our team about the designs and occasions you have in mind.', image: imagery.finishing, items: ['Mehendi'] },
+  { id: 'extensions', name: 'Hair Extensions', line: 'Length. Volume. Your finish.', description: 'Beautiful, long, voluminous hair — styled to feel like your own. Explore extension options for everyday glam, bridal looks and special occasions, with a personal consultation on length, texture and the finish you love.', image: imagery.hairExtensions, items: ['Hair Extensions', 'Tape Extensions', 'Clip-in Extensions', 'Bridal Extensions', 'Extension Consultation'] },
+  { id: 'mens', name: "Men's Styling", line: 'Sharply considered.', description: 'Dedicated grooming for hair, beard, skin and special occasions. Explore precision cuts, treatments and groom-ready polish — with a conversation about the finish that suits you.', image: imagery.mensStyling, items: ['Haircut', 'Beard Styling', 'Facial', 'Pedicure', 'Manicure', 'Head Massage', 'Hair Spa', 'Hair Treatments', 'Wig Service', 'Groom Makeup'] },
 ] as const
 export const courses = [
   { name: 'Skin & Hair Classes', description: 'Explore the foundations of skin care and hair artistry, from thoughtful preparation to technique and finish.', highlights: 'Skin & hair foundations · Care · Styling' },
@@ -49,4 +51,32 @@ export const courses = [
   { name: 'Nail Art Classes', description: 'Bring precision and imagination together. Enquire about nail-art learning, design and finishing techniques.', highlights: 'Design · Detail · Finish' },
   { name: 'Hair Extension Training', description: 'Explore hair extension artistry. Ask our team about the techniques and learning content covered in this training.', highlights: 'Extension artistry · Technique · Consultation' },
 ] as const
-export const serviceNames: string[] = [...new Set([...serviceCategories.flatMap(category => [...category.items]), ...menuServiceNames, 'Bridal consultation', 'Academy enquiry', 'Help me choose'])]
+/** Booking dropdown options — editable in Admin → Appointment. */
+export const appointmentServiceNames = [
+  'Threading',
+  'Detan',
+  'Clean up',
+  'Facial',
+  'Waxing',
+  'Pedicure',
+  'Manicure',
+  'Hair Wash & Blow dry',
+  'Blow Setting',
+  'Head Massage',
+  'Hair Spa',
+  'Layer Cut',
+  'Dandruff treatment',
+  'Smoothening',
+  'Botox',
+  'Hair Treatments',
+  'Hair colouring',
+  'Fashion Colouring',
+  'Mens Hair Cut',
+  'Beard Trim',
+  'Hair Extensions',
+  'Haircut',
+  'Beard Styling',
+  'Wig Service',
+  'Groom Makeup',
+] as const
+export const serviceNames: string[] = [...appointmentServiceNames]

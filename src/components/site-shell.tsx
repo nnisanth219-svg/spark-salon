@@ -14,7 +14,12 @@ const navigation = [
 export function Brand() {
   const { site } = useBrand()
   const logo = useSiteImage('logo', { src: site.logo, alt: 'SPARK Salon & Academy — official logo' })
-  return <span className="brand brand-official"><img src={mediaSrc(logo.src)} alt={logo.alt} width="1240" height="515" fetchPriority="high" /></span>
+  return (
+    <span className="brand brand-official">
+      <img src={mediaSrc(logo.src)} alt={logo.alt} width="1240" height="515" fetchPriority="high" />
+      <span className="brand-unisex">UNISEX SALON</span>
+    </span>
+  )
 }
 export function Header() {
   const edit = useWebsiteCopy('all')

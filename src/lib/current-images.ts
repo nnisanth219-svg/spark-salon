@@ -1,6 +1,6 @@
 // Current website images. Automatic placeholder and stand-in addresses are not owner replacements.
 export const currentHero = {
-  src: '/photos/owner-hero-auburn.jpg',
+  src: '/photos/campaign/hero-new-1.jpg',
   alt: 'Glossy auburn layered blowout with soft glam makeup',
 }
 
@@ -32,13 +32,14 @@ export function isPlaceholderImage(url: string) {
 export function isStaleSlotImage(id: string, url: string) {
   if (!url) return true
   if (isPlaceholderImage(url)) return true
-  // Keep older hero files from replacing the current auburn portrait.
+  // Keep older/cropped hero files from replacing the current wide auburn campaign hero.
   if (
     id === 'hero' &&
     (url.includes('/photos/owner-hero.jpg') ||
+      url.includes('/photos/owner-hero-auburn.jpg') ||
       url.includes('/hero-model.jpg') ||
       url.includes('spark-obsidian-beauty') ||
-      (url.includes('/photos/owner-hero') && !url.includes('owner-hero-auburn.jpg')))
+      (url.includes('/photos/owner-hero') && !url.includes('hero-new-1')))
   ) {
     return true
   }

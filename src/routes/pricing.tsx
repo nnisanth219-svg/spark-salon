@@ -101,6 +101,7 @@ function Pricing() {
                   ? { category: item.id, gallery: item.id }
                   : { category: item.id, gallery: undefined }
               }
+              reloadDocument
               className="catalogue-visual-card"
               aria-label={`Open ${item.name} photograph gallery`}
             >

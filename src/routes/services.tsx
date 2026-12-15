@@ -78,6 +78,7 @@ function Services() {
                 <Link
                   to="/services"
                   search={{ category: item.id, gallery: item.id }}
+                  reloadDocument
                   className="service-gallery-trigger"
                   aria-label={`Open ${item.name} photograph gallery`}
                 >
@@ -109,7 +110,7 @@ function Services() {
                   Book appointment <ArrowUpRight size={16} />
                 </Link>
                 {isSalonGalleryCategory(item.id) && (
-                  <Link to="/services" search={{ category: item.id, gallery: item.id }} className="text-link">
+                  <Link to="/services" search={{ category: item.id, gallery: item.id }} reloadDocument className="text-link">
                     View gallery <ArrowUpRight size={16} />
                   </Link>
                 )}

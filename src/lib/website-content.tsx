@@ -6,9 +6,11 @@ import { site, serviceCategories, courses, imagery, academyInstagram, appointmen
 import { academyPhotos } from './academy-media'
 import { campaignPhotos, removedCampaignPhotoIds } from './campaign-media'
 import { galleryOwnerPhotos } from './gallery-owner-media'
+import { categoryPortfolioPhotos } from './category-portfolio-media'
 import { currentAcademyPhoto } from './current-images'
 import { photos, videos } from './business'
 import { menuSections, membershipCardPrice } from './service-menu'
+import { galleryVisualAssignments, inferSalonCategories, sameSalonCategories, salonGalleryCategoryIds } from './salon-gallery'
 import { copyPages, defaultCopy, defaultActions } from './website-copy'
 
 const text = z.string().trim().min(1, 'Enter a value.').max(5000, 'Use at most 5,000 characters.')
@@ -22,7 +24,8 @@ function isInstagram(value: string) { try { const host = new URL(value).hostname
 const date = z.string().refine(value => !value || (/^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value), 'Enter a valid date as YYYY-MM-DD, or leave empty.')
 const price = z.number().int('Enter whole rupees.').min(0, 'Price cannot be negative.').max(10000000, 'Enter a price below ₹1,00,00,000.')
 const category = z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/, 'Use a category ID made of lowercase letters, numbers and hyphens.')
-const photo = z.object({ id: short, src: mediaUrl, alt: short, enabled: z.boolean().default(true), credit: z.string().trim().max(200), sourceUrl: z.union([z.literal(''), https]), date, isPromotion: z.boolean(), category: z.enum(['Nails','Bridal','Hair','Skin','Salon','Beauty','Academy']), width: z.number().int().min(1).max(20000), height: z.number().int().min(1).max(20000) }).refine(p => !p.isPromotion || !!p.date, { message: 'Historical promotions need their original date.', path: ['date'] })
+const salonCategoryId = z.enum(salonGalleryCategoryIds)
+const photo = z.object({ id: short, src: mediaUrl, alt: short, enabled: z.boolean().default(true), credit: z.string().trim().max(200), sourceUrl: z.union([z.literal(''), https]), date, isPromotion: z.boolean(), category: z.enum(['Nails','Bridal','Hair','Skin','Salon','Beauty','Academy']), salonCategories: z.array(salonCategoryId).max(7).optional(), sortOrder: z.number().int().min(0).max(100000).optional(), width: z.number().int().min(1).max(20000), height: z.number().int().min(1).max(20000) }).refine(p => !p.isPromotion || !!p.date, { message: 'Historical promotions need their original date.', path: ['date'] })
 const film = z.object({ id: short, label: short, description: optional, enabled: z.boolean().default(true), credit: z.string().trim().max(200), isReplacement: z.boolean().default(false), url: z.union([z.literal(''), https]), src: optionalMedia, posterSrc: optionalMedia, posterAlt: optional, date, isPromotion: z.boolean(), category: z.enum(['Nails','Bridal','Hair','Skin','Salon','Beauty','Academy']) }).superRefine((v, ctx) => {
   if (!v.src && !v.url) ctx.addIssue({ code:'custom', path:['src'], message:'Add a playable video address or an original video link.' })
   if (v.posterSrc && !v.posterAlt.trim()) ctx.addIssue({ code:'custom', path:['posterAlt'], message:'Describe this video cover.' })
@@ -59,9 +62,19 @@ export const defaultContent:WebsiteContent = {
   copy:defaultCopy, actions:defaultActions,
   offerings:{membershipCardPrice,categories:serviceCategories.map(({id,name,line,description,items})=>({id,name,line,description,items:[...items]})),menu:menuSections.map(s=>({...s,note:s.note??'',rows:s.rows.map(r=>({...r,variant:r.variant??''}))})),courses:courses.map(c=>({...c})),appointmentServices:[...appointmentServiceNames]},
   media:{photos:[
-    ...photos.map(({id,src,alt,credit,sourceUrl,date,isPromotion,category,width,height})=>({id,src,alt,credit,sourceUrl,date:date.slice(0,10),isPromotion,category:category as 'Nails'|'Bridal'|'Hair',width,height,enabled:true})),
-    ...campaignPhotos.map(({id,src,alt,credit,sourceUrl,date,isPromotion,category,width,height,enabled})=>({id,src,alt,credit,sourceUrl,date,isPromotion,category,width,height,enabled})),
-    ...galleryOwnerPhotos.map(({id,src,alt,credit,sourceUrl,date,isPromotion,category,width,height,enabled})=>({id,src,alt,credit,sourceUrl,date,isPromotion,category,width,height,enabled})),
+    ...photos.map(({id,src,alt,credit,sourceUrl,date,isPromotion,category,width,height})=>{const row={id,src,alt,credit,sourceUrl,date:date.slice(0,10),isPromotion,category:category as 'Nails'|'Bridal'|'Hair',width,height,enabled:true as const};return {...row,salonCategories:inferSalonCategories(row)}}),
+    ...campaignPhotos.map(({id,src,alt,credit,sourceUrl,date,isPromotion,category,width,height,enabled})=>{const row={id,src,alt,credit,sourceUrl,date,isPromotion,category,width,height,enabled};return {...row,salonCategories:inferSalonCategories(row)}}),
+    ...galleryOwnerPhotos.map(({id,src,alt,credit,sourceUrl,date,isPromotion,category,width,height,enabled})=>{const row={id,src,alt,credit,sourceUrl,date,isPromotion,category,width,height,enabled};return {...row,salonCategories:inferSalonCategories(row)}}),
+    ...([
+      {id:'portfolio-finishing-mehendi',src:imagery.finishing.src,alt:imagery.finishing.alt,category:'Beauty' as const},
+      {id:'portfolio-hair-extensions',src:imagery.hairExtensions.src,alt:imagery.hairExtensions.alt,category:'Hair' as const},
+      {id:'portfolio-mens-styling',src:imagery.mensStyling.src,alt:imagery.mensStyling.alt,category:'Hair' as const},
+      {id:'portfolio-skin',src:imagery.skin.src,alt:imagery.skin.alt,category:'Skin' as const},
+      {id:'portfolio-nails',src:imagery.nails.src,alt:imagery.nails.alt,category:'Nails' as const},
+      {id:'portfolio-bridal',src:imagery.bridal.src.split('?')[0]!,alt:imagery.bridal.alt,category:'Bridal' as const},
+      {id:'portfolio-hair',src:imagery.hair.src,alt:imagery.hair.alt,category:'Hair' as const},
+    ].map(p=>{const row={...p,credit:'Spark Salon',sourceUrl:'',date:'',isPromotion:false as const,width:768,height:1024,enabled:true as const};return {...row,salonCategories:inferSalonCategories(row)}})),
+    ...categoryPortfolioPhotos.map((p) => ({ ...p })),
   ],videos:videos.map(v=>({id:v.id,label:v.label,description:v.description,credit:v.credit,isReplacement:false,url:v.url,src:v.src??'',posterSrc:v.poster?.src??'',posterAlt:v.poster?.alt??'',date:v.date.slice(0,10),isPromotion:v.isPromotion,category:v.category as 'Nails'|'Hair'|'Bridal',enabled:true})),academyPhotos:academyDefaults,academyVideos:[],spotlight:spotlightDefault,featuredVideo:{...spotlightDefault,posterSrc:'',posterAlt:'',loop:false},imageSettings:[...Object.keys(imagery),'logo','academyArtwork'].map(id=>({id,enabled:true}))},
 }
 export function resolveContent(documents:WebsiteDocument[]):WebsiteContent {
@@ -80,7 +93,37 @@ export function resolveContent(documents:WebsiteDocument[]):WebsiteContent {
   if (output.media.photos.some(photo => removed.has(photo.id))) {
     output.media = { ...output.media, photos: output.media.photos.filter(photo => !removed.has(photo.id)) }
   }
-  output.media = { ...output.media, academyPhotos: output.media.academyPhotos.map(photo => ({ ...photo, ...currentAcademyPhoto(photo.id, photo.src, photo.alt) })) }
+  // Seed portfolio covers + category portfolio (mens set, extras, generated fill-ins) without overwriting admin choices.
+  const portfolioExtras = defaultContent.media.photos.filter(
+    (photo) =>
+      (photo.id.startsWith('portfolio-') || photo.id.startsWith('generated-') || photo.id.startsWith('campaign-men-')) &&
+      !output.media.photos.some((saved) => saved.id === photo.id),
+  )
+  if (portfolioExtras.length) output.media = { ...output.media, photos: [...output.media.photos, ...portfolioExtras] }
+  output.media = {
+    ...output.media,
+    photos: output.media.photos.map(photo => {
+      const visual = galleryVisualAssignments[photo.id]
+      const inferred = inferSalonCategories(photo)
+      const current = photo.salonCategories
+      let salonCategories = current ?? visual ?? inferred
+      // Correct legacy auto-tags from misnamed Gallery files (visual review). Admin overrides that
+      // are not these exact legacy patterns are preserved.
+      if (visual && current !== undefined) {
+        const legacyWrong =
+          (/^gallery-bridal-(1|2|3|4|6)$/.test(photo.id) && sameSalonCategories(current, ['makeup'])) ||
+          (photo.id === 'gallery-bridal-8' &&
+            (sameSalonCategories(current, ['makeup']) ||
+              sameSalonCategories(current, ['finishing']) ||
+              sameSalonCategories(current, ['makeup', 'finishing']))) ||
+          (photo.id === 'gallery-salon-2' && sameSalonCategories(current, ['mens'])) ||
+          (photo.id === 'gallery-salon-5' && sameSalonCategories(current, []))
+        if (legacyWrong) salonCategories = visual
+      }
+      return { ...photo, salonCategories }
+    }),
+    academyPhotos: output.media.academyPhotos.map(photo => ({ ...photo, ...currentAcademyPhoto(photo.id, photo.src, photo.alt) })),
+  }
   // Expand older wording/action drafts without changing their saved replacements.
   output.copy=[...defaultCopy.filter(d=>!output.copy.some(r=>r.page===d.page && r.original===d.original)),...output.copy]
   output.actions=[...defaultActions.filter(d=>!output.actions.some(r=>r.page===d.page && r.original===d.original)),...output.actions]

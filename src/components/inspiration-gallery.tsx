@@ -81,8 +81,8 @@ export function InspirationGallery({ category = 'all', homepage = false }: { cat
         </div>
         <div className="section-aside">
           {homepage ? (
-            <Link to="/gallery" search={{ category: 'all' }} className="button button-dark">
-              Open full gallery <ArrowUpRight size={16} />
+            <Link to="/services" search={{ category: 'all', gallery: undefined }} className="button button-dark">
+              Explore salon categories <ArrowUpRight size={16} />
             </Link>
           ) : (
             <a href={business.instagram} target="_blank" rel="noreferrer" className="button button-dark">
@@ -97,8 +97,8 @@ export function InspirationGallery({ category = 'all', homepage = false }: { cat
           {galleryFocusOptions.map((item) => (
             <Link
               key={item.value}
-              to="/gallery"
-              search={{ category: item.value }}
+              to="/services"
+              search={{ category: 'all', gallery: undefined }}
               className={`category-chip ${category === item.value ? 'active' : ''}`}
               aria-current={category === item.value ? 'page' : undefined}
             >
@@ -187,8 +187,8 @@ export function InspirationGallery({ category = 'all', homepage = false }: { cat
       ) : (
         <p className="fine-print">
           Explore{' '}
-          <Link to="/gallery" search={{ category: 'all' }} className="text-link">
-            all Spark looks <ArrowUpRight size={14} />
+          <Link to="/services" search={{ category: 'all', gallery: undefined }} className="text-link">
+            Salon categories <ArrowUpRight size={14} />
           </Link>
           .
         </p>

@@ -98,14 +98,14 @@ function Home() {
               <article className="visual-service" key={category.id}>
                 <Link
                   to="/services"
-                  search={{ category: category.id }}
+                  search={{ category: category.id, gallery: undefined }}
                   className="visual-service-photo"
                   aria-label={`Explore ${category.name}`}
                 >
                   <EditorialPhoto image={category.image} />
                 </Link>
                 <h3>
-                  <Link to="/services" search={{ category: category.id }}>
+                  <Link to="/services" search={{ category: category.id, gallery: undefined }}>
                     {category.name}
                   </Link>
                 </h3>
@@ -158,8 +158,8 @@ function Home() {
             <Link to="/appointment" search={{ service: '' }} className="button button-dark">
               Book appointment <ArrowUpRight size={16} />
             </Link>
-            <Link to="/gallery" search={{ category: 'salon' }} className="text-link">
-              Explore gallery <ArrowUpRight size={15} />
+            <Link to="/services" search={{ category: 'all', gallery: undefined }} className="text-link">
+              Explore salon <ArrowUpRight size={15} />
             </Link>
           </div>
         </div>

@@ -1964,6 +1964,121 @@ em {
   }
 }
 
+.service-gallery-trigger {
+  position: relative;
+  display: block;
+  color: inherit;
+}
+
+.service-gallery-badge {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #151513e8;
+  color: #f7f4ed;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.category-gallery {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(201, 162, 68, 0.12), transparent 55%),
+    #0f0e0c;
+  color: #f7f4ed;
+}
+
+.category-gallery-head {
+  max-width: 720px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.category-gallery-back {
+  margin-bottom: 22px;
+  gap: 10px;
+  color: #c9a244;
+}
+
+.category-gallery-back:hover {
+  color: #f7f4ed;
+}
+
+.category-gallery .eyebrow {
+  color: #c9a244;
+}
+
+.category-gallery-intro {
+  margin-top: 14px;
+  max-width: 38rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: #d8d2c6;
+}
+
+.category-gallery-count {
+  margin-top: 14px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a9388;
+}
+
+.category-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 22px);
+}
+
+.category-gallery-card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #1a1814;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(201, 162, 68, 0.18);
+  transition: box-shadow 0.4s ease;
+}
+
+.category-gallery-card:hover {
+  box-shadow: 0 0 0 1px rgba(201, 162, 68, 0.55);
+}
+
+.category-gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.category-gallery-card:hover img {
+  transform: scale(1.045);
+}
+
+.category-gallery-card .photo-expand {
+  background: #151513e8;
+  color: #c9a244;
+}
+
+@media (max-width: 1100px) {
+  .category-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .category-gallery-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1975,7 +2090,8 @@ em {
   .photo-open img,
   .visual-feature:hover .editorial-photo > img,
   .visual-service:hover .visual-service-photo img,
-  .catalogue-visual-card:hover img {
+  .catalogue-visual-card:hover img,
+  .category-gallery-card:hover img {
     transform: none;
   }
 }

@@ -20,7 +20,7 @@ const sections = [
   { id:'services', title:'Salon', path:'/services', description:'Service categories, treatment descriptions and salon imagery.' },
   { id:'bridal', title:'Bridal', path:'/bridal', description:'Bridal wording, imagery and enquiry links.' },
   { id:'academy', title:'Academy', path:'/academy', description:'Academy introduction, photographs, courses and admissions links.' },
-  { id:'gallery', title:'Gallery', path:'/gallery', description:'Salon photographs, stories, video covers and editorial inspiration.' },
+  { id:'gallery', title:'Gallery media', path:'/services', description:'Salon photographs and films. Assign each photo to Salon portfolio categories (Skin, Hair, Nails, Makeup, Finishing, Extensions, Men’s) so they appear when visitors open a category gallery.' },
   { id:'contact', title:'Contact', path:'/contact', description:'Contact wording, salon details and social profiles.' },
   { id:'appointment', title:'Appointment', path:'/appointment', description:'Appointment page wording, links, and the service list shown in the booking dropdown.' },
   { id:'shared', title:'Shared website details', path:null, description:'Brand details, shared wording, navigation labels, buttons and logo.' },

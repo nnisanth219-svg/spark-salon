@@ -5,6 +5,7 @@ import { Reveal } from '@/components/reveal'
 import { imagery } from '@/lib/brand'
 import { mediaSrc } from '@/lib/media-src'
 import { formatRupees, menuServiceName, type MenuRow } from '@/lib/service-menu'
+import { isSalonGalleryCategory } from '@/lib/salon-gallery'
 import { useBrand, useOfferings, useWebsiteCopy } from '@/lib/website-content'
 
 const defaults = { category: 'all' }
@@ -89,15 +90,19 @@ function Pricing() {
         </div>
       </PageIntro>
 
-      <Reveal as="section" className="catalogue-visual-rail" aria-label="Service photography">
+      <Reveal as="section" className="catalogue-visual-rail" aria-label="Service category photograph galleries">
         <div className="catalogue-visual-track">
           {serviceCategories.map((item) => (
             <Link
               key={item.id}
-              to="/pricing"
-              search={{ category: item.id }}
-              className={`catalogue-visual-card ${category === item.id ? 'is-active' : ''}`}
-              aria-current={category === item.id ? 'page' : undefined}
+              to="/services"
+              search={
+                isSalonGalleryCategory(item.id)
+                  ? { category: item.id, gallery: item.id }
+                  : { category: item.id, gallery: undefined }
+              }
+              className="catalogue-visual-card"
+              aria-label={`Open ${item.name} photograph gallery`}
             >
               <EditorialPhoto image={catalogueVisuals[item.id] ?? item.image} />
               <span>{item.name}</span>
@@ -244,7 +249,7 @@ function Pricing() {
                       Tell us what you have in mind. Our team will discuss your requirements and pricing with you.
                     </p>
                   </div>
-                  <Link to="/services" search={{ category: item.id }} className="catalogue-section-enquire">
+                  <Link to="/services" search={{ category: item.id, gallery: undefined }} className="catalogue-section-enquire">
                     Explore treatments <ArrowUpRight size={15} />
                   </Link>
                 </header>

@@ -32,7 +32,7 @@ function About() {
           <p>A hairstyle that feels like a new chapter. Nails that say something about you. A bridal look that belongs to your story. These are the moments that shape the world of Spark.</p>
           <p>Our salon brings hair, skin, nails and makeup into one beauty experience. Alongside it, Spark Academy opens a conversation with those who want to explore the craft behind the finished look.</p>
           <p>At the centre of both is a simple philosophy: listen to the person, respect their individuality and care about the details.</p>
-          <Link to="/services" search={{ category: 'all' }} className="text-link">
+          <Link to="/services" search={{ category: 'all', gallery: undefined }} className="text-link">
             Explore our salon <ArrowUpRight size={16} />
           </Link>
         </div>

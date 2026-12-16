@@ -17,7 +17,7 @@ export const Route = createFileRoute('/')({ component: Home })
 function Home() {
   const { serviceCategories, membershipCardPrice } = useOfferings()
   const edit = useWebsiteCopy('home')
-  const featured = (['hair', 'skin', 'nails', 'makeup'] as const).flatMap((id) =>
+  const featured = (['hair', 'skin', 'nails', 'makeup', 'mens'] as const).flatMap((id) =>
     serviceCategories.filter((category) => category.id === id),
   )
   const membershipEnquire = whatsapp(

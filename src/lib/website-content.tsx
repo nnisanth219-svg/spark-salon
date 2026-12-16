@@ -144,7 +144,7 @@ export function resolveContent(documents:WebsiteDocument[]):WebsiteContent {
     const defaultMens = defaultContent.offerings.categories.find(c => c.id === 'mens')
     const defaultById = Object.fromEntries(defaultContent.offerings.categories.map(c => [c.id, c]))
     let categories = output.offerings.categories.map(c => ({ ...c, items: [...c.items] }))
-    for (const id of ['skin', 'hair', 'mens'] as const) {
+    for (const id of ['skin', 'hair', 'makeup', 'extensions', 'mens'] as const) {
       const current = categories.find(c => c.id === id)
       const next = defaultById[id]
       if (current && next) current.items = [...next.items]

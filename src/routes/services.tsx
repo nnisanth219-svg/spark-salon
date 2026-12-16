@@ -98,10 +98,33 @@ function Services() {
               <ul className="treatment-list">
                 {item.items.map((treatment) => (
                   <li key={treatment}>
-                    <span>{treatment}</span>
-                    <Link to="/appointment" search={{ service: treatment }} aria-label={`Enquire about ${treatment}`}>
-                      <ArrowUpRight size={17} />
-                    </Link>
+                    {isSalonGalleryCategory(item.id) ? (
+                      <>
+                        <Link
+                          to="/services"
+                          search={{ category: item.id, gallery: item.id }}
+                          reloadDocument
+                          className="treatment-name"
+                        >
+                          {treatment}
+                        </Link>
+                        <Link
+                          to="/services"
+                          search={{ category: item.id, gallery: item.id }}
+                          reloadDocument
+                          aria-label={`View ${treatment} photographs`}
+                        >
+                          <ArrowUpRight size={17} />
+                        </Link>
+                      </>
+                    ) : (
+                      <>
+                        <span>{treatment}</span>
+                        <Link to="/appointment" search={{ service: treatment }} aria-label={`Enquire about ${treatment}`}>
+                          <ArrowUpRight size={17} />
+                        </Link>
+                      </>
+                    )}
                   </li>
                 ))}
               </ul>

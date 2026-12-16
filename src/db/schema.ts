@@ -1,5 +1,5 @@
 export * from './auth-schema'
-import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core'
+import { sqliteTable, text, integer, uniqueIndex } from 'drizzle-orm/sqlite-core'
 
 export const websitePublication = sqliteTable('website_publication', {
   id: text('id').primaryKey(),
@@ -62,3 +62,15 @@ export const websiteImages = sqliteTable('website_images', {
   takenOn: text('taken_on').notNull().default(''),
   archive: integer('archive', { mode: 'boolean' }).notNull().default(false),
 })
+
+export const appointments = sqliteTable('appointments', {
+  id: text('id').primaryKey(),
+  operationId: text('operation_id').notNull().unique(),
+  name: text('name').notNull(),
+  phone: text('phone').notNull(),
+  enquiryType: text('enquiry_type').notNull(),
+  category: text('category').notNull(),
+  appointmentDate: text('appointment_date').notNull(),
+  appointmentTime: text('appointment_time').notNull(),
+  createdAt: text('created_at').notNull(),
+}, (table) => [uniqueIndex('appointments_phone_slot').on(table.phone, table.appointmentDate, table.appointmentTime)])

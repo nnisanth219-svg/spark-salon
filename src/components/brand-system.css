@@ -507,7 +507,7 @@ em {
 }
 
 .films-track {
-  scrollbar-color: var(--spark-champagne) transparent;
+  scrollbar-width: none;
 }
 
 .film-meta > p,

@@ -257,10 +257,15 @@ function Pricing() {
                 <ul className="catalogue-consult-list">
                   {item.items.map((service) => (
                     <li key={service}>
-                      <Link to="/appointment" search={{ service }} className="catalogue-consult-link">
+                      <Link
+                        to="/services"
+                        search={{ category: item.id, gallery: item.id }}
+                        reloadDocument
+                        className="catalogue-consult-link"
+                      >
                         <span>{service}</span>
                         <span>
-                          Book enquiry <ArrowUpRight size={15} />
+                          View photographs <ArrowUpRight size={15} />
                         </span>
                       </Link>
                     </li>
@@ -304,9 +309,10 @@ function ServiceEntry({ section, row }: { section: CatalogueSection; row: MenuRo
       <div className="catalogue-service-info">
         <h3>
           <Link
-            to="/appointment"
-            search={{ service }}
-            aria-label={`Enquire about ${service}`}
+            to="/services"
+            search={{ category: section.category === 'hair' && section.id.startsWith('men-') ? 'mens' : section.category, gallery: section.category === 'hair' && section.id.startsWith('men-') ? 'mens' : section.category }}
+            reloadDocument
+            aria-label={`View ${row.name} photographs`}
           >
             {row.name}
           </Link>

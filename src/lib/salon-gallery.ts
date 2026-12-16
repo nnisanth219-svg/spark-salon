@@ -60,6 +60,10 @@ export const galleryVisualAssignments: Record<string, SalonGalleryCategoryId[]> 
   'owner-hair-straight': [],
   // Stock pink-nail photo was filed as a silky-hair finish. Not a hair extension.
   'campaign-smooth-5': [],
+  // Sherwani, manicure and pedicure stay with makeup / nails, not Men’s Styling.
+  'portfolio-mens-groom-makeup': ['makeup'],
+  'portfolio-mens-manicure': ['nails'],
+  'portfolio-mens-pedicure': ['nails'],
   // Stock campaign frames are not Spark bridal work.
   'campaign-bridal-mood-1': [],
   'campaign-hero-new-5': [],

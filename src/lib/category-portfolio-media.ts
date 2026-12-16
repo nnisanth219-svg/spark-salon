@@ -193,12 +193,12 @@ export const ownerCategoryPhotos: CategoryPortfolioPhoto[] = [
   {
     ...base,
     id: 'portfolio-owner-hair',
-    src: '/photos/owner-hair.jpg',
-    alt: 'Long glossy hair finish after salon smoothening',
+    src: '/photos/hair-atelier.jpg',
+    alt: 'Glossy chestnut hair with a full fringe and a smooth salon finish',
     category: 'Hair',
     salonCategories: ['hair', 'extensions'],
-    width: 1500,
-    height: 2000,
+    width: 1000,
+    height: 790,
   },
 ]
 

@@ -27,7 +27,7 @@ export type AcademyPhoto = {
 export const academyPhotos: AcademyPhoto[] = [
   {
     id: 'academy-1',
-    src: 'https://files.monstarx.app/pdp6m2imxo/public/ai/0jjn2xyhi418.webp',
+    src: '/photos/owner-academy-1.jpg',
     alt: 'Spark Academy student receiving a course certificate in the salon',
     credit: 'Spark Academy',
     sourceUrl: '',
@@ -37,7 +37,7 @@ export const academyPhotos: AcademyPhoto[] = [
   },
   {
     id: 'academy-2',
-    src: 'https://files.monstarx.app/pdp6m2imxo/public/ai/5ny0nx8a9ucu.webp',
+    src: '/photos/owner-academy-2.jpg',
     alt: 'Spark Academy student in a purple kurta holding a course certificate',
     credit: 'Spark Academy',
     sourceUrl: '',
@@ -47,7 +47,7 @@ export const academyPhotos: AcademyPhoto[] = [
   },
   {
     id: 'academy-3',
-    src: 'https://files.monstarx.app/pdp6m2imxo/public/ai/sra2amw8j9sb.webp',
+    src: '/photos/owner-academy-3.jpg',
     alt: 'Spark Academy student in a teal dress holding a course certificate',
     credit: 'Spark Academy',
     sourceUrl: '',
@@ -57,7 +57,7 @@ export const academyPhotos: AcademyPhoto[] = [
   },
   {
     id: 'academy-4',
-    src: 'https://files.monstarx.app/pdp6m2imxo/public/ai/4v2cxgee32g6.webp',
+    src: '/photos/owner-academy-4.jpg',
     alt: 'Spark Academy student in a pink saree holding a course certificate',
     credit: 'Spark Academy',
     sourceUrl: '',
@@ -67,7 +67,7 @@ export const academyPhotos: AcademyPhoto[] = [
   },
   {
     id: 'academy-5',
-    src: 'https://files.monstarx.app/pdp6m2imxo/public/ai/d68l7vy9fwvh.webp',
+    src: '/photos/owner-academy-5.jpg',
     alt: 'Spark Academy graduate holding an advanced makeup course certificate',
     credit: 'Spark Academy',
     sourceUrl: '',

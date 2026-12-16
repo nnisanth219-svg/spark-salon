@@ -65,7 +65,7 @@ function Pricing() {
   )
 
   const catalogueVisuals: Record<string, typeof imagery.hair> = {
-    hair: imagery.hairColor,
+    hair: imagery.hair,
     skin: imagery.skin,
     nails: imagery.nails,
     makeup: imagery.bridal,

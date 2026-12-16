@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Expand, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, X } from 'lucide-react'
 import { useSiteImage } from '@/lib/site-images'
 import { imagery } from '@/lib/brand'
 import { storyPhotos } from '@/lib/story-media'
 import { mediaSrc } from '@/lib/media-src'
+
+const INTERVAL_MS = 5000
 
 function useStoryGalleryPhotos() {
   const cover = useSiteImage('story', imagery.story)
@@ -21,77 +23,110 @@ function useStoryGalleryPhotos() {
     .filter((photo) => photo.enabled)
 }
 
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(false)
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setReduced(media.matches)
+    sync()
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
+  }, [])
+  return reduced
+}
+
 export function StoryPhotoGallery() {
   const photos = useStoryGalleryPhotos()
-
-  const [active, setActive] = useState<number | null>(null)
+  const reducedMotion = usePrefersReducedMotion()
+  const [index, setIndex] = useState(0)
+  const [open, setOpen] = useState(false)
   const dialogRef = useRef<HTMLDialogElement>(null)
-  const selected = active === null ? undefined : photos[active]
+  const safeIndex = photos.length ? index % photos.length : 0
+  const selected = photos[safeIndex]
 
-  function move(direction: number) {
-    setActive((current) =>
-      current === null || !photos.length ? null : (current + direction + photos.length) % photos.length,
-    )
-  }
+  useEffect(() => {
+    if (open || reducedMotion || photos.length < 2) return
+    const id = window.setInterval(() => {
+      setIndex((current) => (current + 1) % photos.length)
+    }, INTERVAL_MS)
+    return () => window.clearInterval(id)
+  }, [open, reducedMotion, photos.length])
 
   useEffect(() => {
     const dialog = dialogRef.current
-    if (active !== null && dialog && !dialog.open) dialog.showModal()
-    if (active === null && dialog?.open) dialog.close()
-  }, [active])
+    if (open && dialog && !dialog.open) dialog.showModal()
+    if (!open && dialog?.open) dialog.close()
+  }, [open])
 
-  if (!photos.length) return null
+  function step(direction: number) {
+    if (!photos.length) return
+    setIndex((current) => (current + direction + photos.length) % photos.length)
+  }
 
-  const coverPhoto = photos[0]!
+  if (!photos.length || !selected) return null
 
   return (
     <>
-      <div className="page-photo story-page-photo">
-        <button
-          type="button"
-          className="photo-open story-photo-open"
-          onClick={() => setActive(0)}
-          aria-label={`View salon photographs, 1 of ${photos.length}`}
-        >
-          <figure className="editorial-photo">
-            <img
-              src={mediaSrc(coverPhoto.src)}
-              alt={coverPhoto.alt}
-              width={coverPhoto.width}
-              height={coverPhoto.height}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-            />
-          </figure>
-          <span className="photo-expand" aria-hidden="true">
-            <Expand size={17} />
-          </span>
-          <span className="story-photo-hint">{photos.length} photos</span>
-        </button>
+      <div
+        className="page-photo story-page-photo"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Salon photographs"
+      >
+        <div className="story-slider">
+          {photos.map((photo, photoIndex) => {
+            const active = photoIndex === safeIndex
+            return (
+              <button
+                key={photo.id}
+                type="button"
+                className={`story-slide${active ? ' is-active' : ''}`}
+                aria-hidden={!active}
+                tabIndex={active ? 0 : -1}
+                onClick={() => {
+                  setIndex(photoIndex)
+                  setOpen(true)
+                }}
+                aria-label={`View salon photograph ${photoIndex + 1} of ${photos.length}`}
+              >
+                <img
+                  src={mediaSrc(photo.src)}
+                  alt={active ? photo.alt : ''}
+                  width={photo.width}
+                  height={photo.height}
+                  loading={photoIndex === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </button>
+            )
+          })}
+        </div>
+        <span className="sr-only" aria-live="polite">
+          Photograph {safeIndex + 1} of {photos.length}
+        </span>
       </div>
 
       <dialog
         ref={dialogRef}
         className="photo-dialog"
         aria-labelledby="story-photo-dialog-title"
-        onClose={() => setActive(null)}
-        onCancel={() => setActive(null)}
+        onClose={() => setOpen(false)}
+        onCancel={() => setOpen(false)}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialogRef.current?.close()
         }}
         onKeyDown={(event) => {
           if (event.key === 'ArrowLeft') {
             event.preventDefault()
-            move(-1)
+            step(-1)
           }
           if (event.key === 'ArrowRight') {
             event.preventDefault()
-            move(1)
+            step(1)
           }
         }}
       >
-        {selected && (
+        {open && (
           <div className="photo-dialog-inner">
             <header>
               <h2 id="story-photo-dialog-title">Inside Spark Salon</h2>
@@ -104,15 +139,15 @@ export function StoryPhotoGallery() {
             </div>
             <div className="dialog-photo-info" aria-live="polite">
               <p>
-                Our Story · Salon interiors <span>{(active ?? 0) + 1} / {photos.length}</span>
+                Our Story · Salon interiors <span>{safeIndex + 1} / {photos.length}</span>
               </p>
             </div>
             <div className="dialog-pagination">
-              <button type="button" className="dialog-icon" onClick={() => move(-1)} aria-label="Previous photograph">
+              <button type="button" className="dialog-icon" onClick={() => step(-1)} aria-label="Previous photograph">
                 <ArrowLeft size={20} /> Previous
               </button>
               <span>Use arrow keys to explore</span>
-              <button type="button" className="dialog-icon" onClick={() => move(1)} aria-label="Next photograph">
+              <button type="button" className="dialog-icon" onClick={() => step(1)} aria-label="Next photograph">
                 Next <ArrowRight size={20} />
               </button>
             </div>

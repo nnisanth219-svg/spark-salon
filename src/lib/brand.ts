@@ -7,7 +7,7 @@ export const site = {
   tagline: 'Where Beauty Meets Artistry.',
   address: 'HIG-326, RR Nagar Bus Stop, Prisma Upstairs, Near New Bus Stand, Thanjavur – 613005',
   email: 'dmsparksalon@gmail.com',
-  logo: '/placeholders/spark-salon-academy-3.svg?v=4',
+  logo: '/spark-logo.svg?v=4',
   officialLogoSource: 'https://files.monstarx.app/pdp6m2imxo/public/uploads/chat/r5a4lewm1g/SPARK_LOGO_JUNE_16_2025.jpg.jpg',
   academyArtwork: 'https://files.monstarx.app/pdp6m2imxo/public/uploads/chat/5c8qb1d65f/Spark_academy_1_.png',
   directions: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent('SPARK SALON & ACADEMY, HIG-326, RR Nagar Bus Stop, Prisma Upstairs, Near New Bus Stand, Thanjavur 613005, Tamil Nadu, India')}`,
@@ -18,10 +18,10 @@ export function whatsapp(message: string) {
 export const appointmentWhatsApp = whatsapp('Hello SPARK SALON & ACADEMY, I would like to enquire about an appointment.')
 export const academyInstagram = 'https://www.instagram.com/spark_academy_tnj/'
 export const imagery = {
-  hero: { src: 'https://files.monstarx.app/pdp6m2imxo/public/ai/5pj221b6wf99.webp', alt: 'Glossy auburn layered blowout with soft glam makeup' },
-  hair: { src: 'https://files.monstarx.app/pdp6m2imxo/public/ai/ulsbarajf78i.webp', alt: 'Long, straight, glossy black hair after a smoothing treatment' },
-  finishing: { src: 'https://files.monstarx.app/pdp6m2imxo/public/ai/f4zkhy1q5zmy.webp', alt: 'Intricate bridal mehendi on palm and forearm against tropical greenery' },
-  hairExtensions: { src: 'https://files.monstarx.app/pdp6m2imxo/public/ai/cu935snnp7l0.webp', alt: 'Long, voluminous glossy hair extensions with soft layered movement and salon shine' },
+  hero: { src: '/photos/campaign/hero-new-1.jpg', alt: 'Glossy auburn layered blowout with soft glam makeup' },
+  hair: { src: '/photos/hair-atelier.jpg', alt: 'Glossy chestnut hair with a full fringe and a smooth salon finish' },
+  finishing: { src: '/photos/finishing-mehendi.jpg', alt: 'Intricate bridal mehendi on palm and forearm against tropical greenery' },
+  hairExtensions: { src: '/photos/hair-extensions.jpg', alt: 'Long, voluminous glossy hair extensions with soft layered movement and salon shine' },
   mensStyling: { src: '/photos/mens-styling.jpg', alt: 'Professional men’s haircut and styling in a luxury salon chair' },
   skin: { src: 'https://files.monstarx.app/pdp6m2imxo/public/images/spark-skin-model-glow-2.webp', alt: 'Radiant young Indian model with glowing skin and soft glam makeup' },
   nails: { src: '/photos/owner-nails.jpg', alt: 'Burgundy and gold nail art with a red stone and pearls' },

@@ -82,6 +82,7 @@ export function inferSalonCategories(photo: PhotoLike): SalonGalleryCategoryId[]
   if (src.includes('mens-styling') || id.includes('mens-styling')) return ['mens']
   if (src.includes('owner-nails') || id.includes('owner-nails')) return ['nails']
   if (src.includes('owner-bridal') || id.includes('owner-bridal')) return ['makeup']
+  if (src.includes('hair-atelier') || id === 'portfolio-hair') return ['hair']
   if (src.includes('owner-hair') || id.includes('owner-hair')) return ['hair', 'extensions']
 
   if (/academy/.test(blob)) return []

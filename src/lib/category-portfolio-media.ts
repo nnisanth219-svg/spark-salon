@@ -34,7 +34,7 @@ export const mensPortfolioPhotos: CategoryPortfolioPhoto[] = [
     src: '/photos/mens/haircut.jpg',
     alt: 'Men’s precision haircut and styling in a black and gold salon chair',
     category: 'Hair',
-    salonCategories: ['mens', 'hair'],
+    salonCategories: ['mens'],
   },
   {
     ...base,
@@ -50,7 +50,7 @@ export const mensPortfolioPhotos: CategoryPortfolioPhoto[] = [
     src: '/photos/mens/groom-makeup.jpg',
     alt: 'Groom makeup and styling for a wedding sherwani look',
     category: 'Bridal',
-    salonCategories: ['mens', 'makeup'],
+    salonCategories: ['makeup'],
   },
   {
     ...base,
@@ -66,7 +66,7 @@ export const mensPortfolioPhotos: CategoryPortfolioPhoto[] = [
     src: '/photos/mens/hair-treatments.jpg',
     alt: 'Men’s hair treatment and conditioning service',
     category: 'Hair',
-    salonCategories: ['mens', 'hair'],
+    salonCategories: ['mens'],
   },
   {
     ...base,
@@ -74,7 +74,7 @@ export const mensPortfolioPhotos: CategoryPortfolioPhoto[] = [
     src: '/photos/mens/hair-spa.jpg',
     alt: 'Men’s hair spa and scalp care ritual',
     category: 'Hair',
-    salonCategories: ['mens', 'hair'],
+    salonCategories: ['mens'],
   },
   {
     ...base,
@@ -90,7 +90,7 @@ export const mensPortfolioPhotos: CategoryPortfolioPhoto[] = [
     src: '/photos/mens/manicure.jpg',
     alt: 'Men’s manicure and nail grooming at a gold-trimmed station',
     category: 'Nails',
-    salonCategories: ['mens', 'nails'],
+    salonCategories: ['nails'],
   },
   {
     ...base,
@@ -98,7 +98,7 @@ export const mensPortfolioPhotos: CategoryPortfolioPhoto[] = [
     src: '/photos/mens/pedicure.jpg',
     alt: 'Men’s pedicure and foot grooming service',
     category: 'Nails',
-    salonCategories: ['mens', 'nails'],
+    salonCategories: ['nails'],
   },
   {
     ...base,
@@ -106,7 +106,7 @@ export const mensPortfolioPhotos: CategoryPortfolioPhoto[] = [
     src: '/photos/mens/wig-service.jpg',
     alt: 'Men’s hair styling and wig service consultation',
     category: 'Hair',
-    salonCategories: ['mens', 'hair'],
+    salonCategories: ['mens'],
   },
 ]
 

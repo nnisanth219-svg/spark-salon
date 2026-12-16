@@ -266,7 +266,7 @@ export const galleryOwnerPhotos = [
     alt: 'Clean treatment bed prepared with linens and towels in the Spark Salon spa room',
     credit: 'Spark Salon',
     sourceUrl: '',
-    category: 'Skin' as const,
+    category: 'Salon' as const,
     width: 768,
     height: 1024,
     date: '',

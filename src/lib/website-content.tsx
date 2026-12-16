@@ -117,9 +117,19 @@ export function resolveContent(documents:WebsiteDocument[]):WebsiteContent {
               sameSalonCategories(current, ['finishing']) ||
               sameSalonCategories(current, ['makeup', 'finishing']))) ||
           (photo.id === 'gallery-salon-2' && sameSalonCategories(current, ['mens'])) ||
-          (photo.id === 'gallery-salon-5' && sameSalonCategories(current, []))
+          (photo.id === 'gallery-salon-5' && (sameSalonCategories(current, []) || sameSalonCategories(current, ['skin'])))
         if (legacyWrong) salonCategories = visual
       }
+      const leaveMensStyling = new Set(['portfolio-mens-groom-makeup', 'portfolio-mens-manicure', 'portfolio-mens-pedicure'])
+      if (leaveMensStyling.has(photo.id)) salonCategories = salonCategories.filter(category => category !== 'mens')
+      const leaveHairAtelier = new Set(['campaign-cut-1', 'portfolio-mens-haircut', 'portfolio-mens-hair-treatments', 'portfolio-mens-hair-spa', 'portfolio-mens-wig'])
+      if (leaveHairAtelier.has(photo.id)) salonCategories = salonCategories.filter(category => category !== 'hair')
+      const leaveBridalLooks = new Set(['campaign-bridal-mood-1', 'campaign-hero-new-5', 'campaign-hero-new-6'])
+      if (leaveBridalLooks.has(photo.id)) salonCategories = salonCategories.filter(category => category !== 'makeup')
+      const duplicateHairPortraits = new Set(['campaign-smooth-1', 'campaign-smooth-4', 'owner-hair-straight'])
+      if (duplicateHairPortraits.has(photo.id)) salonCategories = salonCategories.filter(category => category !== 'hair' && category !== 'extensions')
+      const stockNailFiledAsHair = new Set(['campaign-smooth-5'])
+      if (stockNailFiledAsHair.has(photo.id)) salonCategories = salonCategories.filter(category => category !== 'hair' && category !== 'extensions')
       const replacedHair = (photo.id === 'portfolio-hair' || photo.id === 'portfolio-owner-hair') && (photo.src.includes('/photos/owner-hair.jpg') || photo.src.includes('9kkozqzhe0-img-0189'))
       const src = replacedHair ? imagery.hair.src : photo.src
       const duplicateAtelier = photo.id === 'portfolio-owner-hair' && (src.includes('/photos/hair-atelier.') || photo.src.includes('/photos/owner-hair.jpg') || photo.src.includes('9kkozqzhe0-img-0189'))
@@ -127,7 +137,7 @@ export function resolveContent(documents:WebsiteDocument[]):WebsiteContent {
         ...photo,
         src,
         alt: replacedHair ? imagery.hair.alt : photo.alt,
-        enabled: duplicateAtelier ? false : photo.enabled,
+        enabled: duplicateAtelier || duplicateHairPortraits.has(photo.id) || stockNailFiledAsHair.has(photo.id) ? false : photo.enabled,
         salonCategories: photo.id === 'portfolio-hair' ? ['hair'] : salonCategories,
       }
     }),

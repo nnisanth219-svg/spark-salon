@@ -52,7 +52,18 @@ export const galleryVisualAssignments: Record<string, SalonGalleryCategoryId[]> 
   'gallery-salon-2': [], // kids car chair — leave for admin
   'gallery-salon-3': [],
   'gallery-salon-4': [],
-  'gallery-salon-5': ['skin'], // treatment bed / spa room
+  'gallery-salon-5': [], // treatment bed stays out of Skin & Beauty
+  'campaign-cut-1': [], // black-and-white salon interior is not a Hair Atelier result
+  // Same two portraits are already shown as gallery-hair-1 and gallery-bridal-8.
+  'campaign-smooth-1': [],
+  'campaign-smooth-4': [],
+  'owner-hair-straight': [],
+  // Stock pink-nail photo was filed as a silky-hair finish. Not a hair extension.
+  'campaign-smooth-5': [],
+  // Stock campaign frames are not Spark bridal work.
+  'campaign-bridal-mood-1': [],
+  'campaign-hero-new-5': [],
+  'campaign-hero-new-6': [],
   'gallery-salon-6': [],
   'gallery-salon-7': [],
   'gallery-salon-promo-1': [],
@@ -97,7 +108,7 @@ export function inferSalonCategories(photo: PhotoLike): SalonGalleryCategoryId[]
 
   if (cat === 'skin' || /facial|detan|radiant skin|skin care|glowing skin|treatment bed/.test(blob)) return ['skin']
 
-  if (/groom makeup|groom styling/.test(blob)) return ['mens', 'makeup']
+  if (/groom makeup|groom styling/.test(blob)) return ['makeup']
   // Bridal / beauty looks: henna on hands is finishing, but the portrait stays Makeup Artistry
   if (cat === 'bridal' || /bridal|temple jewellery|maang tikka|wedding look|party makeup|makeup|beauty look|soft glam/.test(blob)) {
     if (/mehendi|henna/.test(blob)) return ['makeup', 'finishing']

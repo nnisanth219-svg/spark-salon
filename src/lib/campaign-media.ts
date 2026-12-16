@@ -238,7 +238,7 @@ export const campaignImagery = {
     alt: 'Rich glossy hair colour with a polished finish',
   },
   hairSmooth: {
-    src: '/photos/campaign/hair-silky-gloss.jpg',
+    src: '/photos/campaign/hair-silky-gloss.svg',
     alt: 'Long, glossy chestnut hair in a softly lit salon, seen in profile',
   },
   hairSmoothSecondary: {

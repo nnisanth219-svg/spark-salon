@@ -47,9 +47,9 @@ export function isStaleSlotImage(id: string, url: string) {
   if (id === 'finishing' && (url.includes('/photos/owner-hair.jpg') || url.includes('v=finishing'))) return true
   // Hair Atelier uses the chestnut fringe portrait, not the previous smoothening photo
   // or the saved back-of-head upload that is still published on the live site.
-  if (id === 'hair' && (url.includes('/photos/owner-hair.jpg') || url.includes('9kkozqzhe0-img-0189'))) return true
-  // Silky / glossy feature uses the wide salon portrait.
-  if (id === 'hairSmooth' && url.includes('/photos/campaign/hair-smooth-owner.jpg')) return true
+  if (id === 'hair' && (url.includes('/photos/owner-hair.jpg') || url.includes('hair-atelier.jpg') || url.includes('9kkozqzhe0-img-0189'))) return true
+  // Silky / glossy feature uses the wide salon portrait stored as text so MonstarX can import it.
+  if (id === 'hairSmooth' && (url.includes('/photos/campaign/hair-smooth-owner.jpg') || url.includes('hair-silky-gloss.jpg'))) return true
   if (id === 'bridal' && (url.includes('spark-bridal-editorial.webp') || (url.includes('/photos/owner-bridal.jpg') && !url.includes('v=studio2')))) return true
   if (id === 'logo' && (url.includes('spark-salon-academy') || url.includes('/placeholders/'))) return true
   // Old bridal/social share cards must not replace the current auburn OG JPEG.

@@ -19,7 +19,7 @@ export const appointmentWhatsApp = whatsapp('Hello SPARK SALON & ACADEMY, I woul
 export const academyInstagram = 'https://www.instagram.com/spark_academy_tnj/'
 export const imagery = {
   hero: { src: '/photos/campaign/hero-new-1.jpg', alt: 'Glossy auburn layered blowout with soft glam makeup' },
-  hair: { src: '/photos/hair-atelier.jpg', alt: 'Glossy chestnut hair with a full fringe and a smooth salon finish' },
+  hair: { src: '/photos/hair-atelier.svg', alt: 'Glossy chestnut hair with a full fringe and a smooth salon finish' },
   finishing: { src: '/photos/finishing-mehendi.jpg', alt: 'Intricate bridal mehendi on palm and forearm against tropical greenery' },
   hairExtensions: { src: '/photos/hair-extensions.jpg', alt: 'Long, voluminous glossy hair extensions with soft layered movement and salon shine' },
   mensStyling: { src: '/photos/mens-styling.jpg', alt: 'Professional men’s haircut and styling in a luxury salon chair' },

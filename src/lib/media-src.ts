@@ -1,5 +1,6 @@
-// MonstarX GitHub sync skips binary files, so /photos, /videos and PDFs are missing on the hosted site.
-// The same files are public on GitHub, and jsDelivr serves them with the correct content type.
+// MonstarX GitHub sync skips binary files and anything over 1 MB.
+// Photographs that must come back into MonstarX are text SVG files under public/.
+// Other /photos, /videos and PDFs stay on GitHub and are served through jsDelivr.
 export const MEDIA_CDN = 'https://cdn.jsdelivr.net/gh/nnisanth219-svg/spark-salon@main/public'
 
 function needsCdn(pathname: string) {

@@ -1,15 +1,15 @@
 // Current website images. Automatic placeholder and stand-in addresses are not owner replacements.
 export const currentHero = {
-  src: '/photos/campaign/hero-new-1.jpg',
+  src: 'https://files.monstarx.app/pdp6m2imxo/public/ai/5pj221b6wf99.webp',
   alt: 'Glossy auburn layered blowout with soft glam makeup',
 }
 
 export const academyCertificatePhotos: Record<string, { src: string; alt: string }> = {
   'academy-1': { src: '/photos/owner-academy-1.jpg', alt: 'Spark Academy student receiving a course certificate in the salon' },
-  'academy-2': { src: '/photos/owner-academy-2.jpg', alt: 'Spark Academy student in a purple kurta holding a course certificate' },
-  'academy-3': { src: '/photos/owner-academy-3.jpg', alt: 'Spark Academy student in a teal dress holding a course certificate' },
-  'academy-4': { src: '/photos/owner-academy-4.jpg', alt: 'Spark Academy student in a pink saree holding a course certificate' },
-  'academy-5': { src: '/photos/owner-academy-5.jpg', alt: 'Spark Academy graduate holding an advanced makeup course certificate' },
+  'academy-2': { src: 'https://files.monstarx.app/pdp6m2imxo/public/ai/5ny0nx8a9ucu.webp', alt: 'Spark Academy student in a purple kurta holding a course certificate' },
+  'academy-3': { src: 'https://files.monstarx.app/pdp6m2imxo/public/ai/sra2amw8j9sb.webp', alt: 'Spark Academy student in a teal dress holding a course certificate' },
+  'academy-4': { src: 'https://files.monstarx.app/pdp6m2imxo/public/ai/4v2cxgee32g6.webp', alt: 'Spark Academy student in a pink saree holding a course certificate' },
+  'academy-5': { src: 'https://files.monstarx.app/pdp6m2imxo/public/ai/d68l7vy9fwvh.webp', alt: 'Spark Academy graduate holding an advanced makeup course certificate' },
 }
 
 const retiredAcademyImages = [

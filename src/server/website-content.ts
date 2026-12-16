@@ -8,6 +8,7 @@ import { contentSchemas } from '@/lib/website-content'
 import type { ContentKey } from '@/lib/website-content'
 import { validateInput } from '@/lib/monstarx/validation'
 import { mediaUploadSchema } from '@/lib/media-input'
+import { legacyWebsiteWritesAllowed, legacyWebsiteReadOnlyMessage } from '@/lib/legacy-editor-policy.server'
 
 export const getWebsiteDocuments = createServerFn({method:'GET'}).handler(async () => {
   const access = await getEditorAccess()
@@ -16,6 +17,7 @@ export const getWebsiteDocuments = createServerFn({method:'GET'}).handler(async 
   return await db.select().from(websiteDocuments)
 })
 export const saveWebsiteDocument = createServerFn({method:'POST'}).validator((input:{id:ContentKey; value:unknown; revision:number; operationId:string; mediaRevision?:number}) => input).handler(async ({data}) => {
+  if (!legacyWebsiteWritesAllowed()) return {error:legacyWebsiteReadOnlyMessage}
   const { publishSavedDocument } = await import('@/lib/live-publication.server')
   const access = await getEditorAccess()
   if (!access.admin) return {error:'Administrator access is required.'}
@@ -59,6 +61,7 @@ export const uploadLibraryMedia = createServerFn({method:'POST'}).validator((inp
   if (!(input instanceof FormData)) throw new Error('Choose a media file.')
   return input
 }).handler(async ({data}) => {
+  if (!legacyWebsiteWritesAllowed()) return {error:legacyWebsiteReadOnlyMessage}
   const access = await getEditorAccess()
   if (!access.admin) return {error:'Administrator access is required.'}
   const checked = validateInput(mediaUploadSchema, data)

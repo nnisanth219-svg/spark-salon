@@ -7,6 +7,7 @@ import { contentSchemas } from '@/lib/website-content'
 import type { ContentKey } from '@/lib/website-content'
 import { parseSnapshot } from '@/lib/cms'
 import type { PublishedSnapshot } from '@/lib/cms'
+import { legacyWebsiteWritesAllowed, legacyWebsiteReadOnlyMessage } from '@/lib/legacy-editor-policy.server'
 
 export const getWebsiteSnapshot = createServerFn({method:'GET'}).validator((input:{preview?:boolean})=>input).handler(async ({data}):Promise<PublishedSnapshot> => {
   if (data.preview) {
@@ -30,6 +31,7 @@ export const getPublicationStatus = createServerFn({method:'GET'}).handler(async
   return {draftRevision:row.draftRevision,publishedRevision:row.publishedRevision,publishedAt:row.publishedAt,operationId:row.operationId}
 })
 export const publishWebsite = createServerFn({method:'POST'}).validator((input:{revision:number;operationId:string})=>input).handler(async ({data})=>{
+  if (!legacyWebsiteWritesAllowed()) return {error:legacyWebsiteReadOnlyMessage}
   const access = await getEditorAccess()
   if (!access.admin) return {error:'Administrator access is required.'}
   if (!Number.isInteger(data.revision) || data.revision<0 || !/^[\w-]{36}$/.test(data.operationId)) return {error:'Refresh publication status before publishing.'}

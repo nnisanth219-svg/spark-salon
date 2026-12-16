@@ -3,7 +3,8 @@ import { eq, notLike } from 'drizzle-orm'
 import { getDb } from '@/lib/db'
 import { currentUser } from '@/lib/session.server'
 import { storeUploadedFile } from '@/lib/upload-file.server'
-import { user, websiteImages, websiteDocuments } from '@/db/schema'
+import { user, websiteImages, websiteDocuments, websiteMediaRevision } from '@/db/schema'
+import { legacyWebsiteWritesAllowed, legacyWebsiteReadOnlyMessage } from '@/lib/legacy-editor-policy.server'
 import { buildImageLibrary } from '@/lib/image-library'
 
 import { imageFormSchema } from '@/lib/site-images'
@@ -19,8 +20,14 @@ export const getWebsiteImages = createServerFn({ method: 'GET' }).handler(async 
 export const getWebsiteDraft = createServerFn({ method: 'GET' }).handler(async () => {
   const access = await getEditorAccess()
   if (!access.admin) throw new Error('Administrator access is required.')
-  const { refreshWebsiteImageLibrary } = await import('@/lib/website-index.server')
-  return refreshWebsiteImageLibrary()
+  // A read-only backup/preview must never restore, seed, index or publish media.
+  const db = await getDb()
+  const [images, documents, media] = await Promise.all([
+    db.select().from(websiteImages).where(notLike(websiteImages.id, 'asset-%')),
+    db.select().from(websiteDocuments),
+    db.select().from(websiteMediaRevision).where(eq(websiteMediaRevision.id, 'media')).get(),
+  ])
+  return { images, documents, mediaRevision: media?.revision ?? -1 }
 })
 
 export const getEditorAccess = createServerFn({ method: 'GET' }).handler(async () => {
@@ -43,6 +50,7 @@ export const uploadWebsiteImage = createServerFn({ method: 'POST' }).validator((
   if (!(input instanceof FormData)) throw new Error('Please choose an image.')
   return input
 }).handler(async ({ data }) => {
+  if (!legacyWebsiteWritesAllowed()) return { error: legacyWebsiteReadOnlyMessage }
   const { publishSavedImage } = await import('@/lib/live-publication.server')
   const signedIn = await currentUser()
   if (!signedIn) return { error: 'Please sign in with an administrator account.' }

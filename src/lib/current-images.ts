@@ -45,8 +45,9 @@ export function isStaleSlotImage(id: string, url: string) {
   }
   // Finishing touches now uses the mehendi editorial, not the shared hair photo.
   if (id === 'finishing' && (url.includes('/photos/owner-hair.jpg') || url.includes('v=finishing'))) return true
-  // Hair Atelier uses the chestnut fringe portrait, not the previous smoothening photo.
-  if (id === 'hair' && url.includes('/photos/owner-hair.jpg')) return true
+  // Hair Atelier uses the chestnut fringe portrait, not the previous smoothening photo
+  // or the saved back-of-head upload that is still published on the live site.
+  if (id === 'hair' && (url.includes('/photos/owner-hair.jpg') || url.includes('9kkozqzhe0-img-0189'))) return true
   // Silky / glossy feature uses the wide salon portrait.
   if (id === 'hairSmooth' && url.includes('/photos/campaign/hair-smooth-owner.jpg')) return true
   if (id === 'bridal' && (url.includes('spark-bridal-editorial.webp') || (url.includes('/photos/owner-bridal.jpg') && !url.includes('v=studio2')))) return true

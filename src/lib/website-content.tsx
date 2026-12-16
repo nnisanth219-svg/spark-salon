@@ -120,9 +120,9 @@ export function resolveContent(documents:WebsiteDocument[]):WebsiteContent {
           (photo.id === 'gallery-salon-5' && sameSalonCategories(current, []))
         if (legacyWrong) salonCategories = visual
       }
-      const replacedHair = (photo.id === 'portfolio-hair' || photo.id === 'portfolio-owner-hair') && photo.src.includes('/photos/owner-hair.jpg')
+      const replacedHair = (photo.id === 'portfolio-hair' || photo.id === 'portfolio-owner-hair') && (photo.src.includes('/photos/owner-hair.jpg') || photo.src.includes('9kkozqzhe0-img-0189'))
       const src = replacedHair ? imagery.hair.src : photo.src
-      const duplicateAtelier = photo.id === 'portfolio-owner-hair' && (src.includes('/photos/hair-atelier.jpg') || photo.src.includes('/photos/owner-hair.jpg'))
+      const duplicateAtelier = photo.id === 'portfolio-owner-hair' && (src.includes('/photos/hair-atelier.jpg') || photo.src.includes('/photos/owner-hair.jpg') || photo.src.includes('9kkozqzhe0-img-0189'))
       return {
         ...photo,
         src,

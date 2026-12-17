@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Expand, X } from 'lucide-react'
 import { bridalPhotos } from '@/lib/bridal-media'
 import { mediaSrc } from '@/lib/media-src'
 
@@ -130,6 +130,100 @@ export function BridalPhotoGallery() {
               </button>
               <span>Use arrow keys to explore</span>
               <button type="button" className="dialog-icon" onClick={() => step(1)} aria-label="Next photograph">
+                Next <ArrowRight size={20} />
+              </button>
+            </div>
+          </div>
+        )}
+      </dialog>
+    </>
+  )
+}
+
+export function BridalPhotoGrid() {
+  const photos = bridalPhotos
+  const [index, setIndex] = useState<number | null>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const selected = index === null ? undefined : photos[index]
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (index !== null && dialog && !dialog.open) dialog.showModal()
+    if (index === null && dialog?.open) dialog.close()
+  }, [index])
+
+  function move(direction: number) {
+    setIndex((current) => (current === null ? 0 : (current + direction + photos.length) % photos.length))
+  }
+
+  return (
+    <>
+      <div className="category-gallery-grid bridal-photo-grid">
+        {photos.map((photo, photoIndex) => (
+          <button
+            key={photo.id}
+            type="button"
+            className="category-gallery-card photo-open"
+            onClick={() => setIndex(photoIndex)}
+            aria-label={`Enlarge ${photo.alt} (${photoIndex + 1} of ${photos.length})`}
+          >
+            <img
+              src={mediaSrc(photo.src)}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              style={{ objectPosition: photo.objectPosition }}
+              loading="lazy"
+              decoding="async"
+            />
+            <span className="photo-expand" aria-hidden="true">
+              <Expand size={17} />
+            </span>
+          </button>
+        ))}
+      </div>
+      <dialog
+        ref={dialogRef}
+        className="photo-dialog"
+        aria-labelledby="bridal-grid-dialog-title"
+        onClose={() => setIndex(null)}
+        onCancel={() => setIndex(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialogRef.current?.close()
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowLeft') {
+            event.preventDefault()
+            move(-1)
+          }
+          if (event.key === 'ArrowRight') {
+            event.preventDefault()
+            move(1)
+          }
+        }}
+      >
+        {selected && index !== null && (
+          <div className="photo-dialog-inner">
+            <header>
+              <h2 id="bridal-grid-dialog-title">Bridal gallery</h2>
+              <button type="button" autoFocus className="dialog-icon" onClick={() => dialogRef.current?.close()} aria-label="Close photo viewer">
+                <X size={22} />
+              </button>
+            </header>
+            <div className="dialog-photo-wrap">
+              <img src={mediaSrc(selected.src)} width={selected.width} height={selected.height} alt={selected.alt} />
+            </div>
+            <div className="dialog-photo-info" aria-live="polite">
+              <p>
+                {selected.alt} <span>{index + 1} / {photos.length}</span>
+              </p>
+            </div>
+            <div className="dialog-pagination">
+              <button type="button" className="dialog-icon" onClick={() => move(-1)} aria-label="Previous photograph">
+                <ArrowLeft size={20} /> Previous
+              </button>
+              <span>Use arrow keys to explore</span>
+              <button type="button" className="dialog-icon" onClick={() => move(1)} aria-label="Next photograph">
                 Next <ArrowRight size={20} />
               </button>
             </div>

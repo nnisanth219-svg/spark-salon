@@ -1191,6 +1191,14 @@ em {
   object-fit: cover;
 }
 
+.bridal-photo-grid-wrap {
+  margin-top: 28px;
+}
+
+.catalogue-makeup-photos {
+  margin: 8px 0 28px;
+}
+
 .bridal-slider {
   aspect-ratio: 4 / 4.8;
 }

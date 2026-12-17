@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { EditorialPhoto, PageIntro } from '@/components/editorial'
 import { Reveal } from '@/components/reveal'
 import { imagery } from '@/lib/brand'
+import { bridalPhotos } from '@/lib/bridal-media'
 import { mediaSrc } from '@/lib/media-src'
 import { formatRupees, menuServiceName, type MenuRow } from '@/lib/service-menu'
 import { isSalonGalleryCategory } from '@/lib/salon-gallery'
@@ -254,6 +255,22 @@ function Pricing() {
                     Explore treatments <ArrowUpRight size={15} />
                   </Link>
                 </header>
+                {item.id === 'makeup' && (
+                  <div className="category-gallery-grid catalogue-makeup-photos">
+                    {bridalPhotos.filter((photo) => photo.id >= 'bridal-makeup-5').map((photo) => (
+                      <Link
+                        key={photo.id}
+                        to="/services"
+                        search={{ category: 'makeup', gallery: 'makeup' }}
+                        reloadDocument
+                        className="category-gallery-card"
+                        aria-label={`Open Makeup Artistry gallery: ${photo.alt}`}
+                      >
+                        <img src={mediaSrc(photo.src)} alt={photo.alt} width={photo.width} height={photo.height} style={{ objectPosition: photo.objectPosition }} />
+                      </Link>
+                    ))}
+                  </div>
+                )}
                 <ul className="catalogue-consult-list">
                   {item.items.map((service) => (
                     <li key={service}>

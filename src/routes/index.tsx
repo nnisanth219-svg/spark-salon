@@ -6,7 +6,6 @@ import { Reveal } from '@/components/reveal'
 import { HeroCarousel } from '@/components/hero-carousel'
 import { imagery, whatsapp } from '@/lib/brand'
 import { useOfferings, useWebsiteCopy } from '@/lib/website-content'
-import { InspirationGallery } from '@/components/inspiration-gallery'
 import { AcademyGallery } from '@/components/academy-gallery'
 import { SalonFilms } from '@/components/salon-films'
 import { HomeFilmSpotlight } from '@/components/home-film-spotlight'
@@ -166,7 +165,6 @@ function Home() {
       </Reveal>
 
       <div className="work-preview">
-        <InspirationGallery homepage />
         <HomeFilmSpotlight />
         <SalonFilms />
       </div>
